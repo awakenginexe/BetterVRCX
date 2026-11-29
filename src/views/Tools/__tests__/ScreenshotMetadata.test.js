@@ -144,6 +144,59 @@ describe('ScreenshotMetadata.vue', () => {
         );
     });
 
+    test('next and previous follow the sorted results table, not the folder order', async () => {
+        // The native search returns oldest first; the table sorts newest first.
+        findScreenshotsBySearch.mockResolvedValue(
+            JSON.stringify(['C:/shots/old.png', 'C:/shots/new.png'])
+        );
+        const stamps = {
+            'C:/shots/old.png': '2026-02-10T03:32:19Z',
+            'C:/shots/new.png': '2026-11-21T19:19:11Z'
+        };
+        getScreenshotMetadata.mockImplementation(async (path) =>
+            JSON.stringify({
+                sourceFile: path,
+                timestamp: stamps[path],
+                world: { id: 'wrld_1', name: 'Test World' },
+                players: [{ id: 'usr_2', displayName: 'Friend' }]
+            })
+        );
+        getExtraScreenshotData.mockImplementation(async (path) =>
+            JSON.stringify({ filePath: path, fileName: path.split('/').pop() })
+        );
+        const wrapper = mountInspector();
+        await flushPromises();
+        await searchInput(wrapper).setValue('Friend');
+        await vi.advanceTimersByTimeAsync(500);
+        await flushPromises();
+
+        const shown = () =>
+            wrapper.get('.screenshot-metadata__image').attributes('src');
+        await wrapper.get('[data-testid="screenshot-result"]').trigger('click');
+        await flushPromises();
+        expect(shown()).toBe('C:/shots/new.png');
+
+        await wrapper
+            .get('.screenshot-metadata__stage-nav--next')
+            .trigger('click');
+        await flushPromises();
+        expect(shown()).toBe('C:/shots/old.png');
+
+        // Wraps around in the same order.
+        await wrapper
+            .get('.screenshot-metadata__stage-nav--next')
+            .trigger('click');
+        await flushPromises();
+        expect(shown()).toBe('C:/shots/new.png');
+
+        await wrapper
+            .get('.screenshot-metadata__stage-nav--previous')
+            .trigger('click');
+        await flushPromises();
+        expect(shown()).toBe('C:/shots/old.png');
+        wrapper.unmount();
+    });
+
     test('does not enumerate photos for whitespace or short automatic input, but Enter searches a short term', async () => {
         const wrapper = mountInspector();
         await flushPromises();

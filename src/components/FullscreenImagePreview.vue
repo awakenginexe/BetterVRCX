@@ -108,7 +108,7 @@
                             @pointercancel="onPointerUp"
                             @click.stop
                             v-if="imageUrl"
-                            :src="imageUrl"
+                            :src="localImageSrc(imageUrl)"
                             :alt="imageAlt"
                             class="bv-preview-image max-h-full max-w-full x-viewer-img"
                             :style="transformStyle"
@@ -135,6 +135,7 @@
     import { useI18n } from 'vue-i18n';
 
     import { extractFileId } from '../shared/utils';
+    import { localImageSrc } from '../shared/utils/localImage';
     import { useGalleryStore } from '../stores';
 
     const galleryStore = useGalleryStore();

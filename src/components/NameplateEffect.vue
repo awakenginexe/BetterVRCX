@@ -53,7 +53,7 @@
     import { storeToRefs } from 'pinia';
 
     import { useAppearanceSettingsStore, useUserStore } from '../stores';
-    import { useAppFocus } from '../composables/useAppFocus';
+    import { useMotionActive } from '../composables/useAppMotion';
     import { usePausableTimer } from '../composables/usePausableTimer';
     import PausableAnimatedImage from './PausableAnimatedImage.vue';
 
@@ -70,7 +70,7 @@
 
     const { cachedNameplateEffects, currentUserClientConfig } = storeToRefs(useUserStore());
     const { displayVRCProfileEffects, alwaysAnimateVRCProfileEffects } = storeToRefs(useAppearanceSettingsStore());
-    const { isAppFocused } = useAppFocus();
+    const isMotionActive = useMotionActive();
     const mainUrl = ref('');
     const introUrl = ref('');
     const introActive = ref(false);
@@ -87,7 +87,7 @@
     const animationsPaused = computed(
         () =>
             currentUserClientConfig?.value?.accessReduceDecorAnim === true ||
-            (!isAppFocused.value && !alwaysAnimateVRCProfileEffects.value)
+            (!isMotionActive.value && !alwaysAnimateVRCProfileEffects.value)
     );
     const introTimer = usePausableTimer(() => {
         introActive.value = false;

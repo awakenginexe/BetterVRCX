@@ -2,11 +2,23 @@
     <div
         v-if="watchState.isLoggedIn"
         class="bv-main-layout-root flex flex-col flex-1 h-full w-full min-h-0 min-w-0 overflow-hidden">
-        <div class="bv-main-shell flex flex-col flex-1 h-full w-full min-h-0 min-w-0 overflow-hidden">
+        <div
+            class="bv-main-shell bv-main-shell--photo relative flex flex-col flex-1 h-full w-full min-h-0 min-w-0 overflow-hidden"
+            :class="{ 'bv-main-shell--blurred': !isHomeRoute }">
+            <!-- The session's photo spans the window behind glass side panels:
+                 clear on Home, blurred and darkened on every other page. -->
+            <div class="bv-shell-photo" aria-hidden="true">
+                <div class="absolute inset-0 bg-cover bg-center" :style="homeBackgroundStyle" />
+                <div class="bv-shell-photo-muted" :class="{ 'is-visible': !isHomeRoute }">
+                    <div class="absolute inset-0 bg-cover bg-center" :style="homeBackgroundStyle" />
+                </div>
+                <div class="absolute inset-0" :style="homeOverlayStyle" />
+                <div class="absolute inset-0 bg-gradient-to-t from-background/85 via-background/30 via-40% to-transparent" />
+            </div>
             <SidebarProvider
                 :open="sidebarOpen"
                 :width="navWidth"
-                :width-icon="60"
+                :width-icon="68"
                 class="bv-left-rail relative flex-1 h-full w-full min-w-0 min-h-0"
                 data-shell-region="left-rail"
                 @update:open="handleSidebarOpenChange">
@@ -148,9 +160,19 @@
     import { NAV_CONFIG_KEY } from '../../components/nav-menu/navConfigUtils';
     import { createBaseDefaultNavLayout } from '../../components/nav-menu/navLayoutDefaults';
     import configRepository from '../../services/config';
+    import { useHomeBackground } from '../../addons/homeBackground/homeBackgroundStore';
 
     const route = useRoute();
     const router = useRouter();
+
+    const isHomeRoute = computed(() => route?.name === 'home');
+    const {
+        state: homeBackgroundState,
+        activePhotoUrl,
+        backgroundStyle: homeBackgroundStyle,
+        overlayStyle: homeOverlayStyle,
+        fetchRandomVRChatPhoto
+    } = useHomeBackground();
 
     const currentNavOrder = ref(['home']);
     const pageTransitionName = ref('bv-page-slide-down');
@@ -349,6 +371,9 @@
     };
 
     onMounted(async () => {
+        if (homeBackgroundState.mode === 'vrchat_photos' && !activePhotoUrl.value) {
+            fetchRandomVRChatPhoto();
+        }
         await updateNavOrder();
         window.addEventListener(NAV_LAYOUT_UPDATED_EVENT, updateNavOrder);
         window.addEventListener('resize', restoreAsideWidth);
@@ -420,11 +445,6 @@
         background: var(--bv-bg-base);
     }
 
-    .bv-left-rail :deep([data-sidebar='sidebar']) {
-        border-right: 1px solid var(--bv-border-default);
-        background: var(--bv-bg-rail);
-    }
-
     .bv-nav-resize-handle {
         transition: background-color var(--bv-duration-fast) var(--bv-ease-out);
     }
@@ -436,6 +456,31 @@
 
     .bv-center-frame {
         background: var(--bv-bg-base);
+    }
+
+    /* Static layer painted under everything else in the shell; no animation. */
+    .bv-shell-photo {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    /* A pre-blurred copy cross-fades in off Home: only opacity animates, so the blur is painted once. */
+    .bv-shell-photo-muted {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        filter: blur(40px) brightness(0.8) saturate(1.2);
+        transition: opacity var(--bv-motion-enter) var(--bv-ease-out);
+    }
+
+    .bv-shell-photo-muted.is-visible {
+        opacity: 1;
+    }
+
+    .bv-main-shell--photo .bv-center-frame {
+        background: transparent;
     }
 
     .bv-route-content {
@@ -452,11 +497,11 @@
         flex: 1;
     }
 
+    /* The rail itself is a floating card (.bv-right-sidebar); this gap lets it float. */
     .bv-right-rail-panel {
         min-width: 0;
         overflow: hidden;
-        border-left: 1px solid var(--bv-border-default);
-        background: var(--bv-bg-rail);
+        padding: 8px 8px 8px 0;
     }
 
     @media (min-width: 1024px) {

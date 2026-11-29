@@ -15,6 +15,11 @@ export const THEME_CONFIG = {
         isDark: true,
         name: 'Midnight',
         file: 'midnight.css'
+    },
+    nebula: {
+        isDark: true,
+        name: 'Nebula',
+        file: 'nebula.css'
     }
 };
 

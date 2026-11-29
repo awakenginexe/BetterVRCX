@@ -1,7 +1,7 @@
 <template>
     <Sidebar
         side="left"
-        variant="sidebar"
+        variant="floating"
         collapsible="icon"
         class="bv-left-navigation"
         aria-label="BetterVRCX navigation">

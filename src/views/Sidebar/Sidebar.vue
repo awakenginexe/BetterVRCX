@@ -488,16 +488,14 @@
         display: flex;
         flex: none;
         flex-direction: column;
-        padding: 8px 6px 6px 6px;
+        padding: 6px 8px 8px;
         order: 99;
         height: 100%;
         box-sizing: border-box;
-        padding-left: 8px;
     }
 
     .bv-right-sidebar {
         container-type: inline-size;
-        background: var(--bv-bg-rail);
     }
 
     .bv-right-sidebar-header {
@@ -555,9 +553,9 @@
 
     .bv-right-sidebar :deep([data-slot='tabs-indicator'] > div) {
         border-radius: 9px;
-        background: color-mix(in oklch, var(--foreground) 8%, transparent);
+        background: hsla(var(--bv-accent-h), var(--bv-accent-s), var(--bv-accent-l), 0.16);
         box-shadow:
-            inset 0 1px 0 color-mix(in oklch, var(--foreground) 6%, transparent),
+            inset 0 0 0 1px hsla(var(--bv-accent-h), var(--bv-accent-s), var(--bv-accent-l), 0.28),
             0 1px 3px rgb(0 0 0 / 0.3);
     }
 
@@ -572,8 +570,8 @@
     }
 
     .bv-right-sidebar :deep([data-slot='tabs-trigger'][data-state='active'] .sidebar-tab-count) {
-        background: color-mix(in oklch, var(--foreground) 12%, transparent);
-        color: var(--foreground);
+        background: hsla(var(--bv-accent-h), var(--bv-accent-s), var(--bv-accent-l), 0.22);
+        color: var(--bv-accent-hover);
     }
 
     .search-container {

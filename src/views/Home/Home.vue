@@ -1,18 +1,6 @@
 <template>
     <div class="bv-home-page relative w-full h-full min-h-0 min-w-0 overflow-y-auto overflow-x-hidden select-none">
-        <!-- Background Layer -->
-        <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-            <div
-                class="absolute inset-0 bg-cover bg-center transition-all duration-700 ease-out scale-105"
-                :style="backgroundStyle" />
-            <div class="absolute inset-0 transition-opacity duration-500" :style="overlayStyle" />
-            <!-- Dark gradient overlays for text contrast -->
-            <div
-                class="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent"
-                style="mask-image: linear-gradient(to top, black 50%, transparent 100%)" />
-            <div class="absolute inset-0 bg-gradient-to-r from-background/90 via-transparent to-background/50" />
-        </div>
-
+        <!-- The background photo is painted by MainLayout so it can span behind the side panels. -->
         <!-- Main Content Frame -->
         <div class="relative z-10 flex flex-col min-h-full p-6 md:p-10 max-w-[1600px] mx-auto justify-between">
             <!-- Hero / Greeting Section -->
@@ -33,10 +21,7 @@
                 <div class="flex flex-wrap items-center gap-3 pt-1">
                     <div
                         class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-black/50 border border-white/10 backdrop-blur-md shadow-sm">
-                        <span class="relative flex size-2.5">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full size-2.5 bg-emerald-500"></span>
-                        </span>
+                        <span class="inline-flex rounded-full size-2.5 bg-emerald-500 ring-2 ring-emerald-400/25"></span>
                         <span class="text-xs font-medium text-white/70">{{ t('view.home.online_players') }}:</span>
                         <span class="text-xs font-bold text-white font-mono">
                             {{ onlinePlayersFormatted }}
@@ -392,14 +377,7 @@
     const userDisplayName = computed(() => currentUser.value?.displayName || '');
     const isConnected = computed(() => !!currentUser.value?.id);
 
-    const {
-        state: bgState,
-        activePhotoUrl,
-        backgroundStyle,
-        overlayStyle,
-        saveHomeBackgroundConfig,
-        fetchRandomVRChatPhoto
-    } = useHomeBackground();
+    const { state: bgState, saveHomeBackgroundConfig } = useHomeBackground();
 
     const { newsList, isLoading: isNewsLoading, fetchNews } = useHomeNews();
     const { events, isLoading: isEventsLoading, fetchEvents } = useHomeEvents();
@@ -522,17 +500,16 @@
         }
     );
 
-    onMounted(async () => {
+    // MainLayout picks the session's background photo, since every page shows it.
+    onMounted(() => {
         fetchOnlineVisits();
-        if (bgState.mode === 'vrchat_photos' && !activePhotoUrl.value) {
-            await fetchRandomVRChatPhoto();
-        }
         fetchEvents();
     });
 </script>
 
 <style scoped>
+    /* Transparent: MainLayout paints the photo behind the whole window on Home. */
     .bv-home-page {
-        background-color: var(--bv-bg-base);
+        background-color: transparent;
     }
 </style>

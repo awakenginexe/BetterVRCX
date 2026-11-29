@@ -57,7 +57,7 @@
                 t('dialog.screenshot_metadata.result_count', { count: searchResultsData.length })
             }}</span>
             <span v-else-if="screenshotMetadataDialog.searchIndex !== null" class="whitespace-pre-wrap text-xs">{{
-                screenshotMetadataDialog.searchIndex + 1 + '/' + screenshotMetadataDialog.searchResults.length
+                screenshotMetadataDialog.searchIndex + 1 + '/' + searchResultsData.length
             }}</span>
         </div>
 
@@ -171,7 +171,7 @@
                     <template v-if="screenshotMetadataDialog.metadata.filePath">
                         <img
                             class="screenshot-metadata__image"
-                            :src="screenshotMetadataDialog.metadata.filePath"
+                            :src="localImageSrc(screenshotMetadataDialog.metadata.filePath)"
                             :alt="screenshotMetadataDialog.metadata.fileName || t('dialog.screenshot_metadata.header')"
                             @click="showFullscreenImageDialog(screenshotMetadataDialog.metadata.filePath)" />
                         <Button
@@ -366,6 +366,7 @@
     import { Kbd } from '@/components/ui/kbd';
 
     import { formatDateFilter } from '@/shared/utils';
+    import { localImageSrc } from '@/shared/utils/localImage';
     import { storeToRefs } from 'pinia';
     import { toast } from 'vue-sonner';
     import { useI18n } from 'vue-i18n';
@@ -523,20 +524,23 @@
     /**
      *
      */
+    // searchIndex points into the sorted table the user clicked, so step through that
+    // same order (the raw search list is in folder order), wrapping at either end.
+    function stepSearchResult(delta) {
+        const D = screenshotMetadataDialog;
+        const rows = sortedSearchResults.value;
+        if (!rows.length) return;
+        const index = (((D.searchIndex + delta) % rows.length) + rows.length) % rows.length;
+        D.searchIndex = index;
+        selectedSearchFilePath.value = rows[index].filePath;
+        getAndDisplayScreenshot(rows[index].filePath, false);
+    }
+
     function navigatePrev() {
         const D = screenshotMetadataDialog;
 
         if (D.searchIndex !== null) {
-            const filesArr = D.searchResults;
-            let searchIndex = D.searchIndex;
-            if (searchIndex > 0) {
-                getAndDisplayScreenshot(filesArr[searchIndex - 1], false);
-                searchIndex--;
-            } else {
-                getAndDisplayScreenshot(filesArr[filesArr.length - 1], false);
-                searchIndex = filesArr.length - 1;
-            }
-            D.searchIndex = searchIndex;
+            stepSearchResult(-1);
             return;
         }
 
@@ -556,16 +560,7 @@
         const D = screenshotMetadataDialog;
 
         if (D.searchIndex !== null) {
-            const filesArr = D.searchResults;
-            let searchIndex = D.searchIndex;
-            if (searchIndex < filesArr.length - 1) {
-                getAndDisplayScreenshot(filesArr[searchIndex + 1], false);
-                searchIndex++;
-            } else {
-                getAndDisplayScreenshot(filesArr[0], false);
-                searchIndex = 0;
-            }
-            D.searchIndex = searchIndex;
+            stepSearchResult(1);
             return;
         }
 

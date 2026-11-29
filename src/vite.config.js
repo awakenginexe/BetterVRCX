@@ -1,4 +1,4 @@
-import { resolve } from 'node:path';
+import { extname, isAbsolute, resolve } from 'node:path';
 
 import fs from 'node:fs';
 
@@ -30,6 +30,52 @@ function remixiconWoff2Only() {
                     delete bundle[key];
                 }
             }
+        }
+    };
+}
+
+const LOCAL_IMAGE_TYPES = {
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.gif': 'image/gif'
+};
+
+/**
+ * Dev only: the dev page runs on http://localhost, which may not load
+ * file:// images (e.g. the Home background photo), so the dev server serves
+ * local image files at /@local-image?path=<absolute path>. Vite's default
+ * CORS policy keeps other sites from reading them.
+ *
+ * @returns {import('vite').Plugin}
+ */
+function devLocalImages() {
+    return {
+        name: 'dev-local-images',
+        apply: 'serve',
+        configureServer(server) {
+            server.middlewares.use('/@local-image', (req, res) => {
+                const path =
+                    new URL(req.url, 'http://localhost').searchParams.get(
+                        'path'
+                    ) || '';
+                const type = LOCAL_IMAGE_TYPES[extname(path).toLowerCase()];
+                if (!type || !isAbsolute(path)) {
+                    res.statusCode = 404;
+                    res.end();
+                    return;
+                }
+                const stream = fs.createReadStream(path);
+                stream.on('error', () => {
+                    res.statusCode = 404;
+                    res.end();
+                });
+                stream.on('open', () => {
+                    res.setHeader('Content-Type', type);
+                    stream.pipe(res);
+                });
+            });
         }
     };
 }
@@ -112,6 +158,7 @@ export default defineConfig(({ mode }) => {
         base: '',
         plugins: [
             remixiconWoff2Only(),
+            devLocalImages(),
             vue(),
             vueJsx({
                 tsTransform: 'built-in'

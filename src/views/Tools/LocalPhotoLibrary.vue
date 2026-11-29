@@ -93,7 +93,7 @@
                 class="bv-surface flex max-h-[90vh] w-full max-w-5xl flex-col overflow-auto rounded-xl p-4 md:flex-row md:gap-4">
                 <div class="flex min-h-56 flex-1 items-center justify-center bg-black/80">
                     <img
-                        :src="selected.filePath"
+                        :src="localImageSrc(selected.filePath)"
                         :alt="selected.fileName"
                         class="max-h-[78vh] max-w-full object-contain" />
                 </div>
@@ -179,6 +179,7 @@
     import { showWorldDialog } from '@/coordinators/worldCoordinator';
     import { database } from '@/services/database';
     import { useUserStore } from '@/stores';
+    import { localImageSrc } from '@/shared/utils/localImage';
     import PhotoThumbnail from './PhotoThumbnail.vue';
 
     const { t } = useI18n();

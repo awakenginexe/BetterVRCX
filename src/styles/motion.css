@@ -104,11 +104,13 @@
         box-shadow: 0 8px 18px -10px rgb(0 0 0 / 60%);
     }
 
+    /* Sub-items slide a touch instead of popping out of the folder. */
     .bv-nav-sub-item:not(:disabled):not([aria-disabled='true']):not(
         [data-disabled]
     ):is(:hover, :focus-visible) {
-        scale: 1.03;
-        translate: 0 -1px;
+        scale: none;
+        translate: 3px 0;
+        box-shadow: none;
     }
 }
 
@@ -298,7 +300,8 @@
     --bv-motion-popover: 1ms;
 }
 
-:root[data-bv-motion='paused'] :is(.bv-skeleton, [data-slot='skeleton']) {
+:root[data-bv-motion='paused']
+    :is(.bv-skeleton, [data-slot='skeleton'], .animate-ping) {
     animation-play-state: paused;
 }
 

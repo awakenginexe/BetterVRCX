@@ -1,4 +1,5 @@
 import { computed, reactive, ref } from 'vue';
+import { localImageSrc } from '../../shared/utils/localImage';
 
 const STORAGE_KEY = 'BetterVRCX_homeBackgroundConfig';
 
@@ -45,6 +46,60 @@ function loadSavedConfig() {
 }
 
 export const homeBackgroundState = reactive(loadSavedConfig());
+
+const RECENT_PHOTOS_KEY = 'BetterVRCX_homeBackgroundRecent';
+const RECENT_PHOTO_LIMIT = 10;
+// A photo's chance halves every 45 days, but never drops below 5% of a brand-new one.
+const PHOTO_HALF_LIFE_DAYS = 45;
+const OLD_PHOTO_MIN_WEIGHT = 0.05;
+
+/**
+ * Picks a Home background from VRChat photo paths. Only wide landscape shots
+ * qualify (VRChat prints are 2048x1440, so they and portrait shots are
+ * skipped), newer photos are more likely, and recent picks are avoided.
+ * @param {string[]} paths
+ * @param {string[]} recent paths shown lately, newest first
+ * @returns {string|null}
+ */
+export function pickBackgroundPhoto(paths, recent = [], now = Date.now(), random = Math.random) {
+    const wide = paths.filter((path) => {
+        const size = /_(\d+)x(\d+)\.\w+$/.exec(path);
+        return !size || size[1] / size[2] >= 1.5;
+    });
+    const unseen = wide.filter((path) => !recent.includes(path));
+    const pool = unseen.length ? unseen : wide;
+    if (!pool.length) return null;
+
+    const weights = pool.map((path) => {
+        const date = /(\d{4})-(\d{2})-(\d{2})_\d{2}-\d{2}-\d{2}/.exec(path);
+        if (!date) return OLD_PHOTO_MIN_WEIGHT;
+        const ageDays = Math.max(0, (now - Date.UTC(date[1], date[2] - 1, date[3])) / 86_400_000);
+        return Math.max(0.5 ** (ageDays / PHOTO_HALF_LIFE_DAYS), OLD_PHOTO_MIN_WEIGHT);
+    });
+    let roll = random() * weights.reduce((sum, weight) => sum + weight, 0);
+    for (let i = 0; i < pool.length; i++) {
+        roll -= weights[i];
+        if (roll < 0) return pool[i];
+    }
+    return pool.at(-1);
+}
+
+function readRecentPhotos() {
+    try {
+        const recent = JSON.parse(localStorage.getItem(RECENT_PHOTOS_KEY) || '[]');
+        return Array.isArray(recent) ? recent : [];
+    } catch {
+        return [];
+    }
+}
+
+function rememberPhoto(path, recent) {
+    try {
+        localStorage.setItem(RECENT_PHOTOS_KEY, JSON.stringify([path, ...recent].slice(0, RECENT_PHOTO_LIMIT)));
+    } catch {
+        // ignore
+    }
+}
 export const activePhotoUrl = ref('');
 
 export function saveHomeBackgroundConfig() {
@@ -60,6 +115,7 @@ export function formatLocalPath(filePath) {
     if (filePath.startsWith('http://') || filePath.startsWith('https://') || filePath.startsWith('data:')) {
         return filePath;
     }
+    if (import.meta.env.MODE === 'development') return localImageSrc(filePath);
     let clean = filePath.replace(/\\/g, '/');
     if (!clean.startsWith('file:///')) {
         if (clean.startsWith('/')) {
@@ -96,9 +152,11 @@ export function useHomeBackground() {
                 if (resultJson) {
                     const photos = typeof resultJson === 'string' ? JSON.parse(resultJson) : resultJson;
                     if (Array.isArray(photos) && photos.length > 0) {
-                        const randomItem = photos[Math.floor(Math.random() * photos.length)];
-                        if (randomItem) {
-                            activePhotoUrl.value = formatLocalPath(randomItem);
+                        const recent = readRecentPhotos();
+                        const picked = pickBackgroundPhoto(photos, recent);
+                        if (picked) {
+                            rememberPhoto(picked, recent);
+                            activePhotoUrl.value = formatLocalPath(picked);
                             return activePhotoUrl.value;
                         }
                     }
@@ -108,7 +166,7 @@ export function useHomeBackground() {
             // Fallback to GetLastScreenshot
             if (AppApi.GetLastScreenshot) {
                 const last = await AppApi.GetLastScreenshot();
-                if (last) {
+                if (last && pickBackgroundPhoto([last])) {
                     activePhotoUrl.value = formatLocalPath(last);
                     return activePhotoUrl.value;
                 }

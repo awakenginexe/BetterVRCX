@@ -1,0 +1,440 @@
+/*
+ * Nebula: deep-space glass theme.
+ * No endless animations: on high-refresh monitors any looping animation here
+ * cost ~2 CPU cores (measured), so the aurora is painted once and all motion is
+ * one-shot, triggered by the user (hover, press, page change, returning to the app).
+ */
+
+:root[data-theme='nebula'] {
+    color-scheme: dark;
+
+    /* Accent core: cyan, with aqua/teal and blue neighbours (no purple). Per-color overrides at the bottom. */
+    --bv-accent-h: 192;
+    --bv-accent-s: 92%;
+    --bv-accent-l: 56%;
+    --nb-h2: calc(var(--bv-accent-h) - 22);
+    --nb-h3: calc(var(--bv-accent-h) + 24);
+    /* Bright accents need dark text to stay readable. */
+    --primary-foreground: #03141d;
+    --nb-accent-a: hsla(
+        var(--bv-accent-h),
+        var(--bv-accent-s),
+        var(--bv-accent-l),
+        0.22
+    );
+    --nb-gradient: linear-gradient(
+        120deg,
+        hsl(var(--nb-h2), 92%, 60%),
+        var(--bv-accent-primary) 55%,
+        hsl(var(--nb-h3), 88%, 66%)
+    );
+    --bv-accent-glow: 0 0 18px
+        hsla(var(--bv-accent-h), var(--bv-accent-s), var(--bv-accent-l), 0.45);
+
+    /* Surfaces: shell is translucent glass over the aurora, overlays stay solid for reading. */
+    --bv-bg-base: #06101a;
+    --bv-bg-rail: rgba(7, 16, 26, 0.6);
+    --bv-bg-surface-base: rgba(14, 32, 48, 0.55);
+    --bv-bg-surface-raised: rgba(18, 40, 58, 0.62);
+    --bv-bg-surface-floating: rgba(10, 24, 36, 0.95);
+    --bv-bg-surface-overlay: rgba(8, 18, 28, 0.98);
+    --bv-bg-control: rgba(130, 210, 255, 0.06);
+    --bv-bg-control-hover: rgba(130, 210, 255, 0.1);
+    --bv-bg-control-active: rgba(130, 210, 255, 0.16);
+
+    --bv-text-strong: #ecf7ff;
+    --bv-text-regular: #c3d4e4;
+    --bv-text-muted: #87a0b6;
+    --bv-text-quiet: #5d758b;
+
+    --bv-border-subtle: rgba(130, 210, 255, 0.07);
+    --bv-border-default: rgba(130, 210, 255, 0.11);
+    --bv-border-strong: rgba(150, 220, 255, 0.2);
+
+    --radius: 0.5rem;
+    --bv-radius-md: 10px;
+    --bv-radius-lg: 14px;
+    --bv-radius-xl: 18px;
+
+    --bv-shadow-sm: 0 2px 10px rgba(2, 3, 14, 0.35);
+    --bv-shadow-md: 0 6px 20px rgba(2, 3, 14, 0.45);
+    --bv-shadow-lg:
+        0 12px 32px rgba(2, 3, 14, 0.55), 0 0 0 1px var(--bv-border-subtle);
+    --bv-shadow-overlay:
+        0 28px 80px rgba(2, 3, 14, 0.7),
+        0 0 70px -24px
+            hsla(
+                var(--bv-accent-h),
+                var(--bv-accent-s),
+                var(--bv-accent-l),
+                0.45
+            );
+
+    --chart-1: #22d3ee;
+    --chart-2: #60a5fa;
+    --chart-3: #2dd4bf;
+    --chart-4: #fbbf24;
+    --chart-5: #f87171;
+
+    /* Canvas: static aurora + HUD dot grid, painted once (no compositor layer). */
+    background-color: #050c14;
+    background-image:
+        radial-gradient(
+            38% 32% at 14% 16%,
+            hsla(var(--nb-h2), 95%, 58%, 0.3),
+            transparent 70%
+        ),
+        radial-gradient(
+            34% 38% at 86% 12%,
+            hsla(var(--bv-accent-h), 92%, 64%, 0.36),
+            transparent 70%
+        ),
+        radial-gradient(
+            42% 36% at 74% 92%,
+            hsla(var(--nb-h3), 90%, 60%, 0.22),
+            transparent 70%
+        ),
+        radial-gradient(
+            36% 40% at 8% 94%,
+            hsla(calc(var(--bv-accent-h) - 12), 90%, 50%, 0.2),
+            transparent 70%
+        ),
+        radial-gradient(
+            circle at 1px 1px,
+            rgba(130, 210, 255, 0.07) 1px,
+            transparent 0
+        );
+    background-size:
+        auto,
+        auto,
+        auto,
+        auto,
+        22px 22px;
+}
+
+/* Let the canvas and aurora show through the shell; the rail cards stay translucent glass. */
+:root[data-theme='nebula'] body,
+:root[data-theme='nebula']
+    :is(.bv-app-shell, .bv-main-shell, .bv-center-frame, .bv-home-page) {
+    background: transparent;
+}
+
+/* Home's photo overlays fade to --background; keep them see-through here. */
+:root[data-theme='nebula'] .bv-home-page {
+    --background: rgba(8, 10, 26, 0.35);
+}
+
+:root[data-theme='nebula'] ::selection {
+    background: hsla(
+        var(--bv-accent-h),
+        var(--bv-accent-s),
+        var(--bv-accent-l),
+        0.35
+    );
+    color: #fff;
+}
+
+:root[data-theme='nebula'] * {
+    scrollbar-color: hsla(var(--bv-accent-h), 60%, 70%, 0.28) transparent;
+}
+
+/* ==========================================================================
+   Title bar: glass strip; a light sweeps its edge once each time the app
+   wakes (focus/input after idle), since data-bv-motion flips back to active.
+   ========================================================================== */
+
+:root[data-theme='nebula'] .app-title-bar {
+    background: rgba(9, 11, 28, 0.74);
+    border-bottom-color: var(--bv-border-subtle);
+    overflow-x: clip;
+}
+
+:root[data-theme='nebula'] .app-title-bar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 35%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        hsl(var(--nb-h2), 95%, 65%),
+        var(--bv-accent-primary),
+        transparent
+    );
+    pointer-events: none;
+    transform: translateX(-100%);
+}
+
+:root[data-theme='nebula'][data-bv-motion='active'] .app-title-bar::after {
+    animation: nb-scan 1.4s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@keyframes nb-scan {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(286%);
+    }
+}
+
+:root[data-theme='nebula'] .app-title-bar-name {
+    background: var(--nb-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ==========================================================================
+   Boot-up: rails glide in once when the theme loads
+   ========================================================================== */
+
+:root[data-theme='nebula'] .bv-left-navigation {
+    animation: nb-rail-in-left 650ms var(--bv-ease-spring) backwards;
+}
+
+:root[data-theme='nebula'] .bv-right-rail-panel {
+    animation: nb-rail-in-right 650ms var(--bv-ease-spring) 80ms backwards;
+}
+
+@keyframes nb-rail-in-left {
+    from {
+        opacity: 0;
+        translate: -14px 0;
+    }
+}
+
+@keyframes nb-rail-in-right {
+    from {
+        opacity: 0;
+        translate: 14px 0;
+    }
+}
+
+/* ==========================================================================
+   Navigation: neon selection
+   ========================================================================== */
+
+:root[data-theme='nebula']
+    .bv-nav-item:is(.is-selected, .bv-nav-item-active, [data-active='true']) {
+    border-color: var(--nb-accent-a);
+    background: linear-gradient(
+        90deg,
+        hsla(var(--bv-accent-h), var(--bv-accent-s), var(--bv-accent-l), 0.22),
+        hsla(var(--nb-h2), 90%, 60%, 0.06) 65%,
+        transparent
+    );
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 0 24px -10px
+            hsla(
+                var(--bv-accent-h),
+                var(--bv-accent-s),
+                var(--bv-accent-l),
+                0.7
+            );
+}
+
+:root[data-theme='nebula']
+    .bv-nav-item:is(
+        .is-selected,
+        .bv-nav-item-active,
+        [data-active='true']
+    )::before {
+    background: linear-gradient(
+        180deg,
+        hsl(var(--nb-h2), 95%, 65%),
+        var(--bv-accent-primary)
+    );
+    box-shadow: 0 0 12px
+        hsla(var(--bv-accent-h), var(--bv-accent-s), var(--bv-accent-l), 0.8);
+}
+
+:root[data-theme='nebula']
+    .bv-nav-item:is(.is-selected, .bv-nav-item-active, [data-active='true'])
+    .bv-nav-icon-box {
+    background: var(--nb-gradient);
+    color: var(--primary-foreground);
+    box-shadow: 0 0 14px -2px
+        hsla(var(--bv-accent-h), var(--bv-accent-s), var(--bv-accent-l), 0.6);
+}
+
+/* ==========================================================================
+   Controls
+   ========================================================================== */
+
+:root[data-theme='nebula'] [data-slot='button'].bg-primary {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-image: var(--nb-gradient);
+    background-size: 170% 100%;
+    background-position: 0% 50%;
+    color: var(--primary-foreground);
+    box-shadow: 0 8px 22px -12px
+        hsla(var(--bv-accent-h), var(--bv-accent-s), var(--bv-accent-l), 0.9);
+    transition:
+        background-position 450ms var(--bv-ease-out),
+        box-shadow var(--bv-duration-normal) var(--bv-ease-out),
+        translate var(--bv-motion-feedback) var(--bv-ease-out),
+        scale var(--bv-motion-feedback) var(--bv-ease-out);
+}
+
+:root[data-theme='nebula']
+    [data-slot='button'].bg-primary:not(:disabled):hover {
+    background-position: 100% 50%;
+    box-shadow: 0 10px 28px -10px
+        hsla(var(--bv-accent-h), var(--bv-accent-s), var(--bv-accent-l), 1);
+}
+
+:root[data-theme='nebula'] [data-slot='tabs-trigger'][data-state='active'] {
+    background: linear-gradient(
+        180deg,
+        hsla(var(--bv-accent-h), var(--bv-accent-s), var(--bv-accent-l), 0.2),
+        hsla(var(--bv-accent-h), var(--bv-accent-s), var(--bv-accent-l), 0.08)
+    );
+    box-shadow: inset 0 0 0 1px var(--nb-accent-a);
+    color: #fff;
+}
+
+:root[data-theme='nebula']
+    :is(
+        [data-slot='input'],
+        [data-slot='textarea'],
+        [data-slot='select-trigger']
+    ):focus-visible,
+:root[data-theme='nebula'] .bv-focus-ring:focus-visible {
+    border-color: var(--bv-accent-primary);
+    box-shadow:
+        0 0 0 3px
+            hsla(
+                var(--bv-accent-h),
+                var(--bv-accent-s),
+                var(--bv-accent-l),
+                0.22
+            ),
+        0 0 18px -4px
+            hsla(
+                var(--bv-accent-h),
+                var(--bv-accent-s),
+                var(--bv-accent-l),
+                0.6
+            );
+}
+
+/* ==========================================================================
+   Surfaces & cards: glass edges, glow on hover
+   ========================================================================== */
+
+:root[data-theme='nebula'] .bv-entity-card {
+    transition:
+        border-color var(--bv-duration-fast) var(--bv-ease-out),
+        box-shadow var(--bv-duration-fast) var(--bv-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :root[data-theme='nebula']
+        .bv-discovery-card:not([aria-disabled='true']):hover,
+    :root[data-theme='nebula'] :is(.bv-instance-card, .bv-entity-card):hover {
+        border-color: hsla(
+            var(--bv-accent-h),
+            var(--bv-accent-s),
+            var(--bv-accent-l),
+            0.4
+        );
+        box-shadow:
+            0 0 0 1px
+                hsla(
+                    var(--bv-accent-h),
+                    var(--bv-accent-s),
+                    var(--bv-accent-l),
+                    0.35
+                ),
+            0 14px 34px -16px
+                hsla(
+                    var(--bv-accent-h),
+                    var(--bv-accent-s),
+                    var(--bv-accent-l),
+                    0.65
+                );
+    }
+}
+
+:root[data-theme='nebula']
+    :is(
+        .bv-dialog-shell,
+        [data-slot='dialog-content'],
+        [data-slot='alert-dialog-content']
+    ) {
+    border-color: var(--nb-accent-a);
+    box-shadow: var(--bv-shadow-overlay);
+}
+
+:root[data-theme='nebula'] [data-slot$='-overlay'] {
+    background-color: rgba(4, 5, 18, 0.55);
+}
+
+/* Home greeting: name in the theme gradient. */
+:root[data-theme='nebula'] .bv-home-page header h1 > span {
+    background: var(--nb-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme='nebula'] .app-title-bar::after,
+    :root[data-theme='nebula'] :is(.bv-left-navigation, .bv-right-rail-panel) {
+        animation: none;
+    }
+}
+
+/* ==========================================================================
+   Accent colors (Settings > theme color)
+   ========================================================================== */
+
+:root[data-theme='nebula'][data-theme-color='blue'] {
+    --bv-accent-h: 221;
+    --bv-accent-s: 95%;
+    --bv-accent-l: 66%;
+}
+
+:root[data-theme='nebula'][data-theme-color='green'] {
+    --bv-accent-h: 150;
+    --bv-accent-s: 70%;
+    --bv-accent-l: 52%;
+}
+
+:root[data-theme='nebula'][data-theme-color='orange'] {
+    --bv-accent-h: 25;
+    --bv-accent-s: 95%;
+    --bv-accent-l: 60%;
+}
+
+:root[data-theme='nebula'][data-theme-color='red'] {
+    --bv-accent-h: 355;
+    --bv-accent-s: 90%;
+    --bv-accent-l: 64%;
+}
+
+:root[data-theme='nebula'][data-theme-color='rose'] {
+    --bv-accent-h: 335;
+    --bv-accent-s: 90%;
+    --bv-accent-l: 66%;
+}
+
+:root[data-theme='nebula'][data-theme-color='violet'] {
+    --bv-accent-h: 275;
+    --bv-accent-s: 90%;
+    --bv-accent-l: 70%;
+}
+
+:root[data-theme='nebula'][data-theme-color='yellow'] {
+    --bv-accent-h: 45;
+    --bv-accent-s: 95%;
+    --bv-accent-l: 58%;
+}
