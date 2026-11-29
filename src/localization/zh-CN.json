@@ -3472,6 +3472,24 @@
                             "description": "更新了 Electron 和应用依赖项，以修复已知漏洞。"
                         }
                     }
+                },
+                "2026_11_29": {
+                    "title": "BetterVRCX 5.0.0",
+                    "subtitle": "全新外观，更省电脑资源。",
+                    "items": {
+                        "design": {
+                            "title": "全新 Nebula 主题与面板",
+                            "description": "可在主题设置中选择全新的青色 Nebula 主题。侧边面板现为悬浮样式，菜单更大、更易读。"
+                        },
+                        "home_photos": {
+                            "title": "每个页面都有你的照片",
+                            "description": "VRChat 照片铺满整个窗口，侧边面板呈磨砂玻璃效果：主页清晰显示，其他页面模糊调暗。随机选图会跳过打印照片，并优先显示较新的照片。"
+                        },
+                        "performance": {
+                            "title": "闲置时更轻量",
+                            "description": "一分钟无操作后，动态个人资料特效会暂停，闲置时的 BetterVRCX 几乎不占用 CPU。"
+                        }
+                    }
                 }
             }
         }

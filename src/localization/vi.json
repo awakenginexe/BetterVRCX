@@ -1924,6 +1924,24 @@
                             "description": "Cập nhật Electron và các thành phần phụ thuộc để khắc phục lỗ hổng đã biết."
                         }
                     }
+                },
+                "2026_11_29": {
+                    "title": "BetterVRCX 5.0.0",
+                    "subtitle": "Giao diện mới, nhẹ cho máy của bạn.",
+                    "items": {
+                        "design": {
+                            "title": "Giao diện Nebula và bảng mới",
+                            "description": "Chọn giao diện Nebula màu lục lam mới trong cài đặt giao diện. Các bảng bên giờ nổi lên, và menu lớn hơn, dễ đọc hơn."
+                        },
+                        "home_photos": {
+                            "title": "Ảnh của bạn trên mọi trang",
+                            "description": "Ảnh VRChat phủ kín cửa sổ phía sau các bảng kính mờ: rõ nét ở trang chủ, mờ và tối ở các trang khác. Bỏ qua ảnh in và ưu tiên ảnh mới nhất."
+                        },
+                        "performance": {
+                            "title": "Nhẹ hơn khi không dùng",
+                            "description": "Hiệu ứng hồ sơ động tạm dừng sau một phút không thao tác, nên BetterVRCX gần như không dùng CPU khi rảnh."
+                        }
+                    }
                 }
             }
         }

@@ -65,7 +65,7 @@
         "resources": "RECURSOS",
         "wiki": "Wiki",
         "get_help": "OBTER AJUDA",
-        "github": "VRCX no GitHub",
+        "github": "BetterVRCX GitHub",
         "discord": "Entre no nosso Discord",
         "update_available": "Atualização disponível",
         "update": "Atualizar",
@@ -3274,6 +3274,24 @@
                         "security": {
                             "title": "Atualizações de segurança",
                             "description": "O Electron e as dependências foram atualizados para corrigir vulnerabilidades conhecidas."
+                        }
+                    }
+                },
+                "2026_11_29": {
+                    "title": "BetterVRCX 5.0.0",
+                    "subtitle": "Um visual novo e leve para o seu PC.",
+                    "items": {
+                        "design": {
+                            "title": "Novo tema Nebula e painéis",
+                            "description": "Escolha o novo tema ciano Nebula nas configurações de tema. Os painéis laterais agora flutuam, e o menu está maior e mais fácil de ler."
+                        },
+                        "home_photos": {
+                            "title": "Sua foto em todas as páginas",
+                            "description": "Uma foto do VRChat preenche a janela atrás de painéis de vidro fosco: nítida no Início, desfocada e escura nas outras páginas. Impressões são ignoradas e suas fotos mais recentes têm preferência."
+                        },
+                        "performance": {
+                            "title": "Mais leve em repouso",
+                            "description": "Efeitos de perfil animados pausam após um minuto sem uso, então o BetterVRCX ocioso quase não usa CPU."
                         }
                     }
                 }

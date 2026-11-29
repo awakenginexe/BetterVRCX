@@ -75,7 +75,7 @@
         "resources": "ERŐFORRÁSOK",
         "wiki": "Wiki",
         "get_help": "SEGÍTSÉG",
-        "github": "VRCX a GitHubon",
+        "github": "BetterVRCX GitHub",
         "discord": "Csatlakozz a Discordhoz",
         "changelog": "Változásnapló",
         "update_available": "Frissítés elérhető",
@@ -3424,6 +3424,24 @@
                         "security": {
                             "title": "Biztonsági frissítések",
                             "description": "Frissített Electron és függőségek az ismert sebezhetőségek javításához."
+                        }
+                    }
+                },
+                "2026_11_29": {
+                    "title": "BetterVRCX 5.0.0",
+                    "subtitle": "Új megjelenés, amely kíméli a gépedet.",
+                    "items": {
+                        "design": {
+                            "title": "Új Nebula téma és panelek",
+                            "description": "Válaszd az új cián Nebula témát a témabeállításokban. Az oldalsó panelek most lebegnek, a menü pedig nagyobb és jobban olvasható."
+                        },
+                        "home_photos": {
+                            "title": "A fotód minden oldalon",
+                            "description": "Egy VRChat fotó tölti ki az ablakot a matt üveg panelek mögött: a kezdőlapon élesen, a többi oldalon elmosva és sötétítve. A nyomatokat kihagyja, a legújabb fotókat részesíti előnyben."
+                        },
+                        "performance": {
+                            "title": "Kisebb terhelés tétlenül",
+                            "description": "Az animált profileffektusok egy perc tétlenség után szünetelnek, így a tétlen BetterVRCX szinte nem használ processzort."
                         }
                     }
                 }

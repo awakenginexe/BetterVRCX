@@ -1,5 +1,23 @@
 # Changelog
 
+## 5.0.0
+
+BetterVRCX 5.0 redesigns the whole app, and it stays light on your PC.
+
+- **New Nebula theme.** A dark theme with cyan, teal, and blue glows. Choose **Nebula** in the theme settings.
+- **Floating side panels.** Both side panels float as rounded cards. The menu is bigger, with icon tiles and a clearer selected item, and sub-menu items highlight more gently.
+- **Your photo on every page.** Your background photo fills the whole window behind frosted-glass side panels: clear on Home, and blurred and darkened on every other page.
+- **Every page matches.** Game Log, Favorites, Social, World, Avatars, Tools, and the other pages turn see-through over the blurred photo. Table headers and pop-ups stay frosted so text remains easy to read.
+- **Smarter random photos.** Random backgrounds skip VRChat prints and portrait shots, favor your newest photos, and avoid repeating the last 10.
+- **Lighter when idle.** Animated profile effects pause after a minute without input, so an idle BetterVRCX uses almost no CPU. The online-players dot on Home no longer blinks.
+- **Help menu.** **BetterVRCX GitHub** replaces the old VRCX GitHub and Discord links.
+
+### Fixed
+
+- In **Screenshot Metadata**, previous and next now follow the search results in the order shown, instead of jumping to your oldest photos.
+
+**Windows downloads:** choose the Setup file to install, or the ZIP for a portable copy. Back up your data before updating.
+
 ## 4.5.0
 
 Hover over a friend in the sidebar to see useful details without opening their profile.

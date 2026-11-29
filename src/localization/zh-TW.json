@@ -87,7 +87,7 @@
         "resources": "資源",
         "wiki": "Wiki",
         "get_help": "取得協助",
-        "github": "在 GitHub 上查看 VRCX",
+        "github": "BetterVRCX GitHub",
         "discord": "加入我們的 Discord",
         "changelog": "最新更新",
         "update_available": "有可用更新",
@@ -3449,6 +3449,24 @@
                         "security": {
                             "title": "安全更新",
                             "description": "更新了 Electron 和應用程式相依套件，以修復已知漏洞。"
+                        }
+                    }
+                },
+                "2026_11_29": {
+                    "title": "BetterVRCX 5.0.0",
+                    "subtitle": "全新外觀，更省電腦資源。",
+                    "items": {
+                        "design": {
+                            "title": "全新 Nebula 主題與面板",
+                            "description": "可在主題設定中選擇全新的青色 Nebula 主題。側邊面板現為懸浮樣式，選單更大、更易讀。"
+                        },
+                        "home_photos": {
+                            "title": "每個頁面都有你的照片",
+                            "description": "VRChat 照片鋪滿整個視窗，側邊面板呈霧面玻璃效果：首頁清晰顯示，其他頁面模糊調暗。隨機選圖會略過列印照片，並優先顯示較新的照片。"
+                        },
+                        "performance": {
+                            "title": "閒置時更輕量",
+                            "description": "一分鐘無操作後，動態個人檔案特效會暫停，閒置時的 BetterVRCX 幾乎不占用 CPU。"
                         }
                     }
                 }

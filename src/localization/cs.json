@@ -2124,6 +2124,24 @@
                             "description": "Aktualizované prostředí Electron a závislosti opravují známé zranitelnosti."
                         }
                     }
+                },
+                "2026_11_29": {
+                    "title": "BetterVRCX 5.0.0",
+                    "subtitle": "Nový vzhled, který šetří váš počítač.",
+                    "items": {
+                        "design": {
+                            "title": "Nový motiv Nebula a panely",
+                            "description": "Vyberte nový azurový motiv Nebula v nastavení motivu. Boční panely nyní plují a nabídka je větší a čitelnější."
+                        },
+                        "home_photos": {
+                            "title": "Vaše fotka na každé stránce",
+                            "description": "Fotka z VRChatu vyplní okno za panely z matného skla: na domovské stránce ostrá, na ostatních rozmazaná a ztmavená. Výběr vynechává výtisky a upřednostňuje nejnovější fotky."
+                        },
+                        "performance": {
+                            "title": "Úspornější při nečinnosti",
+                            "description": "Animované efekty profilu se po minutě bez aktivity pozastaví, takže nečinný BetterVRCX téměř nevyužívá procesor."
+                        }
+                    }
                 }
             }
         }

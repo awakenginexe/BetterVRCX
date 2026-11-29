@@ -2429,6 +2429,24 @@
                             "description": "Electron et les dépendances ont été mis à jour pour corriger des vulnérabilités connues."
                         }
                     }
+                },
+                "2026_11_29": {
+                    "title": "BetterVRCX 5.0.0",
+                    "subtitle": "Un nouveau look qui ménage votre PC.",
+                    "items": {
+                        "design": {
+                            "title": "Nouveau thème Nebula et panneaux",
+                            "description": "Choisissez le nouveau thème cyan Nebula dans les paramètres de thème. Les panneaux latéraux flottent désormais et le menu est plus grand et plus lisible."
+                        },
+                        "home_photos": {
+                            "title": "Votre photo sur chaque page",
+                            "description": "Une photo VRChat remplit la fenêtre derrière des panneaux en verre dépoli : nette sur l'accueil, floutée et assombrie ailleurs. Les impressions sont ignorées et vos photos récentes privilégiées."
+                        },
+                        "performance": {
+                            "title": "Plus léger au repos",
+                            "description": "Les effets de profil animés se mettent en pause après une minute d'inactivité : BetterVRCX inactif n'utilise presque plus le processeur."
+                        }
+                    }
                 }
             }
         }

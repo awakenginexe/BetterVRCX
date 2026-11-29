@@ -1,4 +1,11 @@
 const whatsNewReleases = Object.freeze({
+    '2026.11.29': {
+        items: [
+            { key: 'design', icon: 'mouse-pointer-click' },
+            { key: 'home_photos', icon: 'folder-heart' },
+            { key: 'performance', icon: 'refresh-cw' }
+        ]
+    },
     '2026.11.05': {
         items: [
             { key: 'friend_details', icon: 'mouse-pointer-click' },

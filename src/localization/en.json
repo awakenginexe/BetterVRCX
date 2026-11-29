@@ -177,7 +177,7 @@
         "resources": "RESOURCES",
         "wiki": "Wiki",
         "get_help": "GET HELP",
-        "github": "VRCX on GitHub",
+        "github": "BetterVRCX GitHub",
         "discord": "Join our Discord",
         "changelog": "Changelog",
         "update_available": "Update available",
@@ -1147,6 +1147,7 @@
                     "theme_mode_light": "Light",
                     "theme_mode_dark": "Dark",
                     "theme_mode_midnight": "Midnight",
+                    "theme_mode_nebula": "Nebula",
                     "theme_mode_blue": "Blue",
                     "theme_mode_darkblue": "Dark Blue",
                     "theme_mode_amoled": "Amoled",
@@ -3771,6 +3772,24 @@
                         "security": {
                             "title": "Security updates",
                             "description": "Updated Electron and app dependencies to address known vulnerabilities."
+                        }
+                    }
+                },
+                "2026_11_29": {
+                    "title": "BetterVRCX 5.0.0",
+                    "subtitle": "A fresh look that stays light on your PC.",
+                    "items": {
+                        "design": {
+                            "title": "New Nebula theme and panels",
+                            "description": "Pick the new cyan Nebula theme in theme settings. Side panels now float, and the menu is bigger and easier to read."
+                        },
+                        "home_photos": {
+                            "title": "Your photo on every page",
+                            "description": "A VRChat photo fills the window behind frosted-glass panels: clear on Home, blurred and dark on other pages. Picks skip prints and favor your newest photos."
+                        },
+                        "performance": {
+                            "title": "Lighter when idle",
+                            "description": "Animated profile effects pause after a minute without input, so an idle BetterVRCX uses almost no CPU."
                         }
                     }
                 }
