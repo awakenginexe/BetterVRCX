@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a data-virustotal-file="BetterVRCX.exe" href="https://www.virustotal.com/gui/file/50719875391c2ff9a65c9d220069b0202ebd9c2cbf29495609670f3c1f0e109e">
+  <a data-virustotal-file="BetterVRCX.exe" href="https://www.virustotal.com/gui/file/d567a22ece94469f086c86a9c74f4027af206271bac5ac1353cfb01c0ed9025d">
     <img alt="VirusTotal scan for BetterVRCX.exe" src="README/VirusTotal-BetterVRCX.svg" />
   </a>
 </p>
