@@ -266,6 +266,16 @@ const toolDefinitions = [
         descriptionKey: 'view.tools.other.edit_invite_message_description',
         navEligible: true,
         action: { type: 'dialog', dialogKey: 'edit-invite-messages' }
+    },
+    {
+        key: 'set-avatar-tags',
+        category: 'other',
+        iconKey: 'tags',
+        navIcon: 'ri-price-tag-3-line',
+        titleKey: 'view.tools.other.set_avatar_tags',
+        descriptionKey: 'view.tools.other.set_avatar_tags_description',
+        navEligible: true,
+        action: { type: 'dialog', dialogKey: 'set-avatar-tags' }
     }
 ];
 

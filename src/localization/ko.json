@@ -725,6 +725,7 @@
                 "capacity": "인원 제한",
                 "heat": "히트",
                 "popularity": "인기",
+                "created": "최초 업로드",
                 "created_at": "최초 업로드",
                 "last_updated": "마지막 업데이트",
                 "publication_date": "Publication Date",
@@ -841,6 +842,7 @@
                 "announcement": "공지사항",
                 "rules": "규칙",
                 "members": "회원",
+                "created": "설립일",
                 "created_at": "설립일",
                 "links": "링크",
                 "url": "그룹 URL",
@@ -1951,6 +1953,24 @@
                         "performance": {
                             "title": "대기 중 더 가볍게",
                             "description": "1분 동안 입력이 없으면 애니메이션 프로필 효과가 일시 정지되어, 대기 중인 BetterVRCX는 CPU를 거의 사용하지 않습니다."
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "새 기능과 수정 사항.",
+                    "items": {
+                        "explore": {
+                            "title": "인스턴스 탐색",
+                            "description": "새 Explore Instances 페이지에서 인스턴스와 이벤트를 둘러보세요."
+                        },
+                        "avatars_queue": {
+                            "title": "아바타 태그와 대기열 알람",
+                            "description": "Tools의 Set Avatar Tags로 내 아바타의 콘텐츠 태그를 편집하세요. Queue Ready Alarm을 켜면 대기열이 준비됐을 때 소리로 알려 줍니다."
+                        },
+                        "fixes": {
+                            "title": "수정 및 보안",
+                            "description": "설치 프로그램의 Start BetterVRCX 옵션으로 앱이 다시 실행되고, 투명 패널이 배경 색을 그대로 유지합니다. 보안 업데이트도 포함됩니다."
                         }
                     }
                 }

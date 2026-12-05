@@ -84,6 +84,10 @@ vi.mock('../../../api', () => ({
     instanceRequest: { selfInvite: vi.fn().mockResolvedValue({}) },
     miscRequest: { closeInstance: vi.fn().mockResolvedValue({}) }
 }));
+vi.mock('../../../composables/useRecentActions', () => ({
+    isActionRecent: () => false,
+    recordRecentAction: vi.fn()
+}));
 vi.mock('../../../services/config', () => ({
     default: {
         getBool: vi.fn().mockResolvedValue(false),

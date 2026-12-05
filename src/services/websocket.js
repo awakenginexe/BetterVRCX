@@ -33,8 +33,6 @@ import { runSetCurrentUserLocationFlow } from '../coordinators/locationCoordinat
 import { watchState } from './watchState';
 import { useEconomyStore } from '../stores/economy';
 
-import * as workerTimers from 'worker-timers';
-
 let webSocket = null;
 let lastWebSocketMessage = '';
 let socketGeneration = 0;
@@ -130,7 +128,7 @@ function connectWebSocket(token) {
         if (AppDebug.debugWebSocket) {
             console.log('WebSocket closed', { code, reason });
         }
-        workerTimers.setTimeout(() => {
+        setTimeout(() => {
             if (
                 watchState.isLoggedIn &&
                 watchState.isFriendsLoaded &&

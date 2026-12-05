@@ -15,6 +15,9 @@
     <AutoChangeStatusDialog
         :isAutoChangeStatusDialogVisible="autoChangeStatus"
         @close="closeDialog('autoChangeStatus')" />
+    <SetAvatarTagsDialog
+        :setAvatarTagsDialog="{ visible: setAvatarTags, avatarId: setAvatarTagsAvatarId }"
+        @update:setAvatarTagsDialog="closeSetAvatarTagsDialog" />
 </template>
 
 <script setup>
@@ -35,6 +38,7 @@
     import ExportFriendsListDialog from '../dialogs/ExportFriendsListDialog.vue';
     import GroupCalendarDialog from '../dialogs/GroupCalendarDialog.vue';
     import NoteExportDialog from '../dialogs/NoteExportDialog.vue';
+    import SetAvatarTagsDialog from '../../../components/dialogs/AvatarDialog/SetAvatarTagsDialog.vue';
 
     const { friends } = storeToRefs(useFriendStore());
     const toolsStore = useToolsStore();
@@ -49,8 +53,10 @@
         exportDiscordNames,
         exportFriendsList,
         groupCalendar,
-        noteExport
+        noteExport,
+        setAvatarTags,
+        setAvatarTagsAvatarId
     } = storeToRefs(toolsStore);
 
-    const { closeDialog } = toolsStore;
+    const { closeDialog, closeSetAvatarTagsDialog } = toolsStore;
 </script>

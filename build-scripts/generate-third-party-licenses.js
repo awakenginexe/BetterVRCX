@@ -399,9 +399,21 @@ function resolveNugetMetadata(packageName, version) {
             )
         );
 
-        metadata.noticeText = normalizeWhitespace(
-            readFileIfExists(resolvedLicensePath)
-        );
+        // native packages (e.g. SkiaSharp) also bundle libraries whose notices must ship with them
+        const bundledNoticesName = fs
+            .readdirSync(packageDir)
+            .find((fileName) => /^third-party-notices\.txt$/i.test(fileName));
+        const bundledNotices = bundledNoticesName
+            ? normalizeWhitespace(
+                  readFileIfExists(path.join(packageDir, bundledNoticesName))
+              )
+            : '';
+        metadata.noticeText = [
+            normalizeWhitespace(readFileIfExists(resolvedLicensePath)),
+            bundledNotices
+        ]
+            .filter(Boolean)
+            .join('\n\n');
     }
 
     metadata.needsReview = !metadata.license && !metadata.noticeText;

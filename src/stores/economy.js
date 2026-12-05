@@ -2,6 +2,7 @@ import { computed, ref, watch } from 'vue';
 import { defineStore } from 'pinia';
 import marketplaceRequest from '../api/marketplace';
 import miscRequest from '../api/misc';
+import configRepository from '../services/config';
 import { watchState } from '../services/watchState';
 import { useUserStore } from './user';
 import { useNotificationsSettingsStore } from './settings/notifications';
@@ -118,11 +119,37 @@ export const useEconomyStore = defineStore('Economy', () => {
             balance.value = json.balance;
     }
 
+    // Some free listings always fail to claim; remember them so the dialog stops offering them.
+    async function getFailedListingIds(userId) {
+        try {
+            const ids = JSON.parse(
+                await configRepository.getString(
+                    `VRCX_failedFreeListingIds_${userId}`,
+                    '[]'
+                )
+            );
+            return new Set(Array.isArray(ids) ? ids : []);
+        } catch {
+            return new Set();
+        }
+    }
+
+    async function addFailedListingIds(userId, listingIds) {
+        if (!listingIds.length) return;
+        const failedIds = await getFailedListingIds(userId);
+        for (const id of listingIds) failedIds.add(id);
+        await configRepository.setString(
+            `VRCX_failedFreeListingIds_${userId}`,
+            JSON.stringify([...failedIds])
+        );
+    }
+
     async function checkFreeStoreItems() {
         if (!settings.freeStoreItemNotifications || !watchState.isLoggedIn)
             return;
         const token = generation;
         const userId = userStore.currentUser.id;
+        const failedListingIds = await getFailedListingIds(userId);
         const results = await Promise.all(
             storeIds.map((storeId) =>
                 marketplaceRequest.getStoreShelves({
@@ -144,7 +171,8 @@ export const useEconomyStore = defineStore('Economy', () => {
                         listing.active &&
                         price(listing) === 0 &&
                         !isOwned(listing) &&
-                        !shownListingIds.has(listing.id)
+                        !shownListingIds.has(listing.id) &&
+                        !failedListingIds.has(listing.id)
                     )
                         freeListings.set(listing.id, listing);
                 }
@@ -222,6 +250,7 @@ export const useEconomyStore = defineStore('Economy', () => {
         isClaiming.value = true;
         claimFailed.value = false;
         let claimed = 0;
+        const failedListingIds = [];
         try {
             for (const listing of [...freeStoreItemDialog.value.listings]) {
                 if (!isCurrent(token, userId)) break;
@@ -246,9 +275,13 @@ export const useEconomyStore = defineStore('Economy', () => {
                         );
                 } catch (err) {
                     if (isCurrent(token, userId)) claimFailed.value = true;
+                    failedListingIds.push(listing.id);
                     console.error('Failed to claim free store item:', err);
                 }
             }
+            await addFailedListingIds(userId, failedListingIds).catch(
+                console.error
+            );
             if (isCurrent(token, userId)) {
                 freeStoreItemDialog.value.visible =
                     freeStoreItemDialog.value.listings.length > 0;

@@ -33,12 +33,16 @@
             "month": "か月",
             "day": "日",
             "hour": "時間",
+            "min": "分",
+            "sec": "秒",
             "minute": "分",
             "second": "秒",
             "years": "年",
             "months": "か月",
             "days": "日",
             "hours": "時間",
+            "mins": "分",
+            "secs": "秒",
             "minutes": "分",
             "seconds": "秒"
         },
@@ -1685,6 +1689,7 @@
                 "capacity": "最大人数",
                 "heat": "ヒート",
                 "popularity": "人気度",
+                "created": "作成日時",
                 "created_at": "作成日時",
                 "last_updated": "最終更新日時",
                 "publication_date": "公開日時",
@@ -1829,11 +1834,14 @@
                 "announcement": "お知らせ",
                 "rules": "ルール",
                 "members": "メンバー数",
+                "created": "作成日時",
                 "created_at": "作成日時",
                 "links": "リンク",
                 "url": "グループURL",
                 "url_tooltip": "URLをコピー",
                 "id": "グループID",
+                "copy_id": "IDをコピー",
+                "copy_url": "URLをコピー",
                 "id_tooltip": "IDをコピー",
                 "joined_at": "参加日時",
                 "roles": "ロール",
@@ -3405,7 +3413,8 @@
             "cta": "わかった！",
             "common": {
                 "got_it": "わかった！",
-                "view_changelog": "変更履歴を表示"
+                "view_changelog": "変更履歴を表示",
+                "support": "VRCX をサポート"
             },
             "releases": {
                 "2026_05_03": {
@@ -3485,6 +3494,24 @@
                         "performance": {
                             "title": "放置中はさらに軽く",
                             "description": "操作がない状態が1分続くと、アニメーションするプロフィール効果が一時停止し、放置中のCPU使用率はほぼゼロになります。"
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "新機能と修正。",
+                    "items": {
+                        "explore": {
+                            "title": "インスタンスを探す",
+                            "description": "新しい Explore Instances ページでインスタンスやイベントを探せます。"
+                        },
+                        "avatars_queue": {
+                            "title": "アバタータグと待機列アラーム",
+                            "description": "ツールの Set Avatar Tags で自分のアバターのコンテンツタグを編集できます。Queue Ready Alarm をオンにすると、待機列の準備ができたときに音で知らせます。"
+                        },
+                        "fixes": {
+                            "title": "修正とセキュリティ",
+                            "description": "インストーラーの「Start BetterVRCX」でアプリが起動するようになり、透明なパネルが背景の色を保つようになりました。セキュリティ更新も含まれます。"
                         }
                     }
                 }

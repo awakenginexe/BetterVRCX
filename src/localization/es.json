@@ -893,6 +893,7 @@
                 "capacity": "Capacidad",
                 "heat": "Calor",
                 "popularity": "Popularidad",
+                "created": "Creado el",
                 "created_at": "Creado el",
                 "last_updated": "Última Actualización",
                 "publication_date": "Fecha de Publicación",
@@ -1011,6 +1012,7 @@
                 "announcement": "Anuncio",
                 "rules": "Reglas",
                 "members": "Miembros",
+                "created": "Creado el",
                 "created_at": "Creado el",
                 "links": "Enlaces",
                 "url": "URL del Grupo",
@@ -2256,6 +2258,24 @@
                         "performance": {
                             "title": "Más ligero en reposo",
                             "description": "Los efectos de perfil animados se pausan tras un minuto sin actividad, así BetterVRCX en reposo casi no usa CPU."
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "Nuevas funciones y correcciones.",
+                    "items": {
+                        "explore": {
+                            "title": "Explorar instancias",
+                            "description": "Explora instancias y eventos en la nueva página Explore Instances."
+                        },
+                        "avatars_queue": {
+                            "title": "Etiquetas de avatar y alarma de cola",
+                            "description": "Edita las etiquetas de contenido de tus avatares con Set Avatar Tags en Tools. Activa Queue Ready Alarm para oír cuándo tu cola está lista."
+                        },
+                        "fixes": {
+                            "title": "Correcciones y seguridad",
+                            "description": "La opción Start BetterVRCX del instalador vuelve a abrir la app, los paneles transparentes conservan los colores de tu fondo y se incluyen actualizaciones de seguridad."
                         }
                     }
                 }

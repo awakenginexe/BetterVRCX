@@ -92,6 +92,10 @@
     "common": {
         "no_data": "No data",
         "no_matching_records": "No matching records",
+        "tabs": {
+            "scroll_left": "Scroll tabs left",
+            "scroll_right": "Scroll tabs right"
+        },
         "feature_relocated": {
             "title": "Deprecation Notice",
             "description": "This feature will be removed in a future update. Please use {feature} instead."
@@ -121,12 +125,16 @@
             "month": "month",
             "day": "day",
             "hour": "hour",
+            "min": "min",
+            "sec": "sec",
             "minute": "minute",
             "second": "second",
             "years": "years",
             "months": "months",
             "days": "days",
             "hours": "hours",
+            "mins": "mins",
+            "secs": "secs",
             "minutes": "minutes",
             "seconds": "seconds"
         },
@@ -147,6 +155,7 @@
     "nav_tooltip": {
         "home": "Home",
         "friends_locations": "Friends Locations",
+        "explore_instances": "Explore Instances",
         "feed": "Feed",
         "game_log": "Game Log",
         "player_list": "Player List",
@@ -170,6 +179,7 @@
         "help_support": "Help & Support",
         "expand_menu": "Expand Menu",
         "collapse_menu": "Collapse Menu",
+        "expand_sidebar": "Expand Sidebar",
         "toggle_theme": "Toggle Theme",
         "world": "World"
     },
@@ -403,6 +413,12 @@
             "separate_same_instance_friends": "Separate Same Instance Friends",
             "loading_more": "Loading more..."
         },
+        "explore_instances": {
+            "refresh_tooltip": "Refresh",
+            "load_more": "Load more",
+            "no_results": "Nothing here right now",
+            "load_failed": "Failed to load this shelf"
+        },
         "game_log": {
             "filter_placeholder": "Filter",
             "search_placeholder": "Search",
@@ -473,6 +489,9 @@
                 "sort_name": "Sort by name",
                 "sort_update": "Sort by update",
                 "sort_created": "Sort by created"
+            },
+            "marketplace": {
+                "header": "Marketplace"
             },
             "group": {
                 "header": "Group"
@@ -556,6 +575,7 @@
             "filter_placeholder": "Filter",
             "search_placeholder": "Search",
             "refresh_tooltip": "Refresh",
+            "clear_type_placeholder": "Clear all moderations",
             "filters": {
                 "block": "Block",
                 "unblock": "Unblock",
@@ -581,7 +601,8 @@
                 "invite": "Invite",
                 "decline": "Decline",
                 "delete_log": "Delete log",
-                "decline_with_message": "Decline with message"
+                "decline_with_message": "Decline with message",
+                "open_moderation": "Open moderation"
             },
             "bulk": {
                 "select_all": "Select all",
@@ -634,7 +655,8 @@
                     "report": {
                         "closed": "Moderation Report Closed"
                     },
-                    "contentrestriction": "Moderation Content Restriction"
+                    "contentrestriction": "Moderation Content Restriction",
+                    "sanction": "Moderation Sanction"
                 },
                 "instance": {
                     "closed": "Instance Closed",
@@ -813,7 +835,13 @@
             "group": {
                 "header": "Group",
                 "calendar": "Calendar",
-                "calendar_description": "Group Events Calendar"
+                "calendar_description": "Group Events Calendar",
+                "blocked_groups": "Blocked Groups",
+                "blocked_groups_description": "View and unblock groups you have blocked",
+                "group_invites": "Group Invites",
+                "group_invites_description": "Accept, decline or block pending group invites",
+                "group_moderation": "Group Moderation",
+                "group_moderation_description": "Open moderation for groups you manage and see pending join requests"
             },
             "user": {
                 "discord_names_description": "Find the Discord usernames of your VRChat friends",
@@ -889,10 +917,31 @@
                 "registry_backup": "VRChat Registry Backup",
                 "registry_backup_description": "Create or restore a VRChat registry backup"
             },
+            "marketplace": {
+                "header": "Marketplace",
+                "vrchat_store": "VRChat Store",
+                "vrchat_store_description": "Browse and buy items from the VRChat store",
+                "search_placeholder": "Search store",
+                "refresh_tooltip": "Refresh store",
+                "free": "Free",
+                "vrc_plus_price": "{price} with VRC+",
+                "credits": "{credits}V",
+                "buy": "Buy",
+                "owned": "Owned",
+                "days_left": "{days}d left"
+            },
             "other": {
                 "header": "Other",
                 "edit_invite_message": "Edit Invite Messages",
-                "edit_invite_message_description": "Edit invite and invite response messages"
+                "edit_invite_message_description": "Edit invite and invite response messages",
+                "moderation_reports": "My Reports",
+                "moderation_reports_description": "View and delete moderation reports you have submitted",
+                "purchase_history": "Purchase History",
+                "purchase_history_description": "View items you have purchased from the VRChat store and marketplace",
+                "set_avatar_tags": "Set Avatar Tags",
+                "set_avatar_tags_description": "Bulk edit content tags on your own avatars",
+                "info_push": "Info Push",
+                "info_push_description": "Browse VRChat info push announcements and content"
             }
         },
         "profile": {
@@ -904,6 +953,7 @@
                 "header": "Game Info",
                 "online_users": "Online Users",
                 "user_online": "{count} users online.",
+                "instances_active": "{count} active instances.",
                 "refresh": "Click to refresh"
             },
             "config_json": "Config JSON",
@@ -1102,7 +1152,9 @@
                     "auto_change_status_groups": "Only count friends from",
                     "auto_change_status_groups_placeholder": "Choose Groups",
                     "auto_accept_invite_groups": "Only accept from",
-                    "auto_accept_invite_groups_placeholder": "Choose Groups"
+                    "auto_accept_invite_groups_placeholder": "Choose Groups",
+                    "auto_accept_invite_statuses": "Only accept when my status is",
+                    "auto_accept_invite_statuses_placeholder": "All Statuses"
                 },
                 "legal_notice": {
                     "header": "Legal Notice",
@@ -1163,6 +1215,8 @@
                     "show_status_bar": "Show Status Bar",
                     "age_gated_instances": "Show Age-Gated Instances",
                     "age_gated_instances_description": "Show age-restricted instances. When disabled, these instances are hidden and shown as restricted.",
+                    "closed_instances": "Show Closed Instances",
+                    "closed_instances_description": "Show instances that have been closed. When disabled, closed instances are hidden from the world instance list.",
                     "nicknames": "Friend Memo Nicknames",
                     "nicknames_description": "Show your custom memo names after usernames.",
                     "sort_favorite_by": "Sort Favorites by",
@@ -1187,7 +1241,10 @@
                     "vrc_profile_backgrounds": "VRChat Profile Backgrounds",
                     "vrc_profile_backgrounds_description": "Show profile backgrounds in user dialog, e.g. color gradient or VRC+ background.",
                     "vrc_profile_backgrounds_opacity": "Profile Background Opacity",
-                    "vrc_profile_backgrounds_opacity_description": "Higher values will impact text readability."
+                    "vrc_profile_backgrounds_opacity_description": "Higher values will impact text readability.",
+                    "vrc_profile_cosmetics": "Profile Cosmetics",
+                    "cosmetics_description": "Shows icon frame and profile effects",
+                    "show_cosmetics": "Show Cosmetics"
                 },
                 "display": {
                     "header": "Display"
@@ -1260,12 +1317,31 @@
             "notifications": {
                 "notifications": {
                     "header": "Notifications",
+                    "busy_warning": "Notifications are disabled while your status is set to Do Not Disturb.",
                     "layout": "Notification View",
                     "layout_notification_center": "Notification Center",
                     "layout_table": "Notifications Page",
                     "notification_filter": "Notification Filters",
+                    "notification_filter_description": "Choose which events show desktop, overlay and text-to-speech notifications",
+                    "notification_alarm": "Notification Alarm",
+                    "notification_alarm_sound": "Alarm Sound",
+                    "notification_alarm_sound_default": "Default chime",
+                    "notification_alarm_sound_browse": "Browse",
+                    "notification_alarm_sound_reset": "Reset",
+                    "notification_alarm_sound_preview": "Preview",
+                    "notification_alarm_sound_stop": "Stop",
+                    "notification_alarm_volume": "Alarm Volume",
+                    "notification_alarm_sound_invalid": "Unsupported or invalid audio file (max 50 MB)",
+                    "notification_alarm_description": "Play a chime and flash the taskbar icon for selected notifications, even while \"Do Not Disturb\" is enabled.",
                     "test_notification": "Send Test Notification",
                     "test_message": "Test notification.",
+                    "inventory_notifications": {
+                        "header": "Inventory & Store",
+                        "inventory_bundle_notifications": "Unredeemed Bundles",
+                        "inventory_bundle_notifications_description": "Notify when a bundle in your inventory is ready to redeem.",
+                        "free_store_item_notifications": "Free Store Items",
+                        "free_store_item_notifications_description": "Notify when a new free item is available in the store."
+                    },
                     "steamvr_notifications": {
                         "header": "SteamVR Notifications",
                         "steamvr_overlay": "SteamVR Overlay",
@@ -1293,7 +1369,9 @@
                         "header": "Desktop Notifications",
                         "when_to_display": "Show Desktop Notifications",
                         "when_to_display_vr": "Show VR Notifications",
-                        "desktop_notification_while_afk": "Show Notifications While AFK"
+                        "desktop_notification_while_afk": "Show Notifications While AFK",
+                        "queue_ready_alarm": "Queue Ready Alarm",
+                        "queue_ready_alarm_description": "Play a chime and flash the taskbar (Windows) when a queued instance is ready, even while Busy"
                     },
                     "text_to_speech": {
                         "header": "Text-To-Speech",
@@ -1343,11 +1421,13 @@
                     "instance_type_player_count": "Instance Type & Player Count",
                     "join_button": "Join Button (Public Only)",
                     "show_details_in_private": "Show Details in Private Instances",
+                    "show_details_in_private_tooltip": "Show world and instance details for Invite, Invite+ and Group Members instances, or while using the Ask Me status",
                     "show_images": "Show World Images",
                     "show_current_platform": "Show Current Platform",
                     "world_integration": "World Integration",
                     "world_integration_tooltip": "Show \"Watching/Listening to\" for Popcorn Palace, PyPyDance, VRDancing and LS Media",
                     "display_world_name_as_discord_status": "Use World Name as Activity",
+                    "display_world_name_as_discord_status_tooltip": "Show the world name instead of \"VRChat\" in your Discord status, e.g. \"Playing The Black Cat\"",
                     "show_media_images": "Show Media Images",
                     "show_media_images_tooltip": "Use the thumbnail of the currently playing video when the world's media player provides one"
                 },
@@ -1549,7 +1629,8 @@
                         "filter_favorites": "Favorites",
                         "filter_friends": "Friends",
                         "filter_everyone": "Everyone",
-                        "message_timeout": "Message Timeout"
+                        "message_timeout": "Message Timeout",
+                        "type_filter_placeholder": "Filter"
                     },
                     "timeout_hud": {
                         "header": "User Timeout HUD",
@@ -1591,6 +1672,7 @@
                 "vrchat_team": "VRChat Team",
                 "age_verified": "Age Verified",
                 "trust_level": "Trust Level",
+                "account_standing": "Account Standing",
                 "mutual_friends": "Mutual Friends",
                 "open_in_discord": "Open in Discord",
                 "discord": "Discord",
@@ -1634,6 +1716,7 @@
                 "edit_language": "Language",
                 "edit_bio": "Bio",
                 "edit_pronouns": "Pronouns",
+                "report_user": "Report User",
                 "report_hacking": "Report For Hacking",
                 "unfriend": "Unfriend",
                 "unfriend_success_msg": "Unfriended",
@@ -1654,6 +1737,11 @@
                 "instance_users": "Users:",
                 "instance_friends_tooltip": "Friends in this instance",
                 "instance_game_version": "Game Version:",
+                "instance_languages": "Languages:",
+                "instance_creation_language": "Set by instance creator",
+                "instance_description": "Description:",
+                "instance_category": "Category:",
+                "instance_vibes": "Vibes:",
                 "last_join": "Last Join",
                 "instance_queuing_enabled": "Queuing Enabled",
                 "instance_disabled_content": "Disabled Content:",
@@ -1689,17 +1777,21 @@
                 "copy_id": "Copy ID",
                 "copy_url": "Copy URL",
                 "copy_display_name": "Copy DisplayName",
+                "icon_hides_avatar": "When a user icon is set, avatar info is hidden. This also hides avatar changes in the feed",
                 "vrcplus_hides_avatar": "When a VRC+ profile photo is set, avatar info is hidden. This also hides avatar changes in the feed",
                 "instance_full": "Full",
                 "instance_closed_at": "Instance closed at",
                 "instance_age_restricted": "Restricted",
                 "instance_age_restricted_tooltip": "In an age-restricted instance",
                 "close_instance": "Close Instance",
+                "rename_instance": "Rename Instance",
                 "instance_age_gated": "Age Gated",
                 "instance_role_restricted": "Role Restricted",
+                "instance_calendar_event": "Calendar Event",
                 "open_previous_instance": "Open Previous Instances",
                 "show_mutual_friends": "Show Mutual Friends",
                 "show_discord_connections": "Show Discord Connections",
+                "reduced_profile_animations": "Reduced Profile Animations",
                 "instance_minimum_avatar_performance": "Minimum Avatar Performance",
                 "current_instance": "Current Instance",
                 "economy_creator": "Economy Creator",
@@ -1708,11 +1800,13 @@
                 "instance_hype_train_contributors": "Contributors:",
                 "instance_hype_train_started": "Started:",
                 "instance_hype_train_time_remaining": "Time Remaining:",
-                "instance_announcement_tooltip": "Send Instance Announcement"
+                "instance_announcement_tooltip": "Send Instance Announcement",
+                "instance_calendar_link_tooltip": "Assign Group Event"
             },
             "groups": {
                 "header": "Groups",
                 "total_count": "Total {count}",
+                "search_placeholder": "Search groups",
                 "sort_by": "Sort by:",
                 "edit_mode": "Edit Mode",
                 "exit_edit_mode": "Exit Edit Mode",
@@ -1732,6 +1826,7 @@
             "worlds": {
                 "header": "Worlds",
                 "total_count": "Total {count}",
+                "search_placeholder": "Search worlds",
                 "sort_by": "Sort by:",
                 "order_by": "Order by:",
                 "sorting": {
@@ -1747,11 +1842,13 @@
                 }
             },
             "favorite_worlds": {
-                "header": "Favorite Worlds"
+                "header": "Favorite Worlds",
+                "search_placeholder": "Search worlds"
             },
             "avatars": {
                 "header": "Avatars",
                 "total_count": "Total {count}",
+                "search_placeholder": "Search avatars",
                 "sort_by": "Sort by:",
                 "sort_by_name": "Name",
                 "sort_by_update": "Updated",
@@ -1759,6 +1856,7 @@
                 "all": "All",
                 "public": "Public",
                 "private": "Private",
+                "purchased": "Purchased",
                 "group_by": "Group by:"
             },
             "json": {
@@ -1766,6 +1864,7 @@
             },
             "mutual_friends": {
                 "header": "Mutual Friends",
+                "search_placeholder": "Search friends",
                 "sorting": {
                     "alphabetical": "Alphabetical",
                     "last_active": "Last Active",
@@ -1852,6 +1951,8 @@
             "actions": {
                 "delete_cache_tooltip": "Delete world from cache",
                 "favorites_tooltip": "Favorites",
+                "like": "Like",
+                "dislike": "Dislike",
                 "refresh": "Refresh",
                 "share": "Share",
                 "new_instance": "New Instance",
@@ -1893,12 +1994,14 @@
                 "copy_name": "Copy Name",
                 "youtube_preview": "Youtube Preview",
                 "author_tags": "Author Tags",
+                "more_info": "More Info",
                 "players": "Players",
                 "favorites": "Favorites",
                 "visits": "Visits",
                 "capacity": "Capacity",
                 "heat": "Heat",
                 "popularity": "Popularity",
+                "created": "Created",
                 "created_at": "Created At",
                 "last_updated": "Last Updated",
                 "publication_date": "Publication Date",
@@ -1908,7 +2011,11 @@
                 "platform": "Platform",
                 "last_visited": "Last Visited",
                 "visit_count": "Visit Count",
-                "time_spent": "Time Spent"
+                "time_spent": "Time Spent",
+                "description": "Description"
+            },
+            "store": {
+                "header": "Store"
             },
             "json": {
                 "header": "JSON"
@@ -1973,6 +2080,7 @@
                 "id_tooltip": "Copy to clipboard",
                 "copy_id": "Copy ID",
                 "copy_url": "Copy URL",
+                "copy_name": "Copy Name",
                 "created_at": "Created At",
                 "last_updated": "Last Updated",
                 "version": "Version",
@@ -1986,7 +2094,12 @@
                 "memo": "Memo",
                 "memo_placeholder": "Click to add a memo",
                 "listings": "Listings",
-                "gallery": "Gallery"
+                "purchase_confirm": "Purchase {name} for {price} VRC Credits? VRC Credits are purchased with real money and this purchase cannot be reversed.",
+                "purchase_success": "Purchase successful",
+                "gallery": "Gallery",
+                "gallery_move_left": "Move Left",
+                "gallery_move_right": "Move Right",
+                "gallery_delete": "Delete Image"
             },
             "performance": {
                 "header": "Performance",
@@ -2085,13 +2198,17 @@
                 "visibility_hidden": "Visibility Hidden",
                 "create_post": "Create Post",
                 "moderation_tools": "Moderation Tools",
+                "manage_roles": "Manage Roles",
+                "view_roles": "View Roles",
                 "leave": "Leave Group",
                 "block": "Block Group",
                 "unblock": "Unblock Group",
                 "unsubscribe_event": "Unsubscribe From Event Announcements",
                 "subscribe_event": "Subscribe To Event Announcements",
                 "create_event": "Create Event",
-                "transfer": "Transfer Group"
+                "transfer": "Transfer Group",
+                "cancel_transfer": "Cancel Group Transfer",
+                "delete": "Delete Group"
             },
             "info": {
                 "header": "Info",
@@ -2105,6 +2222,8 @@
                 "url": "Group URL",
                 "url_tooltip": "Copy URL to clipboard",
                 "id": "Group ID",
+                "copy_id": "Copy ID",
+                "copy_url": "Copy URL",
                 "id_tooltip": "Copy ID to clipboard",
                 "joined_at": "Joined At",
                 "roles": "Roles",
@@ -2153,7 +2272,29 @@
                 "search": "Search"
             },
             "gallery": {
-                "header": "Photos"
+                "header": "Photos",
+                "create_tooltip": "Create Gallery",
+                "delete_tooltip": "Delete Gallery",
+                "edit_tooltip": "Edit Gallery",
+                "add_image_tooltip": "Add Image",
+                "delete_image_tooltip": "Delete Image",
+                "name": "Name",
+                "description": "Description",
+                "members_only": "Members only",
+                "visibility_public": "Visible to everyone",
+                "visibility_members": "Visible to group members",
+                "visibility_roles": "Visible to specific roles",
+                "save": "Save",
+                "create": "Create",
+                "saved": "Gallery updated",
+                "created": "Gallery created",
+                "deleted": "Gallery deleted",
+                "image_added": "Image added",
+                "image_pending_approval": "Image submitted for approval",
+                "image_deleted": "Image deleted"
+            },
+            "store": {
+                "header": "Store"
             },
             "json": {
                 "header": "JSON"
@@ -2217,7 +2358,9 @@
             "banner_type_color": "Color",
             "banner_type_avatar_banner": "Avatar Image",
             "banner_type_custom_image": "Custom Image",
+            "button": "Button",
             "icon": "Icon",
+            "subtext": "Subtext",
             "profile_theme": "Profile Theme",
             "theme_name_placeholder": "Theme name",
             "create_theme": "Create Theme",
@@ -2282,7 +2425,12 @@
             "roles": "Roles",
             "open_ingame": "Open in-game",
             "display_name": "Display Name (VRC+)",
-            "minimum_avatar_performance": "Minimum Avatar Performance"
+            "minimum_avatar_performance": "Minimum Avatar Performance",
+            "description": "Description",
+            "category": "Category",
+            "vibes": "Vibes",
+            "languages": "Languages",
+            "none": "None"
         },
         "launch": {
             "header": "Launch",
@@ -2296,6 +2444,7 @@
             "launch": "Launch (VR)",
             "open_ingame": "Open in-game",
             "self_invite": "Self invite",
+            "launch_options": "Launch options",
             "game_running_warning": "Are you sure you want to launch a second VRChat instance?",
             "confirm_yes": "Yes",
             "confirm_no": "No"
@@ -2304,6 +2453,7 @@
             "header": "VRChat Launch Options",
             "description": "These options are for advanced users only.",
             "example": "(to change max fps: --fps=<N> e.g.)",
+            "last_launch_arguments": "Last VRChat Launch Arguments",
             "path_override": "VRChat Path Override",
             "vrchat_docs": "VRChat Docs",
             "unity_manual": "Unity Manual",
@@ -2405,7 +2555,9 @@
             "send": "Send"
         },
         "world_export": {
-            "header": "World Favorites Export"
+            "header": "World Favorites Export",
+            "all_favorites": "All Favorites",
+            "select_group": "Select Group"
         },
         "world_import": {
             "header": "World Favorites Import",
@@ -2422,7 +2574,9 @@
             "clear_errors": "Clear Errors"
         },
         "avatar_export": {
-            "header": "Avatar Favorites Export"
+            "header": "Avatar Favorites Export",
+            "all_favorites": "All Favorites",
+            "select_group": "Select Group"
         },
         "avatar_import": {
             "header": "Avatar Favorites Import",
@@ -2438,7 +2592,9 @@
             "clear_errors": "Clear Errors"
         },
         "friend_export": {
-            "header": "Friend Favorites Export"
+            "header": "Friend Favorites Export",
+            "all_favorites": "All Favorites",
+            "select_group": "Select Group"
         },
         "friend_import": {
             "header": "Friend Favorites Import",
@@ -2492,6 +2648,7 @@
             "stickers": "Stickers",
             "prints": "Prints",
             "inventory": "Inventory",
+            "all_types": "All types",
             "refresh": "Refresh",
             "upload": "Upload",
             "clear": "Clear",
@@ -2526,7 +2683,8 @@
             "zoom_out": "Zoom Out",
             "mode_fit": "Switch to Fit Mode",
             "mode_free": "Switch to Free Mode",
-            "reset": "Reset"
+            "reset": "Reset",
+            "auto_resize": "Auto fit image"
         },
         "gallery_select": {
             "header": "Select Image",
@@ -2600,11 +2758,28 @@
             "content_violence": "Violence",
             "content_adult": "Adult",
             "content_sex": "Sexual",
+            "content_tags": "Content Tags",
             "custom_tags_placeholder": "Custom tags",
+            "search_placeholder": "Search avatars",
+            "filter_all_status": "All Statuses",
+            "filter_public": "Public",
+            "filter_private": "Private",
+            "filter_all_tags": "All Tags",
+            "filter_untagged": "Untagged",
+            "filter_tagged": "Tagged",
+            "sort_by": "Sort by",
+            "sort_by_name": "Name",
+            "sort_by_update": "Updated",
+            "sort_by_uploaded": "Uploaded",
+            "selected_count": "{selected} / {total} selected",
             "select_all": "Select All",
             "select_none": "Select None",
             "cancel": "Cancel",
-            "save": "Save"
+            "save": "Save",
+            "save_count": "Save ({count})",
+            "save_paused": "Saving paused due to an error. Remaining avatars are still selected, press Save to resume.",
+            "skipped_deleted": "Skipped {count} deleted avatar(s)",
+            "save_complete": "Updated tags on {count} avatar(s)"
         },
         "set_avatar_styles": {
             "header": "Set Avatar Styles",
@@ -2685,6 +2860,7 @@
         "shared_feed_filters": {
             "notification": "Notification Filters",
             "wrist": "Wrist Feed Filters",
+            "alarm": "Notification Alarm",
             "on": "On",
             "off": "Off",
             "favorite": "Favorites",
@@ -2753,7 +2929,53 @@
             "import_bans_warning": "Do not import too many at once. This is a sensitive operation actively monitored and enforced by the official, use at your own risk!",
             "import_bans_placeholder": "Paste CSV or user IDs here (one per line)\nusr_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
             "import_bans_start": "Import & Ban",
-            "import_bans_clear_errors": "Clear Errors"
+            "import_bans_clear_errors": "Clear Errors",
+            "date_range": "Date Range",
+            "date_range_limit": "Group audit logs only go back 6 month",
+            "date_range_none": "No date range selected",
+            "clear_user_filter": "Clear User Filter",
+            "moderator": "Moderator",
+            "moderator_filter": "Moderator: {name}",
+            "clear_moderator_filter": "Clear Moderator Filter",
+            "show_moderator_actions": "Show Moderator Actions",
+            "group_history": "Group History"
+        },
+        "group_roles": {
+            "header": "Manage Group Roles",
+            "view_header": "Group Roles",
+            "new_role": "New Role",
+            "no_roles": "No roles found",
+            "no_role_selected": "Select a role to edit, or create a new one",
+            "name": "Name",
+            "description": "Description",
+            "self_assignable": "Self Assignable",
+            "self_assignable_description": "Members can assign this role to themselves",
+            "added_on_join": "Added On Join",
+            "added_on_join_description": "Automatically given to new members",
+            "requires_two_factor": "Requires 2FA",
+            "requires_two_factor_description": "Members need two-factor authentication enabled to use this role",
+            "requires_purchase": "Requires Purchase",
+            "requires_purchase_description": "Members must purchase a group subscription to get this role",
+            "permissions": "Permissions",
+            "management_permissions": "Management Permissions",
+            "default_role": "Default Role",
+            "management_roles": "Management Roles",
+            "member_roles": "Member Roles",
+            "assigned_to_you": "Assigned to You",
+            "delete": "Delete Role",
+            "delete_confirm": "Delete role \"{name}\"? This cannot be undone.",
+            "cancel": "Cancel",
+            "create": "Create Role",
+            "save": "Save",
+            "saved": "Role saved",
+            "save_failed": "Failed to save role",
+            "deleted": "Role deleted",
+            "delete_failed": "Failed to delete role",
+            "add_self": "Add Myself",
+            "remove_self": "Remove Myself",
+            "self_role_added": "Role added",
+            "self_role_removed": "Role removed",
+            "self_role_failed": "Failed to update role"
         },
         "group_post_edit": {
             "header": "Create/Edit Post",
@@ -2793,6 +3015,24 @@
             "header": "Moderate Group Member",
             "choose_group_placeholder": "Choose Group",
             "moderation_tools": "Moderation Tools"
+        },
+        "moderation_report": {
+            "header": "Report",
+            "category": "Category",
+            "reason": "Reason",
+            "description": "Description",
+            "description_placeholder": "Describe what happened (optional)",
+            "no_options": "No report options are available for this content.",
+            "cancel": "Cancel",
+            "submit": "Submit Report",
+            "success": "Report submitted"
+        },
+        "moderation_reports": {
+            "header": "My Reports",
+            "filter_type": "Type",
+            "all": "All",
+            "load_more": "Load More",
+            "delete_confirm": "Delete this report?"
         },
         "boop_dialog": {
             "header": "Boop",
@@ -2887,6 +3127,47 @@
             "loading": "Loading history…",
             "failed": "History could not be loaded. Please try again.",
             "latest_transactions": "Latest 100 transactions"
+        },
+        "info_push": {
+            "header": "Info Push",
+            "categories": {
+                "help-article": "Help Articles",
+                "quick-menu-banner": "Quick Menu Banners",
+                "loading-screen-banners": "Loading Screens"
+            },
+            "end_date": "Ends",
+            "open_link": "Open link",
+            "open_video": "Open video",
+            "domains": "Domains",
+            "disabled": "Disabled",
+            "expired": "Expired",
+            "scheduled": "Scheduled"
+        },
+        "blocked_groups": {
+            "header": "Blocked Groups",
+            "unblock": "Unblock"
+        },
+        "group_invites": {
+            "header": "Group Invites",
+            "invited": "Invited",
+            "requested": "Requested",
+            "cancel_request": "Cancel join request",
+            "accept": "Accept",
+            "decline": "Decline",
+            "block": "Block",
+            "accepted": "Joined group"
+        },
+        "group_moderation": {
+            "header": "Group Moderation",
+            "search_placeholder": "Search groups"
+        },
+        "inventory_bundle_dialog": {
+            "header": "New Inventory Bundles",
+            "description": "You have unopened bundles in your inventory.",
+            "dont_show_again": "Don't show this again",
+            "close": "Close",
+            "consume": "Consume",
+            "consume_success": "Bundle consumed"
         },
         "free_store_item_dialog": {
             "header": "Free store items",
@@ -3024,6 +3305,14 @@
             "select_image": "Select Image",
             "sending": "Sending...",
             "send": "Send Announcement"
+        },
+        "instance_calendar_link": {
+            "header": "Assign Group Event",
+            "event": "Event",
+            "no_events": "No events starting within the next 6 hours or ended within the last 6 hours",
+            "assign": "Assign",
+            "remove": "Remove Link",
+            "saving": "Saving..."
         }
     },
     "confirm": {
@@ -3035,6 +3324,7 @@
         "unfriend": "Continue? Unfriend",
         "clear_avatar_history": "Continue? Clear Avatar History",
         "select_avatar": "Continue? Select Avatar",
+        "add_avatar_provider": "Add avatar database provider {url}? It receives the avatar searches you make.",
         "invite": "Continue? Invite",
         "invite_group": "Continue? Invite User(s) To Group",
         "delete_log": "Continue? Delete Log",
@@ -3049,8 +3339,11 @@
         "clear_group": "Continue? Clear Group",
         "delete_group": "Continue? Delete Group {name}",
         "delete_post": "Are you sure you want to delete this post?",
+        "delete_gallery_image": "Are you sure you want to delete this image?",
+        "delete_gallery": "Are you sure you want to delete the gallery {name} and all of its images?",
         "block_group": "Are you sure you want to block this group?",
         "unblock_group": "Are you sure you want to unblock this group?",
+        "cancel_group_transfer": "Are you sure you want to cancel the pending transfer of this group?",
         "leave_group": "Are you sure you want to leave this group?",
         "disable_gamelog": "Continue? Disable GameLog",
         "restore_backup": "Continue? Restore Backup",
@@ -3125,6 +3418,10 @@
             "cancel": "Cancel",
             "ok": "OK",
             "input_error": "Valid number is required"
+        },
+        "rename_instance": {
+            "header": "Rename Instance",
+            "description": "Enter instance name, leave empty to clear"
         },
         "rename_avatar": {
             "header": "Rename Avatar",
@@ -3291,6 +3588,7 @@
         },
         "instance": {
             "closed": "Instance closed",
+            "renamed": "Instance renamed",
             "removed_form_queue": "Removed instance {worldName} from queue",
             "not_allowed": "You're not allowed to access this instance",
             "create_failed": "Failed to create instance",
@@ -3339,7 +3637,8 @@
             "visibility_updated": "Group visibility updated",
             "subscription_updated": "Group subscription updated",
             "event_announcement_updated": "Group event announcements updated",
-            "transfer_requested": "Group transfer request sent"
+            "transfer_requested": "Group transfer request sent",
+            "transfer_cancelled": "Group transfer cancelled"
         },
         "invite": {
             "self_sent": "Self invite sent",
@@ -3506,6 +3805,7 @@
             "language": "Language",
             "bioLink": "Bio Links",
             "note": "Note",
+            "memo": "Memo",
             "date": "Date",
             "user": "User",
             "type": "Type",
@@ -3710,7 +4010,8 @@
             "cta": "Got It",
             "common": {
                 "got_it": "Got It",
-                "view_changelog": "View All Changes"
+                "view_changelog": "View All Changes",
+                "support": "Support VRCX"
             },
             "releases": {
                 "2026_05_03": {
@@ -3790,6 +4091,24 @@
                         "performance": {
                             "title": "Lighter when idle",
                             "description": "Animated profile effects pause after a minute without input, so an idle BetterVRCX uses almost no CPU."
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "New features and fixes.",
+                    "items": {
+                        "explore": {
+                            "title": "Explore Instances",
+                            "description": "Browse instances and events on the new Explore Instances page."
+                        },
+                        "avatars_queue": {
+                            "title": "Avatar tags and queue alarm",
+                            "description": "Edit content tags on your own avatars with Set Avatar Tags in Tools. Turn on Queue Ready Alarm to hear when your queue is ready."
+                        },
+                        "fixes": {
+                            "title": "Fixes and security",
+                            "description": "The installer's Start BetterVRCX option opens the app again, see-through panels keep your background's colors, and security updates are included."
                         }
                     }
                 }

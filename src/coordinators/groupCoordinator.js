@@ -28,8 +28,6 @@ import { watchState } from '../services/watchState';
 
 import configRepository from '../services/config';
 
-import * as workerTimers from 'worker-timers';
-
 /**
  * @param ref
  */
@@ -217,7 +215,7 @@ function groupChange(ref, message) {
     });
 
     // delay to wait for json to be assigned to ref
-    workerTimers.setTimeout(() => saveCurrentUserGroups(), 100);
+    setTimeout(() => saveCurrentUserGroups(), 100);
 }
 
 /**
@@ -315,6 +313,7 @@ export function showGroupDialog(groupId, options = {}) {
     D.instances = [];
     D.memberRoles = [];
     D.lastVisit = '';
+    D.joinCount = 0;
     D.memberSearch = '';
     D.memberSearchResults = [];
     D.galleries = {};
@@ -354,6 +353,11 @@ export function showGroupDialog(groupId, options = {}) {
                 database.getLastGroupVisit(D.id).then((r) => {
                     if (D.id === ref.id) {
                         D.lastVisit = r.created_at;
+                    }
+                });
+                database.getGroupJoinCount(D.id).then((r) => {
+                    if (D.id === ref.id) {
+                        D.joinCount = r.joinCount;
                     }
                 });
                 instanceStore.applyGroupDialogInstances();
@@ -604,7 +608,7 @@ export async function onGroupLeft(groupId) {
         groupChange(ref, 'Left group');
 
         // delay to wait for json to be assigned to ref
-        workerTimers.setTimeout(() => saveCurrentUserGroups(), 100);
+        setTimeout(() => saveCurrentUserGroups(), 100);
     }
 }
 

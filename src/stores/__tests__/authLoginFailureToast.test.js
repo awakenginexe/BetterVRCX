@@ -187,10 +187,6 @@ vi.mock('../../stores/vrcx', () => ({
     useVrcxStore: () => mocks.vrcxStore
 }));
 
-vi.mock('worker-timers', () => ({
-    setTimeout: vi.fn()
-}));
-
 function flushPromises() {
     return Promise.resolve().then(() => Promise.resolve());
 }

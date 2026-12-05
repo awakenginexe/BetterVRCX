@@ -179,7 +179,7 @@
 
 <script setup>
     import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-    import { computed, ref, watch } from 'vue';
+    import { computed, onMounted, ref, watch } from 'vue';
     import { Button } from '@/components/ui/button';
     import { InputGroupField } from '@/components/ui/input-group';
     import { Check, CheckCheck, RefreshCw, Trash2, X } from 'lucide-vue-next';
@@ -231,7 +231,8 @@
         handleNotificationHide,
         handleNotificationV2Hide,
         handleNotificationSee,
-        handleNotificationV2Update
+        handleNotificationV2Update,
+        markAllAsSeen
     } = useNotificationStore();
     const { showFullscreenImageDialog } = useGalleryStore();
     const appearanceSettingsStore = useAppearanceSettingsStore();
@@ -877,6 +878,9 @@
         },
         { deep: false }
     );
+    onMounted(() => {
+        markAllAsSeen();
+    });
 </script>
 
 <style scoped>

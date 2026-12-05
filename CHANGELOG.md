@@ -1,5 +1,21 @@
 # Changelog
 
+## 5.1.0
+
+New features and fixes.
+
+- **Explore Instances.** Browse instances and events on the new Explore Instances page.
+- **Avatar tags.** Edit the content tags on your own avatars with **Set Avatar Tags** in **Tools**.
+- **Queue Ready Alarm.** Turn it on in notification settings to hear a chime when your instance queue is ready.
+
+### Fixed
+
+- **Start BetterVRCX** at the end of the installer now opens the app.
+- See-through panels keep the colors of your background photo instead of a red tint.
+- Includes the latest fixes from VRCX, plus security updates.
+
+**Windows downloads:** choose the Setup file to install, or the ZIP for a portable copy. Back up your data before updating.
+
 ## 5.0.0
 
 BetterVRCX 5.0 redesigns the whole app, and it stays light on your PC.

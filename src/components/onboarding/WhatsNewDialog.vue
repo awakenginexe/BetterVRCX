@@ -22,7 +22,9 @@
             </div>
 
             <!-- Feature Cards -->
-            <div class="my-2 grid auto-rows-fr grid-cols-4 gap-2.5">
+            <div
+                class="my-2 grid auto-rows-fr gap-2.5"
+                :style="{ gridTemplateColumns: `repeat(${whatsNewDialog.items.length}, minmax(0, 1fr))` }">
                 <div
                     v-for="(feature, index) in whatsNewDialog.items"
                     :key="feature.key"

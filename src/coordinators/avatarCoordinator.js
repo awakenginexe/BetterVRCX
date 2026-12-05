@@ -277,7 +277,7 @@ export function promptClearAvatarHistory() {
 /**
  *
  * @param {string} imageUrl
- * @returns {Promise<object>}
+ * @returns {Promise<{ownerId: string, avatarName: string, fileCreatedAt?: string}>}
  */
 export async function getAvatarName(imageUrl) {
     const avatarStore = useAvatarStore();
@@ -294,6 +294,12 @@ export async function getAvatarName(imageUrl) {
     }
     try {
         const args = await miscRequest.getFile({ fileId });
+        if (args.json?.tags?.includes('icon')) {
+            return {
+                ownerId: '',
+                avatarName: '-'
+            };
+        }
         return storeAvatarImage(args, avatarStore.cachedAvatarNames);
     } catch (error) {
         console.error('Failed to get avatar images:', error);

@@ -55,13 +55,6 @@ vi.mock('../../services/webapi', () => ({
     }
 }));
 
-vi.mock('worker-timers', () => ({
-    setInterval: vi.fn(),
-    clearInterval: vi.fn(),
-    setTimeout: vi.fn(),
-    clearTimeout: vi.fn()
-}));
-
 vi.mock('../../services/jsonStorage', () => ({
     default: vi.fn()
 }));

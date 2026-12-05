@@ -45,13 +45,18 @@ public class OverlayServer
             while (_cancellationToken != null && !_cancellationToken.IsCancellationRequested)
             {
                 var listenerContext = await listener.GetContextAsync();
-                if (listenerContext.Request.IsWebSocketRequest)
+                var request = listenerContext.Request;
+                // Browsers always send Origin and pages cannot remove it, so this keeps websites from
+                // reading the overlay feed. The native overlay client (ClientWebSocket) sends none.
+                if (request.IsWebSocketRequest && string.IsNullOrEmpty(request.Headers["Origin"]))
                 {
                     ProcessRequest(listenerContext);
                 }
                 else
                 {
-                    listenerContext.Response.StatusCode = 400;
+                    if (request.IsWebSocketRequest)
+                        logger.Warn("Rejected overlay IPC connection from origin {0}", request.Headers["Origin"]);
+                    listenerContext.Response.StatusCode = request.IsWebSocketRequest ? 403 : 400;
                     listenerContext.Response.Close();
                 }
             }

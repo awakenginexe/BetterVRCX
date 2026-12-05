@@ -1,4 +1,3 @@
-import * as timers from 'worker-timers';
 
 const INTERVAL = 10 * 60 * 1000;
 const DEVICE_KEY = 'BetterVRCX_appUsageInstallationId';
@@ -95,7 +94,7 @@ export function createAppUsageTracker({
     function schedule() {
         if (!active || !run) return;
         const currentGeneration = generation;
-        timer = timers.setTimeout(
+        timer = setTimeout(
             () => {
                 if (!active || currentGeneration !== generation) return;
                 run.lastHeartbeatAt = Date.now();
@@ -218,7 +217,7 @@ export function createAppUsageTracker({
         active = false;
         generation++;
         starting = undefined;
-        if (timer !== undefined) timers.clearTimeout(timer);
+        if (timer !== undefined) clearTimeout(timer);
         timer = undefined;
         client?.setOptOut(true);
     }
@@ -233,7 +232,7 @@ export function createAppUsageTracker({
     }
     async function close() {
         if (!active || !run || run.closed) return;
-        if (timer !== undefined) timers.clearTimeout(timer);
+        if (timer !== undefined) clearTimeout(timer);
         run.closed = true;
         saveRun();
         const sent = emit(

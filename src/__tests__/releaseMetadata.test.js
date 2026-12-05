@@ -2,15 +2,15 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { getWhatsNewRelease } from '../shared/constants/whatsNewReleases';
 
-test('5.0.0 metadata and date-keyed release highlights agree across all locales', () => {
+test('5.1.0 metadata and date-keyed release highlights agree across all locales', () => {
     const version = readFileSync('Version', 'utf8').trim();
-    expect(version).toBe('v5.0.0 B 2026.11.29');
+    expect(version).toBe('v5.1.0 B 2026.12.05');
     expect(JSON.parse(readFileSync('package.json', 'utf8')).version).toBe(
-        '5.0.0'
+        '5.1.0'
     );
     const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
-    expect(lock.version).toBe('5.0.0');
-    expect(lock.packages[''].version).toBe('5.0.0');
+    expect(lock.version).toBe('5.1.0');
+    expect(lock.packages[''].version).toBe('5.1.0');
     expect(readFileSync('Dotnet/Program.cs', 'utf8')).toContain(
         `BetterVRCX ${version}`
     );
@@ -18,12 +18,12 @@ test('5.0.0 metadata and date-keyed release highlights agree across all locales'
         'Dotnet/Properties/AssemblyInfo.cs',
         'utf8'
     );
-    expect(assemblyInfo).toContain('AssemblyVersion("5.0.0.0")');
-    expect(assemblyInfo).toContain('AssemblyFileVersion("5.0.0.0")');
-    expect(assemblyInfo).toContain('AssemblyInformationalVersion("5.0.0")');
+    expect(assemblyInfo).toContain('AssemblyVersion("5.1.0.0")');
+    expect(assemblyInfo).toContain('AssemblyFileVersion("5.1.0.0")');
+    expect(assemblyInfo).toContain('AssemblyInformationalVersion("5.1.0")');
     expect(
         readFileSync('CHANGELOG.md', 'utf8').replaceAll('\r\n', '\n')
-    ).toContain('\n## 5.0.0\n');
+    ).toContain('\n## 5.1.0\n');
     const release = getWhatsNewRelease(`BetterVRCX ${version}`);
     expect(release?.items.length).toBeGreaterThan(0);
     for (const locale of readdirSync('src/localization').filter((name) =>

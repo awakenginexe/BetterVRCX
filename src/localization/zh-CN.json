@@ -4,6 +4,10 @@
     "common": {
         "no_data": "无数据",
         "no_matching_records": "无匹配记录",
+        "tabs": {
+            "scroll_left": "向左滚动标签页",
+            "scroll_right": "向右滚动标签页"
+        },
         "feature_relocated": {
             "title": "弃用通知",
             "description": "此功能将在未来更新中被移除。请改用 {feature} 选项卡。"
@@ -33,12 +37,16 @@
             "month": "月",
             "day": "天",
             "hour": "小时",
+            "min": "分钟",
+            "sec": "秒",
             "minute": "分钟",
             "second": "秒",
             "years": "年",
             "months": "月",
             "days": "天",
             "hours": "小时",
+            "mins": "分钟",
+            "secs": "秒",
             "minutes": "分钟",
             "seconds": "秒"
         },
@@ -79,6 +87,7 @@
         "help_support": "帮助 & 支持",
         "expand_menu": "展开菜单",
         "collapse_menu": "折叠菜单",
+        "expand_sidebar": "展开侧边栏",
         "toggle_theme": "切换日/夜间模式",
         "home": "首页",
         "world": "世界"
@@ -384,6 +393,9 @@
                 "sort_update": "按更新时间排序",
                 "sort_created": "按建立时间排序"
             },
+            "marketplace": {
+                "header": "市场"
+            },
             "group": {
                 "header": "群组"
             }
@@ -466,6 +478,7 @@
             "filter_placeholder": "筛选管理操作",
             "search_placeholder": "搜索",
             "refresh_tooltip": "刷新",
+            "clear_type_placeholder": "清除全部管理操作",
             "filters": {
                 "block": "屏蔽",
                 "unblock": "取消屏蔽",
@@ -525,10 +538,12 @@
                     "report": {
                         "closed": "举报完成"
                     },
-                    "contentrestriction": "内容限制"
+                    "contentrestriction": "内容限制",
+                    "sanction": "管理处罚"
                 },
                 "instance": {
-                    "closed": "房间关闭"
+                    "closed": "房间关闭",
+                    "announcement": "房间公告"
                 },
                 "badge": {
                     "earned": "获得徽章"
@@ -542,6 +557,9 @@
                         "gift": "礼物已接收"
                     },
                     "alert": "创作者经济警告"
+                },
+                "twitchdrop": {
+                    "fulfilled": "Twitch Drop 已发放"
                 }
             }
         },
@@ -691,7 +709,11 @@
             "group": {
                 "header": "群组",
                 "calendar": "活动日历",
-                "calendar_description": "查看活动日历"
+                "calendar_description": "查看活动日历",
+                "blocked_groups": "屏蔽群组",
+                "blocked_groups_description": "查看与取消屏蔽你已屏蔽的群组",
+                "group_invites": "群组邀请",
+                "group_invites_description": "接受、拒绝或频闭待定的群组邀请"
             },
             "user": {
                 "discord_names_description": "查找好友的 Discord 名称（如果他们有写上去的话）",
@@ -737,10 +759,29 @@
                 "registry_backup": "VRChat 设置数据备份工具",
                 "registry_backup_description": "创建或恢复 VRChat 的设置备份"
             },
+            "marketplace": {
+                "header": "市场",
+                "vrchat_store": "VRChat 商店",
+                "vrchat_store_description": "在 VRChat 商店浏览和购买物品",
+                "search_placeholder": "搜索商店",
+                "refresh_tooltip": "刷新商店",
+                "free": "免费",
+                "vrc_plus_price": "{price}（VRC+优惠价）",
+                "credits": "{credits}V",
+                "buy": "购买",
+                "owned": "已拥有",
+                "days_left": "还剩 {days} 天"
+            },
             "other": {
                 "header": "其它",
                 "edit_invite_message": "编辑邀请消息",
-                "edit_invite_message_description": "编辑邀请或申请加入时使用的消息"
+                "edit_invite_message_description": "编辑邀请或申请加入时使用的消息",
+                "moderation_reports": "我的举报",
+                "moderation_reports_description": "查看和删除你提交的举报",
+                "purchase_history": "购买历史",
+                "purchase_history_description": "查看你从 VRChat 商店和市场购买的物品",
+                "info_push": "信息推送",
+                "info_push_description": "浏览 VRChat 信息推送公告和内容"
             }
         },
         "profile": {
@@ -752,6 +793,7 @@
                 "header": "游戏信息",
                 "online_users": "总在线玩家",
                 "user_online": "现有 {count} 位玩家在线",
+                "instances_active": "现有 {count} 个活跃房间。",
                 "refresh": "点击以刷新"
             },
             "config_json": "API 端点返回的配置信息",
@@ -896,7 +938,9 @@
                     "auto_change_status_groups": "仅统计来自以下分组的好友",
                     "auto_change_status_groups_placeholder": "选择分组",
                     "auto_accept_invite_groups": "指定分组",
-                    "auto_accept_invite_groups_placeholder": "选择分组"
+                    "auto_accept_invite_groups_placeholder": "选择分组",
+                    "auto_accept_invite_statuses": "仅在我的特定状态下接受",
+                    "auto_accept_invite_statuses_placeholder": "所有状态"
                 },
                 "legal_notice": {
                     "header": "法律声明",
@@ -956,6 +1000,8 @@
                     "show_status_bar": "显示底部状态栏",
                     "age_gated_instances": "显示具有年龄限制的房间",
                     "age_gated_instances_description": "显示具有年龄限制的房间。禁用时，这些房间将在列表中被隐藏，以跳转方式打开则显示为受限。",
+                    "closed_instances": "显示已关闭房间",
+                    "closed_instances_description": "显示以关闭的房间。禁用后，已关闭房间将从世界的房间列表中隐藏。",
                     "nicknames": "显示本地好友备注",
                     "nicknames_description": "在用户名后显示你的本地备注名。",
                     "sort_favorite_by": "收藏夹排序规则",
@@ -978,7 +1024,12 @@
                     "table_entries_settings": "条目读取设置",
                     "table_entries_settings_description": "控制读取列表和进行搜索时加载的条目数量",
                     "vrc_profile_backgrounds": "VRChat 个人主页背景",
-                    "vrc_profile_backgrounds_opacity": "个人主页背景不透明度"
+                    "vrc_profile_backgrounds_description": "在玩家信息中显示个人主页背景，例如渐变或 VRC+ 背景。",
+                    "vrc_profile_backgrounds_opacity": "个人主页背景不透明度",
+                    "vrc_profile_backgrounds_opacity_description": "较高的值会影响文本的可读性。",
+                    "vrc_profile_cosmetics": "个人主页外观",
+                    "cosmetics_description": "显示头像边框和个人主页特效",
+                    "show_cosmetics": "显示外观"
                 },
                 "display": {
                     "header": "显示设置"
@@ -1051,12 +1102,20 @@
             "notifications": {
                 "notifications": {
                     "header": "通知",
+                    "busy_warning": "当你的状态设置为“请勿打扰”时，通知将被禁用。",
                     "layout": "通知视图",
                     "layout_notification_center": "通知中心",
                     "layout_table": "通知标签页",
                     "notification_filter": "通知筛选器",
                     "test_notification": "发送测试通知",
                     "test_message": "这是一个测试通知。",
+                    "inventory_notifications": {
+                        "header": "库存与商店",
+                        "inventory_bundle_notifications": "未使用的捆绑包",
+                        "inventory_bundle_notifications_description": "当库存中有未使用的捆绑包时进行通知。",
+                        "free_store_item_notifications": "免费商店物品",
+                        "free_store_item_notifications_description": "当商店中有新的免费物品时进行通知。"
+                    },
                     "steamvr_notifications": {
                         "header": "SteamVR 通知",
                         "steamvr_overlay": "SteamVR 叠加界面",
@@ -1134,11 +1193,13 @@
                     "instance_type_player_count": "显示房间类型和人数",
                     "join_button": "在面板上显示加入按钮（仅限公开房间）",
                     "show_details_in_private": "在私人房间时显示房间信息",
+                    "show_details_in_private_tooltip": "显示仅限邀请、邀请+和仅限群组成员，或在使用“忙碌”状态时的世界和房间详细信息",
                     "show_images": "显示世界缩略图",
                     "show_current_platform": "显示当前所在的平台",
                     "world_integration": "打开与特定世界的集成",
                     "world_integration_tooltip": "为 Popcorn Palace、PyPyDance、VRDancing 和 LS Media 显示“正在观看/正在收听”的状态",
                     "display_world_name_as_discord_status": "在 Discord 状态中显示世界名称",
+                    "display_world_name_as_discord_status_tooltip": "在你的 Discord 状态中显示世界名称而不是“VRChat”，例如“正在玩 中文吧 Chinese Bar”",
                     "show_media_images": "Show Media Images",
                     "show_media_images_tooltip": "Use the thumbnail of the currently playing video when the world's media player provides one"
                 },
@@ -1340,7 +1401,8 @@
                         "filter_favorites": "星标好友",
                         "filter_friends": "好友",
                         "filter_everyone": "所有人",
-                        "message_timeout": "消息显示时长"
+                        "message_timeout": "消息显示时长",
+                        "type_filter_placeholder": "筛选器"
                     },
                     "timeout_hud": {
                         "header": "玩家超时 HUD",
@@ -1382,6 +1444,7 @@
                 "vrchat_team": "VRChat 团队成员",
                 "age_verified": "已完成年龄验证",
                 "trust_level": "信誉等级",
+                "account_standing": "账号状态",
                 "mutual_friends": "共同好友",
                 "open_in_discord": "在 Discord 中打开",
                 "discord": "Discord",
@@ -1425,6 +1488,7 @@
                 "edit_language": "语言",
                 "edit_bio": "个人简介",
                 "edit_pronouns": "人称代词",
+                "report_user": "举报用户",
                 "report_hacking": "举报这个玩家的开挂/盗模行为",
                 "unfriend": "删除好友",
                 "unfriend_success_msg": "已成功删除好友",
@@ -1441,6 +1505,11 @@
                 "self_invite_tooltip": "邀请自己",
                 "open_in_vrchat_tooltip": "在 VRChat 中打开",
                 "refresh_instance_info": "刷新房间信息",
+                "instance_languages": "语言：",
+                "instance_creation_language": "由房间建立者设置",
+                "instance_description": "描述：",
+                "instance_category": "分类：",
+                "instance_vibes": "氛围：",
                 "instance_queue": "在排队等待的玩家：",
                 "instance_users": "房间玩家：",
                 "instance_friends_tooltip": "房间内的好友",
@@ -1479,29 +1548,36 @@
                 "copy_id": "复制 ID",
                 "copy_url": "复制URL",
                 "copy_display_name": "复制昵称",
+                "icon_hides_avatar": "当用户头像被设置时，模型信息将被隐藏。包括好友动态中的模型变动",
                 "vrcplus_hides_avatar": "当设置了 VRC+ 专属的个人资料图标后，模型信息将会被隐藏。同时这也会导致动态中的“模型变动”事件被隐藏",
                 "instance_full": "房间已满",
                 "instance_closed_at": "房间关闭于",
                 "instance_age_restricted": "年龄限制",
                 "instance_age_restricted_tooltip": "位于年龄限制房间",
                 "close_instance": "关闭该房间",
+                "rename_instance": "重命名该房间",
                 "instance_age_gated": "房间具有年龄限制",
                 "instance_role_restricted": "房间具有身份组限制",
+                "instance_calendar_event": "日历事件",
                 "open_previous_instance": "打开之前加入的房间的列表",
                 "show_mutual_friends": "是否允许查看共同好友",
                 "show_discord_connections": "是否允许查看绑定的 Discord 账号信息",
+                "reduced_profile_animations": "减少个人主页动画",
                 "instance_minimum_avatar_performance": "模型性能评级限制",
                 "current_instance": "当前房间",
+                "economy_creator": "商业创作者",
                 "instance_hype_train": "Hype Train Active",
                 "instance_hype_train_gifts": "Gifts:",
                 "instance_hype_train_contributors": "Contributors:",
                 "instance_hype_train_started": "Started:",
                 "instance_hype_train_time_remaining": "Time Remaining:",
-                "instance_announcement_tooltip": "Send Instance Announcement"
+                "instance_announcement_tooltip": "Send Instance Announcement",
+                "instance_calendar_link_tooltip": "分配群组事件"
             },
             "groups": {
                 "header": "群组",
                 "total_count": "总共 {count} 个",
+                "search_placeholder": "搜索群组",
                 "sort_by": "排序方式：",
                 "edit_mode": "编辑模式",
                 "exit_edit_mode": "退出编辑模式",
@@ -1521,6 +1597,7 @@
             "worlds": {
                 "header": "创建的世界",
                 "total_count": "总共 {count} 个",
+                "search_placeholder": "搜索世界",
                 "sort_by": "排序方式：",
                 "order_by": "顺序：",
                 "sorting": {
@@ -1536,11 +1613,13 @@
                 }
             },
             "favorite_worlds": {
-                "header": "收藏的世界"
+                "header": "收藏的世界",
+                "search_placeholder": "搜索世界"
             },
             "avatars": {
                 "header": "创建的模型",
                 "total_count": "总共 {count} 个",
+                "search_placeholder": "搜索模型",
                 "sort_by": "排序方式：",
                 "sort_by_name": "名称",
                 "sort_by_update": "更新时间",
@@ -1548,6 +1627,7 @@
                 "all": "所有",
                 "public": "公开",
                 "private": "私人",
+                "purchased": "已购买",
                 "group_by": "分组方式："
             },
             "json": {
@@ -1555,6 +1635,7 @@
             },
             "mutual_friends": {
                 "header": "共同好友",
+                "search_placeholder": "搜索好友",
                 "sorting": {
                     "alphabetical": "字母顺序",
                     "last_active": "最后活跃",
@@ -1641,6 +1722,8 @@
             "actions": {
                 "delete_cache_tooltip": "从缓存中删除此世界",
                 "favorites_tooltip": "添加到收藏夹",
+                "like": "点赞",
+                "dislike": "点踩",
                 "refresh": "刷新",
                 "share": "分享",
                 "new_instance": "创建新房间",
@@ -1682,12 +1765,14 @@
                 "copy_name": "复制名称",
                 "youtube_preview": "YouTube 预览链接",
                 "author_tags": "作者添加的标签",
+                "more_info": "更多信息",
                 "players": "地图内总在线人数",
                 "favorites": "收藏人数",
                 "visits": "总游玩人次",
                 "capacity": "推荐人数",
                 "heat": "热度",
                 "popularity": "知名度",
+                "created": "创建时间",
                 "created_at": "创建时间",
                 "last_updated": "最后更新时间",
                 "publication_date": "正式公开于",
@@ -1697,7 +1782,11 @@
                 "platform": "支持的平台",
                 "last_visited": "最后游玩时间",
                 "visit_count": "游玩次数",
-                "time_spent": "总停留时长"
+                "time_spent": "总停留时长",
+                "description": "描述"
+            },
+            "store": {
+                "header": "商店"
             },
             "json": {
                 "header": "原始 JSON 信息"
@@ -1762,6 +1851,7 @@
                 "id_tooltip": "复制到剪贴板",
                 "copy_id": "复制 ID",
                 "copy_url": "复制链接",
+                "copy_name": "复制名称",
                 "created_at": "创建时间",
                 "last_updated": "最后更新时间",
                 "version": "版本",
@@ -1775,7 +1865,12 @@
                 "memo": "备注",
                 "memo_placeholder": "点此添加备注",
                 "listings": "列表",
-                "gallery": "模型相册"
+                "purchase_confirm": "Purchase {name} for {price} VRC Credits? VRC Credits are purchased with real money and this purchase cannot be reversed.",
+                "purchase_success": "Purchase successful",
+                "gallery": "模型相册",
+                "gallery_move_left": "向左移动",
+                "gallery_move_right": "向右移动",
+                "gallery_delete": "删除照片"
             },
             "json": {
                 "header": "原始 JSON 信息"
@@ -1792,6 +1887,7 @@
                 "closed": "不允许任何人加入",
                 "joined": "已加入",
                 "banned": "被屏蔽/封禁",
+                "everyone": "可见性：所有人",
                 "visible": "可见性：所有人",
                 "friends": "可见性：好友",
                 "hidden": "可见性：隐藏",
@@ -1818,13 +1914,16 @@
                 "visibility_hidden": "可见性：隐藏",
                 "create_post": "创建群组帖子",
                 "moderation_tools": "成员管理",
+                "manage_roles": "管理身份组",
+                "view_roles": "查看身份组",
                 "leave": "离开群组",
                 "block": "屏蔽该群组",
                 "unblock": "取消屏蔽该群组",
                 "unsubscribe_event": "取消订阅活动公告",
                 "subscribe_event": "订阅活动公告",
                 "create_event": "Create Event",
-                "transfer": "Transfer Group"
+                "transfer": "Transfer Group",
+                "delete": "删除群组"
             },
             "info": {
                 "header": "信息",
@@ -1832,11 +1931,15 @@
                 "announcement": "公告",
                 "rules": "规则",
                 "members": "成员",
+                "online_members": "在线成员",
+                "created": "创建时间",
                 "created_at": "创建时间",
                 "links": "链接",
                 "url": "群组链接",
                 "url_tooltip": "复制链接到剪贴板",
                 "id": "群组 ID",
+                "copy_id": "复制 ID",
+                "copy_url": "复制 URL",
                 "id_tooltip": "复制 ID 到剪贴板",
                 "joined_at": "加入时间",
                 "roles": "身份组",
@@ -1847,7 +1950,10 @@
                 "role_permissions": "权限：",
                 "last_visited": "最后访问时间",
                 "past_events": "之前举办的活动",
-                "upcoming_events": "即将到来的活动"
+                "upcoming_events": "即将到来的活动",
+                "member_info": "成员信息",
+                "visibility": "可见性",
+                "short_code": "群组代码"
             },
             "posts": {
                 "header": "帖子",
@@ -1882,7 +1988,29 @@
                 "search": "搜索"
             },
             "gallery": {
-                "header": "相册"
+                "header": "相册",
+                "create_tooltip": "创建相册",
+                "delete_tooltip": "删除相册",
+                "edit_tooltip": "编辑相册",
+                "add_image_tooltip": "添加照片",
+                "delete_image_tooltip": "删除照片",
+                "name": "名称",
+                "description": "描述",
+                "members_only": "仅限群组成员",
+                "visibility_public": "对所有人可见",
+                "visibility_members": "对群组成员可见",
+                "visibility_roles": "对特定身份组可见",
+                "save": "保存",
+                "create": "创建",
+                "saved": "相册已更新",
+                "created": "相册已创建",
+                "deleted": "相册已删除",
+                "image_added": "照片已添加",
+                "image_pending_approval": "照片已提交并等待审核",
+                "image_deleted": "照片已删除"
+            },
+            "store": {
+                "header": "商店"
             },
             "json": {
                 "header": "原始 JSON 信息"
@@ -1946,7 +2074,9 @@
             "banner_type_color": "颜色",
             "banner_type_avatar_banner": "模型图片",
             "banner_type_custom_image": "自定义图片",
+            "button": "按钮",
             "icon": "头像",
+            "subtext": "次要文本",
             "profile_theme": "个人主页主题",
             "theme_name_placeholder": "主题名称",
             "create_theme": "创建主题",
@@ -2011,7 +2141,12 @@
             "roles": "身份组",
             "open_ingame": "在 VRChat 中打开",
             "display_name": "自定义房间名称 (需要 VRC+)",
-            "minimum_avatar_performance": "模型性能评级限制"
+            "minimum_avatar_performance": "模型性能评级限制",
+            "description": "描述",
+            "category": "分类",
+            "vibes": "氛围",
+            "languages": "语言",
+            "none": "无"
         },
         "launch": {
             "header": "启动",
@@ -2110,7 +2245,9 @@
             "send": "发送"
         },
         "world_export": {
-            "header": "导出世界收藏夹"
+            "header": "导出世界收藏夹",
+            "all_favorites": "所有在线收藏夹",
+            "select_group": "选择本地收藏夹"
         },
         "world_import": {
             "header": "导入世界",
@@ -2127,7 +2264,9 @@
             "clear_errors": "清除错误"
         },
         "avatar_export": {
-            "header": "导出模型收藏夹"
+            "header": "导出模型收藏夹",
+            "all_favorites": "所有在线收藏夹",
+            "select_group": "选择本地收藏夹"
         },
         "avatar_import": {
             "header": "导入模型",
@@ -2143,7 +2282,9 @@
             "clear_errors": "清除错误信息"
         },
         "friend_export": {
-            "header": "导出好友分组"
+            "header": "导出好友分组",
+            "all_favorites": "所有在线收藏夹",
+            "select_group": "选择本地收藏夹"
         },
         "friend_import": {
             "header": "导入好友",
@@ -2197,6 +2338,7 @@
             "stickers": "贴纸",
             "prints": "拍立得",
             "inventory": "库存",
+            "all_types": "所有类型",
             "refresh": "刷新",
             "upload": "上传",
             "clear": "清除",
@@ -2229,7 +2371,8 @@
             "zoom_out": "缩小",
             "mode_fit": "切换到适应模式",
             "mode_free": "切换到自由模式",
-            "reset": "重置"
+            "reset": "重置",
+            "auto_resize": "自动调整图像"
         },
         "gallery_select": {
             "header": "选择图片",
@@ -2457,6 +2600,43 @@
             "import_bans_start": "导入并封禁",
             "import_bans_clear_errors": "清除错误信息"
         },
+        "group_roles": {
+            "header": "管理群组身份组",
+            "view_header": "群组身份组",
+            "new_role": "新身份组",
+            "no_roles": "未找到身份组",
+            "no_role_selected": "选择要编辑的身份组，或创建新身份组",
+            "name": "名称",
+            "description": "描述",
+            "self_assignable": "可自行分配",
+            "self_assignable_description": "成员可以将此身份组分配给自己",
+            "added_on_join": "加入时添加",
+            "added_on_join_description": "自动授予新成员",
+            "requires_two_factor": "需要双因素身份验证（2FA）",
+            "requires_two_factor_description": "成员需要启用双因素身份验证才能使用此身份组",
+            "requires_purchase": "需要购买",
+            "requires_purchase_description": "成员必须购买群组订阅才能获得此身份组",
+            "permissions": "权限",
+            "management_permissions": "管理权限",
+            "default_role": "默认身份组",
+            "management_roles": "管理身份组",
+            "member_roles": "成员身份组",
+            "assigned_to_you": "分配给你",
+            "delete": "删除身份组",
+            "delete_confirm": "确定要删除“{name}”吗？此操作无法撤销。",
+            "cancel": "取消",
+            "create": "删除身份组",
+            "save": "保存",
+            "saved": "身份组已保存",
+            "save_failed": "身份组保存失败",
+            "deleted": "身份组已删除",
+            "delete_failed": "身份组删除失败",
+            "add_self": "添加自己",
+            "remove_self": "移除自己",
+            "self_role_added": "身份组已添加",
+            "self_role_removed": "身份组已移除",
+            "self_role_failed": "身份组更新失败"
+        },
         "group_post_edit": {
             "header": "创建/编辑帖子",
             "title": "标题",
@@ -2495,6 +2675,24 @@
             "header": "管理群组成员",
             "choose_group_placeholder": "选择群组...",
             "moderation_tools": "打开管理工具"
+        },
+        "moderation_report": {
+            "header": "举报",
+            "category": "分类",
+            "reason": "理由",
+            "description": "描述",
+            "description_placeholder": "描述发生了什么（可选）",
+            "no_options": "此内容没有可用的举报选项。",
+            "cancel": "取消",
+            "submit": "提交举报",
+            "success": "举报已提交"
+        },
+        "moderation_reports": {
+            "header": "我的举报",
+            "filter_type": "类型",
+            "all": "全部",
+            "load_more": "载入更多",
+            "delete_confirm": "删除此举报？"
         },
         "boop_dialog": {
             "header": "戳一戳",
@@ -2589,6 +2787,43 @@
             "loading": "Loading history…",
             "failed": "History could not be loaded. Please try again.",
             "latest_transactions": "Latest 100 transactions"
+        },
+        "info_push": {
+            "header": "信息推送",
+            "categories": {
+                "help-article": "帮助文章",
+                "quick-menu-banner": "快捷菜单横幅",
+                "loading-screen-banners": "加载屏幕"
+            },
+            "end_date": "结束日期",
+            "open_link": "打开链接",
+            "open_video": "打开视频",
+            "domains": "域",
+            "disabled": "禁用",
+            "expired": "已过期",
+            "scheduled": "计划中"
+        },
+        "blocked_groups": {
+            "header": "已屏蔽的群组",
+            "unblock": "取消屏蔽"
+        },
+        "group_invites": {
+            "header": "群组邀请",
+            "invited": "受邀",
+            "requested": "已申请",
+            "cancel_request": "取消加入申请",
+            "accept": "接受",
+            "decline": "拒绝",
+            "block": "屏蔽",
+            "accepted": "已加入群组"
+        },
+        "inventory_bundle_dialog": {
+            "header": "新捆绑包",
+            "description": "你的库存中有未打开的捆绑包。",
+            "dont_show_again": "不再提示",
+            "close": "关闭",
+            "consume": "使用",
+            "consume_success": "捆绑包已使用"
         },
         "free_store_item_dialog": {
             "header": "Free store items",
@@ -2726,6 +2961,14 @@
             "select_image": "Select Image",
             "sending": "Sending...",
             "send": "Send Announcement"
+        },
+        "instance_calendar_link": {
+            "header": "分配群组事件",
+            "event": "事件",
+            "no_events": "没有开始于未来 6 小时或结束于过去 6 小时的事件",
+            "assign": "分配",
+            "remove": "移除链接",
+            "saving": "保存中..."
         }
     },
     "confirm": {
@@ -2745,9 +2988,14 @@
         "decline_type": "确定要拒绝{type}吗？",
         "delete_type": "确定要删除{type}吗？",
         "command_question": "继续？{command}",
+        "command_question_toggle": "确定要{action}{command}吗？",
+        "enable_action": "启用",
+        "disable_action": "禁用",
         "clear_group": "确定要清空群组吗？",
         "delete_group": "确定要删除群组 {name} 吗？",
         "delete_post": "确定要删除这个公告吗？",
+        "delete_gallery_image": "确定要删除这个照片吗？",
+        "delete_gallery": "确定要删除相册 {name} 及其所有照片吗？",
         "block_group": "确定要屏蔽这个群组吗？",
         "unblock_group": "确定要取消屏蔽这个群组吗？",
         "leave_group": "确定要离开这个群组吗？",
@@ -2824,6 +3072,10 @@
             "cancel": "取消",
             "ok": "确定",
             "input_error": "请输入有效的秒数"
+        },
+        "rename_instance": {
+            "header": "重命名房间",
+            "description": "输入房间名称，留空以清除"
         },
         "rename_avatar": {
             "header": "重命名模型",
@@ -2974,7 +3226,8 @@
             "auto_login_failed": "自动登录失败。",
             "offline": "你现在处于离线状态。",
             "login_network_issue_hint_title": "登录遇到问题？",
-            "login_network_issue_hint_description": "发现你最近几次的登录都失败了，点击“打开”看看故障排查指南吧。"
+            "login_network_issue_hint_description": "发现你最近几次的登录都失败了，点击“打开”看看故障排查指南吧。",
+            "check_your_email": "检查你的邮箱以获取 VRChat 的消息"
         },
         "vrcx_updater": {
             "failed": "无法检查更新，{message}",
@@ -2989,6 +3242,7 @@
         },
         "instance": {
             "closed": "房间已关闭",
+            "renamed": "房间已重命名",
             "removed_form_queue": "已从等待队列中移除 {worldName}",
             "not_allowed": "你无权访问此房间",
             "create_failed": "房间创建失败",
@@ -3204,6 +3458,7 @@
             "language": "语言",
             "bioLink": "社交链接",
             "note": "备注",
+            "memo": "备忘录",
             "date": "时间",
             "user": "玩家",
             "type": "种类",
@@ -3408,7 +3663,8 @@
             "cta": "知道了",
             "common": {
                 "got_it": "知道了",
-                "view_changelog": "查看全部更改"
+                "view_changelog": "查看全部更改",
+                "support": "支持 VRCX"
             },
             "releases": {
                 "2026_05_03": {
@@ -3488,6 +3744,24 @@
                         "performance": {
                             "title": "闲置时更轻量",
                             "description": "一分钟无操作后，动态个人资料特效会暂停，闲置时的 BetterVRCX 几乎不占用 CPU。"
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "新功能与修复。",
+                    "items": {
+                        "explore": {
+                            "title": "探索房间",
+                            "description": "在新的 Explore Instances 页面浏览房间和活动。"
+                        },
+                        "avatars_queue": {
+                            "title": "模型标签与排队提醒",
+                            "description": "在工具中使用 Set Avatar Tags 编辑你自己模型的内容标签。开启 Queue Ready Alarm，排队完成时会响铃提醒。"
+                        },
+                        "fixes": {
+                            "title": "修复与安全",
+                            "description": "安装程序中的“Start BetterVRCX”选项可以正常启动应用，半透明面板保持背景原有颜色，并包含安全更新。"
                         }
                     }
                 }

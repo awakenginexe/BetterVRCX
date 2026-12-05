@@ -50,6 +50,8 @@ declare global {
                 callback: (event: unknown, isDark: boolean) => void
             ) => () => void;
             setTrayIconNotification: (notify: boolean) => Promise<void>;
+            setThemeSource: (source: 'system' | 'light' | 'dark') => Promise<void>;
+            onSystemThemeChanged: (Function: (event: any, isDark: boolean) => void) => () => void;
             openFileDialog: () => Promise<string>;
             openDirectoryDialog: () => Promise<string>;
             desktopNotification: (
@@ -238,6 +240,7 @@ declare global {
         CurrentLanguage(): Promise<string>;
         GetVersion(): Promise<string>;
         VrcClosedGracefully(): Promise<boolean>;
+        GetVRChatLaunchArguments(): Promise<string>;
         GetColourBulk(userIds: string[]): Promise<Record<string, number>>;
         SetAppLauncherSettings(
             enabled: boolean,

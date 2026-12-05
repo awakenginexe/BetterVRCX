@@ -784,6 +784,7 @@
                 "capacity": "Capacity",
                 "heat": "Heat",
                 "popularity": "Popularity",
+                "created": "Created",
                 "created_at": "Created At",
                 "last_updated": "Last Updated",
                 "publication_date": "Publication Date",
@@ -899,11 +900,14 @@
                 "announcement": "Announcement",
                 "rules": "Rules",
                 "members": "Members",
+                "created": "Created",
                 "created_at": "Created At",
                 "links": "Links",
                 "url": "Group URL",
                 "url_tooltip": "Copy URL to clipboard",
                 "id": "Group ID",
+                "copy_id": "Copy ID",
+                "copy_url": "Copy URL",
                 "id_tooltip": "Copy ID to clipboard",
                 "joined_at": "Joined At",
                 "roles": "Roles",
@@ -2140,6 +2144,24 @@
                         "performance": {
                             "title": "Úspornější při nečinnosti",
                             "description": "Animované efekty profilu se po minutě bez aktivity pozastaví, takže nečinný BetterVRCX téměř nevyužívá procesor."
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "Nové funkce a opravy.",
+                    "items": {
+                        "explore": {
+                            "title": "Objevujte instance",
+                            "description": "Procházejte instance a události na nové stránce Explore Instances."
+                        },
+                        "avatars_queue": {
+                            "title": "Tagy avatarů a upozornění na frontu",
+                            "description": "Upravte tagy obsahu svých avatarů pomocí Set Avatar Tags v Tools. Zapněte Queue Ready Alarm a uslyšíte, až bude vaše fronta připravena."
+                        },
+                        "fixes": {
+                            "title": "Opravy a zabezpečení",
+                            "description": "Volba Start BetterVRCX v instalátoru opět spustí aplikaci, průhledné panely zachovají barvy vašeho pozadí a součástí jsou bezpečnostní aktualizace."
                         }
                     }
                 }

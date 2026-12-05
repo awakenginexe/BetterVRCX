@@ -104,7 +104,7 @@ vi.mock('../../../api', () => ({
             .mockResolvedValue({ json: { isFriend: false } })
     },
     groupRequest: {},
-    queryRequest: {}
+    queryRequest: { fetch: vi.fn().mockResolvedValue({}) }
 }));
 vi.mock('../../../coordinators/searchIndexCoordinator', () => ({
     syncFriendSearchIndex: vi.fn(),

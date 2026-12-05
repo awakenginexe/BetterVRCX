@@ -24,8 +24,6 @@ import { useModalStore } from './modal';
 import { watchState } from '../services/watchState';
 import { database, dbVars } from '../services/database';
 
-import * as workerTimers from 'worker-timers';
-
 export const useGalleryStore = defineStore('Gallery', () => {
     const advancedSettingsStore = useAdvancedSettingsStore();
     const { t } = useI18n();
@@ -314,10 +312,31 @@ export const useGalleryStore = defineStore('Gallery', () => {
             instanceStickersCache.value = instanceStickersCache.value.filter(
                 (id) => id !== inventoryId
             );
-            console.error('Failed to save sticker:', error);
+            handleFileSaveError(error, 'sticker');
             toast.error(t('compatibility.sticker_save_failed'));
             return false;
         }
+    }
+
+    /**
+     * @param {Error} error
+     * @param {string} itemType
+     */
+    function handleFileSaveError(error, itemType) {
+        if (error?.message?.includes('Could not find file')) {
+            modalStore
+                .confirm({
+                    description: `Windows has blocked VRCX from creating files on your system. Please allow VRCX to create files to save ${itemType}s, would you like to see instructions on how to fix this?`,
+                    title: `Failed to create ${itemType} folder`,
+                    cancelText: 'Ignore'
+                })
+                .then(({ ok }) => {
+                    if (!ok) return;
+                    openExternalLink('https://www.youtube.com/watch?v=1mwmmCdA4D8&t=213s');
+                })
+                .catch(() => {});
+        }
+        console.error(`Failed to save ${itemType} to file:`, error);
     }
 
     /**
@@ -372,7 +391,7 @@ export const useGalleryStore = defineStore('Gallery', () => {
         state.printQueue.push(printId);
 
         if (!state.printQueueWorker) {
-            state.printQueueWorker = workerTimers.setInterval(() => {
+            state.printQueueWorker = setInterval(() => {
                 const printId = state.printQueue.shift();
                 if (printId) {
                     trySavePrintToFile(printId);
@@ -406,23 +425,27 @@ export const useGalleryStore = defineStore('Gallery', () => {
         }
         const monthFolder = createdAt.toISOString().slice(0, 7);
         const fileName = getPrintFileName(print);
-        const filePath = await AppApi.SavePrintToFile(
-            imageUrl,
-            advancedSettingsStore.ugcFolderPath,
-            monthFolder,
-            fileName
-        );
-        if (filePath) {
-            console.log(`Print saved to file: ${monthFolder}\\${fileName}`);
-            if (advancedSettingsStore.cropInstancePrints) {
-                if (!(await AppApi.CropPrintImage(filePath))) {
-                    console.error('Failed to crop print image');
+        try {
+            const filePath = await AppApi.SavePrintToFile(
+                imageUrl,
+                advancedSettingsStore.ugcFolderPath,
+                monthFolder,
+                fileName
+            );
+            if (filePath) {
+                console.log(`Print saved to file: ${monthFolder}\\${fileName}`);
+                if (advancedSettingsStore.cropInstancePrints) {
+                    if (!(await AppApi.CropPrintImage(filePath))) {
+                        console.error('Failed to crop print image');
+                    }
                 }
             }
+        } catch (e) {
+            handleFileSaveError(e, 'print');
         }
 
         if (state.printQueue.length === 0) {
-            workerTimers.clearInterval(state.printQueueWorker);
+            clearInterval(state.printQueueWorker);
             state.printQueueWorker = null;
         }
     }
@@ -594,7 +617,7 @@ export const useGalleryStore = defineStore('Gallery', () => {
         state.instanceInventoryQueue.push({ inventoryId, userId });
 
         if (!state.instanceInventoryQueueWorker) {
-            state.instanceInventoryQueueWorker = workerTimers.setInterval(
+            state.instanceInventoryQueueWorker = setInterval(
                 () => {
                     const item = state.instanceInventoryQueue.shift();
                     if (item?.inventoryId) {
@@ -651,27 +674,11 @@ export const useGalleryStore = defineStore('Gallery', () => {
                 );
             }
         } catch (e) {
-            if (e.message.includes('Could not find file')) {
-                modalStore
-                    .confirm({
-                        description:
-                            'Windows has blocked VRCX from creating files on your system. Please allow VRCX to create files to save emojis, would you like to see instructions on how to fix this?',
-                        title: 'Failed to create emoji folder',
-                        cancelText: 'Ignore'
-                    })
-                    .then(({ ok }) => {
-                        if (!ok) return;
-                        openExternalLink(
-                            'https://www.youtube.com/watch?v=1mwmmCdA4D8&t=213s'
-                        );
-                    })
-                    .catch(() => {});
-            }
-            console.error('Failed to save emoji to file:', e);
+            handleFileSaveError(e, 'emoji');
         }
 
         if (state.instanceInventoryQueue.length === 0) {
-            workerTimers.clearInterval(state.instanceInventoryQueueWorker);
+            clearInterval(state.instanceInventoryQueueWorker);
             state.instanceInventoryQueueWorker = null;
         }
     }

@@ -21,7 +21,6 @@ import {
 import { getUserMemo } from './memoCoordinator';
 import {
     avatarRequest,
-    instanceRequest,
     queryRequest,
     userRequest
 } from '../api';
@@ -195,26 +194,9 @@ export function applyUser(json) {
         !instanceStore.cachedInstances.has(ref.$location.tag) &&
         isRealInstance(ref.location)
     ) {
-        instanceRequest.getInstance({
+        queryRequest.fetch('instance', {
             worldId: ref.$location.worldId,
             instanceId: ref.$location.instanceId
-        });
-    }
-    if (
-        ref.$isVRCPlus &&
-        ref.badges &&
-        ref.badges.every(
-            (x) => x.badgeId !== 'bdg_754f9935-0f97-49d8-b857-95afb9b673fa'
-        )
-    ) {
-        ref.badges.unshift({
-            badgeId: 'bdg_754f9935-0f97-49d8-b857-95afb9b673fa',
-            badgeName: 'Supporter',
-            badgeDescription: 'Supports VRChat through VRC+',
-            badgeImageUrl:
-                'https://assets.vrchat.com/badges/fa/bdgai_583f6b13-91ab-4e1b-974e-ab91600b06cb.png',
-            hidden: true,
-            showcased: false
         });
     }
     const friendCtx = friendStore.friends.get(ref.id);
@@ -640,6 +622,26 @@ export function updateUserDialogProfile() {
             ) {
                 return;
             }
+            // Badges now come from the public profile, which leaves out the VRC+ badge.
+            if (
+                profile.hasVrcPlus &&
+                Array.isArray(profile.badges) &&
+                profile.badges.every(
+                    (x) =>
+                        x.badgeId !==
+                        'bdg_754f9935-0f97-49d8-b857-95afb9b673fa'
+                )
+            ) {
+                profile.badges.unshift({
+                    badgeId: 'bdg_754f9935-0f97-49d8-b857-95afb9b673fa',
+                    badgeName: 'Supporter',
+                    badgeDescription: 'Supports VRChat through VRC+',
+                    badgeImageUrl:
+                        'https://assets.vrchat.com/badges/fa/bdgai_583f6b13-91ab-4e1b-974e-ab91600b06cb.png',
+                    hidden: true,
+                    showcased: false
+                });
+            }
             D.publicProfileRef = profile;
 
             if (appearanceSettingsStore.displayVRCProfileThemes) {
@@ -854,6 +856,7 @@ export function applyCurrentUser(json) {
             acceptedTOSVersion: 0,
             accountDeletionDate: null,
             accountDeletionLog: null,
+            accountStanding: '',
             activeFriends: [],
             ageVerificationStatus: '',
             ageVerified: false,

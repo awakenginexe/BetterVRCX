@@ -36,8 +36,6 @@ import { watchState } from '../services/watchState';
 
 import configRepository from '../services/config';
 
-import * as workerTimers from 'worker-timers';
-
 export const useFriendStore = defineStore('Friend', () => {
     const lastKnownPresenceStore = useLastKnownPresenceStore();
     const appearanceSettingsStore = useAppearanceSettingsStore();
@@ -122,13 +120,24 @@ export const useFriendStore = defineStore('Friend', () => {
 
     const allFavoriteFriendIds = computed(() => {
         const favoriteStore = useFavoriteStore();
+        const remoteGroupKeys = new Set(favoriteStore.favoriteFriendGroups.map((group) => group.key));
+        const groups = generalSettingsStore.localFavoriteFriendsGroups.filter((key) =>
+            key.startsWith('local:')
+                ? favoriteStore.localFriendFavoriteGroups.includes(key.slice('local:'.length))
+                : remoteGroupKeys.has(key)
+        );
         const set = new Set();
         for (const ref of favoriteStore.cachedFavorites.values()) {
-            if (ref.type === 'friend') {
+            if (ref.type === 'friend' && (groups.length === 0 || groups.includes(ref.$groupKey))) {
                 set.add(ref.favoriteId);
             }
         }
-        for (const groupName in favoriteStore.localFriendFavorites) {
+        let localGroups = groups.filter((key) => key.startsWith('local:')).map((key) => key.replace('local:', ''));
+        if (groups.length === 0) {
+            // Use all groups when no groups are selected
+            localGroups = Object.keys(favoriteStore.localFriendFavorites);
+        }
+        for (const groupName of localGroups) {
             const userIds = favoriteStore.localFriendFavorites[groupName];
             if (userIds) {
                 for (const id of userIds) {
@@ -398,7 +407,7 @@ export const useFriendStore = defineStore('Friend', () => {
                 pendingOfflineWorkerFunction();
             } else {
                 if (pendingOfflineWorker !== null) {
-                    workerTimers.clearInterval(pendingOfflineWorker);
+                    clearInterval(pendingOfflineWorker);
                     pendingOfflineWorker = null;
                 }
             }
@@ -440,29 +449,9 @@ export const useFriendStore = defineStore('Friend', () => {
      *
      */
     function updateLocalFavoriteFriends() {
-        const favoriteStore = useFavoriteStore();
         localFavoriteFriends.clear();
-        const groups = generalSettingsStore.localFavoriteFriendsGroups;
-        const hasRemoteGroupFilter = groups.some(
-            (key) => !key.startsWith('local:')
-        );
-        // Remote favorites: filter by selected remote groups
-        for (const ref of favoriteStore.cachedFavorites.values()) {
-            if (
-                ref.type === 'friend' &&
-                (!hasRemoteGroupFilter || groups.includes(ref.$groupKey))
-            ) {
-                localFavoriteFriends.add(ref.favoriteId);
-            }
-        }
-        // Local favorites: always include all
-        for (const groupName in favoriteStore.localFriendFavorites) {
-            const userIds = favoriteStore.localFriendFavorites[groupName];
-            if (userIds) {
-                for (let i = 0; i < userIds.length; ++i) {
-                    localFavoriteFriends.add(userIds[i]);
-                }
-            }
+        for (const id of allFavoriteFriendIds.value) {
+            localFavoriteFriends.add(id);
         }
         updateSidebarFavorites();
     }
@@ -487,7 +476,7 @@ export const useFriendStore = defineStore('Friend', () => {
      *
      */
     async function pendingOfflineWorkerFunction() {
-        pendingOfflineWorker = workerTimers.setInterval(() => {
+        pendingOfflineWorker = setInterval(() => {
             runPendingOfflineTickFlow();
         }, 1000);
     }
@@ -579,8 +568,8 @@ export const useFriendStore = defineStore('Friend', () => {
             if (friendLogRef?.displayName) {
                 ctx.name = friendLogRef.displayName;
             }
-        } else {
-            ctx.name = ref.name;
+        } else if (ref.displayName) {
+            ctx.name = ref.displayName;
         }
         friends.set(id, ctx);
         watchState.isLoggedIn = true;

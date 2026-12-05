@@ -1,4 +1,4 @@
-import { describe, expect, test, vi, beforeEach, afterEach } from 'vitest';
+import { describe, expect, test, vi, beforeEach } from 'vitest';
 import { ref } from 'vue';
 
 vi.mock('../../../../api', () => ({
@@ -88,11 +88,6 @@ vi.mock('vue-i18n', () => ({
         install: vi.fn()
     })
 }));
-vi.mock('worker-timers', () => ({
-    setTimeout: (fn, ms) => globalThis.setTimeout(fn, ms),
-    clearTimeout: (id) => globalThis.clearTimeout(id)
-}));
-
 import { useGroupMembers } from '../useGroupMembers';
 import { groupRequest, queryRequest } from '../../../../api';
 import { FILTER_EVERYONE } from '../../../../shared/constants';
@@ -301,10 +296,6 @@ describe('useGroupMembers', () => {
     });
 
     describe('groupMembersSearch', () => {
-        afterEach(() => {
-            vi.useRealTimers();
-        });
-
         test('clears results when search is less than 3 characters', () => {
             const groupDialog = createGroupDialog({ memberSearch: 'ab' });
             const { groupMembersSearch, isGroupMembersLoading } =

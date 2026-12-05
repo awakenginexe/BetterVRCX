@@ -132,7 +132,10 @@
 
     function saveSharedFeedFilters() {
         configRepository.setString('sharedFeedFilters', JSON.stringify(sharedFeedFilters.value));
-        loadSharedFeed();
+        // the shared feed only feeds the wrist overlay
+        if (props.feedFiltersDialogMode !== 'noty') {
+            loadSharedFeed();
+        }
     }
 
     function resetNotyFeedFilters() {

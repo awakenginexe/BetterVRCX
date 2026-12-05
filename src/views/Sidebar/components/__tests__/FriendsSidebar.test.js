@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
     friendStore: {
         allFavoriteOnlineFriends: { value: [] },
         allFavoriteFriendIds: { value: new Set() },
+        vipFriends: { value: [] },
         onlineFriends: { value: [] },
         activeFriends: { value: [] },
         offlineFriends: { value: [] },
@@ -282,6 +283,7 @@ describe('FriendsSidebar.vue', () => {
     beforeEach(() => {
         mocks.friendStore.allFavoriteOnlineFriends.value = [];
         mocks.friendStore.allFavoriteFriendIds.value = new Set();
+        mocks.friendStore.vipFriends.value = [];
         mocks.friendStore.onlineFriends.value = [];
         mocks.friendStore.activeFriends.value = [];
         mocks.friendStore.offlineFriends.value = [];

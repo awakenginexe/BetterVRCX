@@ -22,7 +22,8 @@ const mocks = vi.hoisted(() => ({
         timeSpent: 0,
         lastSeen: ''
     })),
-    getFriendLogHistoryForUserId: vi.fn(async () => [])
+    getFriendLogHistoryForUserId: vi.fn(async () => []),
+    isActionRecent: vi.fn(() => false)
 }));
 
 vi.mock('pinia', async (importOriginal) => {
@@ -71,7 +72,12 @@ vi.mock('../../../../coordinators/friendRelationshipCoordinator', () => ({
     confirmDeleteFriend: (...args) => mocks.confirmDeleteFriend(...args)
 }));
 
-vi.mock('../../../../shared/utils', () => ({
+vi.mock('../../../../composables/useRecentActions', () => ({
+    isActionRecent: (...args) => mocks.isActionRecent(...args)
+}));
+
+vi.mock('../../../../shared/utils', async (importOriginal) => ({
+    ...(await importOriginal()),
     userImage: vi.fn(() => 'https://example.com/avatar.png'),
     userStatusClass: vi.fn(() => 'status-online'),
     timeAgo: vi.fn((value) => `ago:${value}`),
@@ -127,7 +133,14 @@ vi.mock('@/components/Timer.vue', () => ({
     }
 }));
 
+vi.mock('@/components/IconFrame.vue', () => ({
+    default: { template: '<span data-testid="icon-frame" />' }
+}));
+
 vi.mock('lucide-vue-next', () => ({
+    Clock: {
+        template: '<span data-testid="icon-clock" />'
+    },
     User: {
         template: '<span data-testid="icon-user" />'
     },
@@ -187,6 +200,8 @@ describe('FriendItem.vue', () => {
         mocks.friendStore.allFavoriteFriendIds = new Set();
         mocks.confirmDeleteFriend.mockReset();
         mocks.showUserDialog.mockReset();
+        mocks.isActionRecent.mockReset();
+        mocks.isActionRecent.mockReturnValue(false);
     });
 
     test('renders nickname when hideNicknames is false', () => {
@@ -196,11 +211,10 @@ describe('FriendItem.vue', () => {
 
     test('renders favorite star when grouped by instance and friend is favorite', () => {
         mocks.appearanceStore.hideNicknames = true;
-        mocks.friendStore.allFavoriteFriendIds = new Set(['usr_1']);
-
         const wrapper = mountItem({
             friend: makeFriend({ $nickName: '' }),
-            isGroupByInstance: true
+            isGroupByInstance: true,
+            isFavorite: true
         });
 
         expect(wrapper.text()).toContain('Alice ⭐');
@@ -497,5 +511,17 @@ describe('FriendItem.vue', () => {
         expect(card).toContain('28');
         expect(card).toContain('ago:2025-06-01T00:00:00Z');
         expect(card).not.toContain('2026-01-01');
+    });
+
+    test.each([
+        'Invite',
+        'Invite Photo',
+        'Invite Message',
+        'Request Invite',
+        'Request Invite Photo',
+        'Request Invite Message'
+    ])('shows recent-action clock after %s', (action) => {
+        mocks.isActionRecent.mockImplementation((_id, recentAction) => recentAction === action);
+        expect(mountItem().find('[data-testid="icon-clock"]').exists()).toBe(true);
     });
 });

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { ref } from 'vue';
 
 // ─── Mocks ───────────────────────────────────────────────────────────
@@ -30,15 +30,6 @@ vi.mock('../../../../stores', () => ({
 
 vi.mock('../../../../shared/utils', () => ({
     openExternalLink: (...args) => openExternalLinkFn(...args)
-}));
-
-// Stub VueShowdown since it's async and we don't need real markdown rendering
-vi.mock('vue-showdown', () => ({
-    VueShowdown: {
-        props: ['markdown', 'flavor', 'options'],
-        template:
-            '<div class="changelog-markdown" data-testid="showdown">{{ markdown }}</div>'
-    }
 }));
 
 import ChangelogDialog from '../ChangelogDialog.vue';
@@ -108,6 +99,31 @@ describe('ChangelogDialog.vue', () => {
             expect(wrapper.text()).toContain('dialog.change_log.close');
         });
 
+        test('renders release notes as markdown', async () => {
+            const wrapper = mountComponent();
+            await vi.dynamicImportSettled();
+            await flushPromises();
+            const markdown = wrapper.find('[data-testid="changelog-markdown"]');
+            expect(markdown.find('h2').text()).toBe('New Features');
+            expect(markdown.findAll('li').map((li) => li.text())).toEqual([
+                'Feature A',
+                'Feature B'
+            ]);
+        });
+
+        test('escapes raw HTML in release notes', async () => {
+            changeLogDialog.value.changeLog =
+                '<img src=x onerror="alert(1)"><script>alert(2)</script>\n\n[link](javascript:alert(3))';
+            const wrapper = mountComponent();
+            await vi.dynamicImportSettled();
+            await flushPromises();
+            const markdown = wrapper.find('[data-testid="changelog-markdown"]');
+            expect(markdown.find('img').exists()).toBe(false);
+            expect(markdown.find('script').exists()).toBe(false);
+            expect(markdown.find('a').exists()).toBe(false);
+            expect(markdown.text()).toContain('<img src=x onerror="alert(1)">');
+        });
+
         test('does not render when visible is false', () => {
             changeLogDialog.value.visible = false;
             const wrapper = mountComponent();
@@ -126,6 +142,17 @@ describe('ChangelogDialog.vue', () => {
 
             await closeBtn.trigger('click');
             expect(changeLogDialog.value.visible).toBe(false);
+        });
+
+        test('clicking a release note link opens it externally', async () => {
+            changeLogDialog.value.changeLog = '[notes](https://example.com/notes)';
+            const wrapper = mountComponent();
+            await vi.dynamicImportSettled();
+            await flushPromises();
+            await wrapper.find('[data-testid="changelog-markdown"] a').trigger('click');
+            expect(openExternalLinkFn).toHaveBeenCalledWith(
+                'https://example.com/notes'
+            );
         });
 
         test('clicking GitHub button opens external link', async () => {

@@ -4,8 +4,6 @@ import { toast } from 'vue-sonner';
 import { debounce, mergeGroupMemberSearchResults } from '../../../shared/utils';
 import { queryRequest } from '../../../api';
 
-import * as workerTimers from 'worker-timers';
-
 /**
  * Composable for group moderation data fetching, member management,
  * searching, sorting and filtering.
@@ -198,7 +196,7 @@ export function useGroupModerationData(deps) {
         ) {
             isGroupMembersLoading.value = true;
             await new Promise((resolve) => {
-                workerTimers.setTimeout(resolve, 1000);
+                setTimeout(resolve, 1000);
             });
             isGroupMembersLoading.value = false;
             await loadMoreGroupMembers();
@@ -328,7 +326,7 @@ export function useGroupModerationData(deps) {
             }
             isGroupMembersLoading.value = true;
             await new Promise((resolve) => {
-                workerTimers.setTimeout(resolve, 1000);
+                setTimeout(resolve, 1000);
             });
             if (
                 !groupMemberModeration.value.visible ||

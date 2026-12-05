@@ -7,7 +7,6 @@ vi.mock('../../addons/lastKnownPresence/store', () => ({
 vi.mock('../../services/watchState', () => ({
     watchState: { isLoggedIn: true, isFriendsLoaded: false }
 }));
-vi.mock('worker-timers', () => ({ setTimeout: vi.fn() }));
 vi.mock('../../api', () => ({
     groupRequest: {},
     instanceRequest: { getInstance: vi.fn() }

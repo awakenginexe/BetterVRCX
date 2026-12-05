@@ -1,9 +1,9 @@
 <template>
     <div class="bv-entity-dialog flex-1 min-h-0 min-w-0 flex flex-row">
         <DialogHeader class="sr-only">
-            <DialogTitle>{{ groupDialog.ref?.name || t('dialog.group.info.header') }}</DialogTitle>
+            <DialogTitle>{{ groupDialog.ref?.name || groupDialog.id || t('dialog.group.info.header') }}</DialogTitle>
             <DialogDescription>
-                {{ groupDialog.ref?.description || groupDialog.ref?.name || t('dialog.group.info.header') }}
+                {{ groupDialog.ref?.description || groupDialog.ref?.name || groupDialog.id || t('dialog.group.info.header') }}
             </DialogDescription>
         </DialogHeader>
 
@@ -43,21 +43,21 @@
                 <!-- Card content -->
                 <div class="flex flex-col p-3 mt-10">
                     <!-- Name and buttons -->
-                    <div class="flex justify-between gap-1 min-w-0">
-                        <div class="flex flex-col">
+                    <div class="flex w-full min-w-0 max-w-full items-start justify-between gap-2">
+                        <div class="flex min-w-0 flex-1 flex-col">
                             <span
                                 class="font-bold truncate cursor-pointer flex-1 min-w-0"
                                 @click="copyToClipboard(groupDialog.ref.name)"
-                                :title="groupDialog.ref.name">
+                                :title="groupDialog.ref.name || groupDialog.id">
                                 <span v-if="groupDialog.ref.ownerId === currentUser.id" class="flex-none">👑</span
-                                >{{ groupDialog.ref.name }}
+                                >{{ groupDialog.ref.name || groupDialog.id }}
                             </span>
                             <span
-                                class="x-grey font-mono text-xs truncate block cursor-pointer"
+                                class="x-grey font-mono text-xs truncate block min-w-0 cursor-pointer"
                                 @click="showUserDialog(groupDialog.ref.ownerId)"
-                                v-text="groupDialog.ownerDisplayName"></span>
+                                v-text="groupDialog.ownerDisplayName || groupDialog.ref.ownerId"></span>
                         </div>
-                        <div class="flex-none flex items-center gap-2">
+                        <div class="ml-2 flex shrink-0 items-center justify-end gap-2">
                             <template v-if="groupDialog.inGroup && groupDialog.ref?.myMember">
                                 <TooltipWrapper
                                     v-if="groupDialog.ref.myMember?.isRepresenting"
@@ -420,14 +420,21 @@
                     </TooltipWrapper>
                     <TooltipWrapper
                         side="top"
-                        :content="t('dialog.user.info.open_previous_instance')"
-                        @click="showPreviousInstancesListDialog(groupDialog.ref)"
+                        :content="formatDateFilter(groupDialog.lastVisit, 'long')"
                         :disabled="!groupDialog.lastVisit">
-                        <div class="flex justify-between items-start gap-2 text-xs cursor-pointer">
+                        <div class="flex justify-between items-start gap-2 text-xs">
                             <span class="text-muted-foreground shrink-0">{{
                                 t('dialog.group.info.last_visited')
                             }}</span>
                             <span class="text-right text-muted-foreground">{{ timeAgo(groupDialog.lastVisit) }}</span>
+                        </div>
+                    </TooltipWrapper>
+                    <TooltipWrapper side="top" :content="t('dialog.user.info.open_previous_instance')">
+                        <div
+                            class="flex justify-between items-start gap-2 text-xs cursor-pointer hover:text-foreground"
+                            @click="showPreviousInstancesListDialog(groupDialog.ref)">
+                            <span class="text-muted-foreground shrink-0">{{ t('dialog.user.info.join_count') }}</span>
+                            <span class="text-right text-muted-foreground">{{ groupDialog.joinCount || '—' }}</span>
                         </div>
                     </TooltipWrapper>
                     <div v-if="groupDialog.ref.links?.length" class="flex justify-between items-start gap-2 text-xs">

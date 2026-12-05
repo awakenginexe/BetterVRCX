@@ -1,9 +1,9 @@
 <template>
     <div class="bv-entity-dialog w-223 flex-1 min-h-0 flex flex-col">
         <DialogHeader class="sr-only">
-            <DialogTitle>{{ worldDialog.ref?.name || t('dialog.world.info.header') }}</DialogTitle>
+            <DialogTitle>{{ worldDialog.ref?.name || worldDialog.id || t('dialog.world.info.header') }}</DialogTitle>
             <DialogDescription>
-                {{ worldDialog.ref?.description || worldDialog.ref?.name || t('dialog.world.info.header') }}
+                {{ worldDialog.ref?.description || worldDialog.ref?.name || worldDialog.id || t('dialog.world.info.header') }}
             </DialogDescription>
         </DialogHeader>
         <div class="bv-entity-dialog-body flex-1 min-h-0 flex flex-col">
@@ -34,14 +34,14 @@
                                         currentUser.$homeLocation.worldId === worldDialog.id
                                     "
                                     class="inline-block" />
-                                {{ worldDialog.ref.name }}
+                                {{ worldDialog.ref.name || worldDialog.id }}
                             </span>
                         </div>
                         <div class="mt-1.5">
                             <span
                                 class="cursor-pointer x-grey font-mono break-all"
                                 @click="showUserDialog(worldDialog.ref.authorId)"
-                                v-text="worldDialog.ref.authorName" />
+                                v-text="worldDialog.ref.authorName || worldDialog.ref.authorId" />
                         </div>
                         <div class="flex flex-wrap items-center">
                             <Badge class="mr-1.5 mt-1.5" v-if="worldDialog.ref.$isLabs" variant="outline">

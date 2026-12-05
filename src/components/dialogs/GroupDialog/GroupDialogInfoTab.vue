@@ -1,11 +1,8 @@
 <template>
     <!-- Instances -->
-    <template v-if="groupDialog.instances.length">
-        <div
-            v-for="room in groupDialog.instances"
-            :key="room.tag"
-            class="rounded-xl bg-(--profile-card) p-3 mb-2.5 flex flex-col gap-2">
-            <div class="flex items-center justify-between gap-2">
+    <div v-if="groupDialog.instances.length" class="rounded-xl bg-(--profile-card) p-3 mb-2.5">
+        <div v-for="room in groupDialog.instances" :key="room.tag" class="flex flex-col gap-2 mb-4 last:mb-0">
+            <div class="flex flex-wrap items-center gap-2 whitespace-nowrap overflow-hidden text-ellipsis">
                 <Location :location="room.tag" class="text-sm text-muted-foreground rounded-full border py-0.5 px-2" />
                 <InstanceActionBar
                     class="text-sm"
@@ -34,7 +31,7 @@
                         <span
                             class="block truncate font-medium leading-[18px]"
                             :style="{ color: user.$userColour }"
-                            v-text="user.displayName" />
+                            v-text="user.displayName || user.id" />
                         <span v-if="user.location === 'traveling'" class="block truncate text-xs">
                             <Spinner class="inline-block mr-1" />
                             <Timer :epoch="user.$travelingToTime" />
@@ -46,7 +43,7 @@
                 </div>
             </div>
         </div>
-    </template>
+    </div>
 
     <!-- Info cards -->
     <div class="flex flex-col gap-2.5">

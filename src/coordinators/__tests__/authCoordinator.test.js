@@ -28,6 +28,9 @@ vi.mock('../../services/websocket', () => ({
 vi.mock('../../shared/utils', () => ({ escapeTag: (value) => value }));
 vi.mock('../../queries', () => ({ queryClient: { clear: mocks.cache } }));
 vi.mock('../../stores/auth', () => ({ useAuthStore: () => mocks.auth }));
+vi.mock('../../stores/instance', () => ({
+    useInstanceStore: () => ({ loadInstanceCategoriesAndVibes: vi.fn() })
+}));
 vi.mock('../../stores/user', () => ({
     useUserStore: () => ({
         currentUser: { id: 'usr_a' },

@@ -29,6 +29,13 @@ vi.mock('../../api/marketplace', () => ({
 vi.mock('../../api/misc', () => ({
     default: { getVRChatCredits: mocks.balance }
 }));
+const config = new Map();
+vi.mock('../../services/config', () => ({
+    default: {
+        getString: async (key, fallback) => config.get(key) ?? fallback,
+        setString: async (key, value) => config.set(key, value)
+    }
+}));
 
 const { useEconomyStore } = await import('../economy');
 
@@ -45,6 +52,7 @@ describe('account economy synchronization', () => {
         settings.freeStoreItemNotifications = true;
         setActivePinia(createPinia());
         vi.clearAllMocks();
+        config.clear();
         mocks.purchases.mockResolvedValue({ json: [] });
         mocks.balance.mockResolvedValue({ json: { balance: 100 } });
         mocks.shelves.mockResolvedValue({ json: [{ listings: [free] }] });
@@ -105,6 +113,25 @@ describe('account economy synchronization', () => {
         expect(store.purchases).toEqual([]);
         expect(store.balance).toBeNull();
         expect(store.freeStoreItemDialog.visible).toBe(false);
+    });
+
+    it('stops offering a free listing that failed to claim, per account', async () => {
+        const store = useEconomyStore();
+        state.isLoggedIn = true;
+        await store.refresh();
+        expect(store.freeStoreItemDialog.listings.map((l) => l.id)).toEqual(['free']);
+        mocks.buy.mockRejectedValueOnce(new Error('buggy listing'));
+        await store.claimFreeListings();
+        expect(config.get('VRCX_failedFreeListingIds_usr_a')).toBe('["free"]');
+
+        setActivePinia(createPinia());
+        const restarted = useEconomyStore();
+        await restarted.refresh();
+        expect(restarted.freeStoreItemDialog.listings).toEqual([]);
+
+        user.currentUser.id = 'usr_b';
+        await restarted.refresh();
+        expect(restarted.freeStoreItemDialog.listings.map((l) => l.id)).toEqual(['free']);
     });
 
     it('updates live wallet balance and refreshes ownership after economy events', async () => {

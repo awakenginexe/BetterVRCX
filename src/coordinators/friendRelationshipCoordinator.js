@@ -44,10 +44,9 @@ export function handleFriendDelete(args) {
     // Friendship removal applies even when its profile dialog is closed.
     friendStore.deleteFriend(args.params.userId);
     const D = userStore.userDialog;
-    if (D.visible === false || D.id !== args.params.userId) {
-        return;
+    if (D.visible && D.id === args.params.userId) {
+        D.isFriend = false;
     }
-    D.isFriend = false;
     runDeleteFriendshipFlow(args.params.userId);
     removeFriendSearchIndex(args.params.userId);
 }

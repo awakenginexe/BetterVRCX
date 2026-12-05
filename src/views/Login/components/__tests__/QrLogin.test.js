@@ -47,11 +47,6 @@ vi.mock('qrcode', () => ({
         toDataURL: vi.fn().mockResolvedValue('data:image/png;base64,test')
     }
 }));
-vi.mock('worker-timers', () => ({
-    setTimeout: (...args) => setTimeout(...args),
-    clearTimeout: (...args) => clearTimeout(...args)
-}));
-
 import QrLogin from '../QrLogin.vue';
 
 describe('device login polling', () => {

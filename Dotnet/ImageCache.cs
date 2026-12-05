@@ -74,8 +74,19 @@ internal static class ImageCache
         return await response.Content.ReadAsStreamAsync();
     }
 
+    // fileId and version become a folder and a file name, and the folder is deleted recursively.
+    internal static bool IsSafePathSegment(string value) =>
+        !string.IsNullOrEmpty(value) && value != "." && value != ".." &&
+        value.IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && value.IndexOfAny(['/', '\\']) < 0;
+
     public static async Task<string> GetImage(string url, string fileId, string version)
     {
+        if (!IsSafePathSegment(fileId) || !IsSafePathSegment(version))
+        {
+            logger.Warn("Refused image cache path {0}/{1}", fileId, version);
+            return string.Empty;
+        }
+
         var directoryLocation = Path.Join(cacheLocation, fileId);
         var fileLocation = Path.Join(directoryLocation, $"{version}.png");
 

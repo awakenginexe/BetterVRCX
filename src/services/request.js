@@ -140,7 +140,7 @@ export function request(endpoint, options) {
                 const tag = `[API ${init.method}]`;
                 if (!parsed.data) {
                     logWebRequest(tag, endpoint, `(${parsed.status}) no data`);
-                } else if (init.method === 'PUT' || init.method === 'POST') {
+                } else if (init.params) {
                     logWebRequest(
                         tag,
                         endpoint,

@@ -29,6 +29,20 @@ export const userProfile = {
         );
         return profile;
     },
+    async getAllUserProfiles() {
+        const profiles = [];
+        await sqliteService.execute(
+            (row) => {
+                profiles.push({
+                    userId: row[0],
+                    bio: row[1],
+                    bioLinks: parseBioLinks(row[2])
+                });
+            },
+            `SELECT user_id, bio, bio_links FROM ${dbVars.userPrefix}_user_profile`
+        );
+        return profiles;
+    },
     setUserProfile(profile) {
         return sqliteService.executeNonQuery(
             `INSERT OR REPLACE INTO ${dbVars.userPrefix}_user_profile (user_id, bio, bio_links) VALUES (@user_id, @bio, @bio_links)`,

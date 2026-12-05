@@ -1,6 +1,6 @@
 {
     "name": "BetterVRCX",
-    "version": "5.0.0",
+    "version": "5.1.0",
     "private": true,
     "description": "BetterVRCX is a desktop companion for managing your VRChat social life.",
     "keywords": [
@@ -69,17 +69,17 @@
         "@vitejs/plugin-vue": "^6.0.8",
         "@vitejs/plugin-vue-jsx": "^5.1.6",
         "@vitest/coverage-v8": "^4.1.12",
-        "@vue/test-utils": "^2.4.11",
+        "@vue/test-utils": "^2.6.0",
         "@vueuse/core": "^14.3.0",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "cross-env": "^10.1.0",
         "dayjs": "^1.11.21",
         "echarts": "^6.1.0",
-        "electron": "^42.11.18",
+        "electron": "^45.5.0",
         "electron-builder": "^26.18.0",
         "embla-carousel-vue": "^8.6.0",
-        "eslint": "^10.8.0",
+        "eslint": "^10.16.0",
         "eslint-plugin-jsdoc": "^63.2.2",
         "eslint-plugin-oxlint": "^1.75.0",
         "eslint-plugin-vue": "^10.10.0",
@@ -91,6 +91,7 @@
         "jsdom": "^29.1.1",
         "lightningcss": "^1.33.0",
         "lucide-vue-next": "^1.0.0",
+        "markdown-it": "^15.0.3",
         "noty": "^3.2.0-beta-deprecated",
         "oxfmt": "^0.76.0",
         "oxlint": "^1.75.0",
@@ -108,20 +109,26 @@
         "vitest": "^4.1.12",
         "vue": "^3.5.44",
         "vue-advanced-cropper": "^2.8.9",
-        "vue-i18n": "^11.4.18",
+        "vue-i18n": "^11.4.24",
         "vue-input-otp": "^0.3.2",
         "vue-json-pretty": "^2.6.0",
         "vue-marquee-text-component": "^2.0.1",
         "vue-router": "^5.2.0",
-        "vue-showdown": "^4.2.0",
         "vue-sonner": "^2.0.9",
         "vue-tsc": "^3.3.8",
-        "worker-timers": "^8.0.34",
         "yargs": "^18.1.0"
     },
     "overrides": {
         "js-cookie": ">=3.0.7",
-        "tmp": ">=0.2.6"
+        "tmp": ">=0.2.6",
+        "glob": "^14.0.6",
+        "minimatch@>=7.0.0": "^11.0.9",
+        "app-builder-lib": {
+            "tar": "^8.0.2",
+            "node-gyp": {
+                "tar": "^7.5.24"
+            }
+        }
     },
     "engines": {
         "node": ">=24.15.0",

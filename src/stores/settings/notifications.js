@@ -27,6 +27,7 @@ export const useNotificationsSettingsStore = defineStore(
         const freeStoreItemNotifications = ref(false);
         const desktopToast = ref('Never');
         const afkDesktopToast = ref(false);
+        const queueReadyAlarm = ref(false);
         const notificationTTS = ref('Never');
         const notificationTTSNickName = ref(false);
         const nonFriendNotificationInstanceTypes = ref([
@@ -148,6 +149,7 @@ export const useNotificationsSettingsStore = defineStore(
                 freeStoreItemNotificationsConfig,
                 desktopToastConfig,
                 afkDesktopToastConfig,
+                queueReadyAlarmConfig,
                 notificationTTSConfig,
                 notificationTTSNickNameConfig,
                 sharedFeedFiltersConfig,
@@ -174,6 +176,7 @@ export const useNotificationsSettingsStore = defineStore(
                 ),
                 configRepository.getString('VRCX_desktopToast', 'Never'),
                 configRepository.getBool('VRCX_afkDesktopToast', false),
+                configRepository.getBool('VRCX_queueReadyAlarm', false),
                 configRepository.getString('VRCX_notificationTTS', 'Never'),
                 configRepository.getBool('VRCX_notificationTTSNickName', false),
                 configRepository.getString(
@@ -214,6 +217,7 @@ export const useNotificationsSettingsStore = defineStore(
             freeStoreItemNotifications.value = freeStoreItemNotificationsConfig;
             desktopToast.value = desktopToastConfig;
             afkDesktopToast.value = afkDesktopToastConfig;
+            queueReadyAlarm.value = queueReadyAlarmConfig;
             notificationTTS.value = notificationTTSConfig;
             notificationTTSNickName.value = notificationTTSNickNameConfig;
             sharedFeedFilters.value = JSON.parse(sharedFeedFiltersConfig);
@@ -325,6 +329,13 @@ export const useNotificationsSettingsStore = defineStore(
             configRepository.setBool(
                 'VRCX_afkDesktopToast',
                 afkDesktopToast.value
+            );
+        }
+        function setQueueReadyAlarm() {
+            queueReadyAlarm.value = !queueReadyAlarm.value;
+            configRepository.setBool(
+                'VRCX_queueReadyAlarm',
+                queueReadyAlarm.value
             );
         }
         /**
@@ -565,6 +576,7 @@ export const useNotificationsSettingsStore = defineStore(
             freeStoreItemNotifications,
             desktopToast,
             afkDesktopToast,
+            queueReadyAlarm,
             notificationTTS,
             notificationTTSNickName,
             nonFriendNotificationInstanceTypes,
@@ -588,6 +600,7 @@ export const useNotificationsSettingsStore = defineStore(
             setFreeStoreItemNotifications,
             setDesktopToast,
             setAfkDesktopToast,
+            setQueueReadyAlarm,
             setNotificationTTS,
             setNotificationTTSNickName,
             setNonFriendNotificationInstanceTypes,

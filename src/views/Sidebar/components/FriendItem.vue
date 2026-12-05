@@ -20,6 +20,9 @@
                             data-friend-row-content
                             class="relative z-10 flex-1 overflow-hidden min-h-9 flex flex-col justify-between">
                             <div class="flex items-center min-w-0 font-semibold leading-[18px] tracking-[-0.005em]">
+                                <Clock
+                                    v-if="hasRecentInviteAction"
+                                    class="mr-1 size-3.5 flex-none text-muted-foreground" />
                                 <span
                                     v-if="!hideNicknames && friend.$nickName"
                                     class="truncate flex-1 min-w-0"
@@ -28,7 +31,7 @@
                                 </span>
                                 <span v-else class="truncate flex-1 min-w-0" :style="{ color: friend.ref.$userColour }">
                                     {{ friend.ref.displayName
-                                    }}{{ isGroupByInstance && allFavoriteFriendIds.has(friend.id) ? ' ⭐' : '' }}
+                                    }}{{ isGroupByInstance && isFavorite ? ' ⭐' : '' }}
                                 </span>
                                 <VrcPlusBadge v-if="friend.ref?.$isVRCPlus" size="sm" class="ml-1 flex-none shrink-0" />
                             </div>
@@ -137,7 +140,7 @@
 
 <script setup>
     import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-    import { Trash2, User } from 'lucide-vue-next';
+    import { Clock, Trash2, User } from 'lucide-vue-next';
     import { Button } from '@/components/ui/button';
     import { Spinner } from '@/components/ui/spinner';
     import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
@@ -156,6 +159,7 @@
     import { database } from '../../../services/database';
     import { timeAgo, userOnlineForTimestamp } from '../../../shared/utils';
     import { useUserDisplay } from '../../../composables/useUserDisplay';
+    import { isActionRecent } from '../../../composables/useRecentActions';
 
     import '@/styles/status-icon.css';
     import { showUserDialog } from '../../../coordinators/userCoordinator';
@@ -164,17 +168,27 @@
     const props = defineProps({
         friend: { type: Object, required: true },
         isGroupByInstance: Boolean,
-        observation: { type: Object, default: null }
+        observation: { type: Object, default: null },
+        isFavorite: Boolean
     });
 
     const { hideNicknames } = storeToRefs(useAppearanceSettingsStore());
-    const { isRefreshFriendsLoading, allFavoriteFriendIds } = storeToRefs(useFriendStore());
+    const { isRefreshFriendsLoading } = storeToRefs(useFriendStore());
     const { userImage, userStatusClass } = useUserDisplay();
 
     const { t } = useI18n();
 
     const isFriendTraveling = computed(() => props.friend.ref?.location === 'traveling');
     const isFriendActiveOrOffline = computed(() => props.friend.state === 'active' || props.friend.state === 'offline');
+    const hasRecentInviteAction = computed(
+        () =>
+            isActionRecent(props.friend.id, 'Invite') ||
+            isActionRecent(props.friend.id, 'Invite Photo') ||
+            isActionRecent(props.friend.id, 'Invite Message') ||
+            isActionRecent(props.friend.id, 'Request Invite') ||
+            isActionRecent(props.friend.id, 'Request Invite Photo') ||
+            isActionRecent(props.friend.id, 'Request Invite Message')
+    );
 
     const friendStatusClass = computed(() => {
         return userStatusClass(props.friend.ref, props.friend.pendingOffline);

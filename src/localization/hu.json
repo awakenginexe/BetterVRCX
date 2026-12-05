@@ -4,6 +4,10 @@
     "common": {
         "no_data": "Nincs adat",
         "no_matching_records": "Nincs egyező rekord",
+        "tabs": {
+            "scroll_left": "Fülek görgetése balra",
+            "scroll_right": "Fülek görgetése jobbra"
+        },
         "feature_relocated": {
             "title": "Elavulási értesítés",
             "description": "Ez a funkció egy jövőbeli frissítésben eltávolításra kerül. Kérjük, használja helyette: {feature}."
@@ -28,7 +32,19 @@
             "d": "n",
             "h": "ó",
             "m": "p",
-            "s": "mp"
+            "s": "mp",
+            "year": "év",
+            "month": "hónap",
+            "day": "nap",
+            "hour": "óra",
+            "min": "perc",
+            "sec": "mp",
+            "years": "év",
+            "months": "hónap",
+            "days": "nap",
+            "hours": "óra",
+            "mins": "perc",
+            "secs": "mp"
         },
         "days": {
             "sunday": "Vasárnap",
@@ -454,6 +470,7 @@
             "filter_placeholder": "Szűrés",
             "search_placeholder": "Keresés",
             "refresh_tooltip": "Frissítés",
+            "clear_type_placeholder": "Összes moderáció törlése",
             "filters": {
                 "block": "Tiltás",
                 "unblock": "Tiltás feloldása",
@@ -516,7 +533,8 @@
                     "contentrestriction": "Tartalom-korlátozás"
                 },
                 "instance": {
-                    "closed": "helyzet bezárva"
+                    "closed": "helyzet bezárva",
+                    "announcement": "Helyzet bejelentés"
                 },
                 "badge": {
                     "earned": "Jelvény megszerezve"
@@ -530,6 +548,9 @@
                         "gift": "Ajándék érkezett"
                     },
                     "alert": "Gazdasági riasztás"
+                },
+                "twitchdrop": {
+                    "fulfilled": "Twitch Drop teljesítve"
                 }
             }
         },
@@ -934,6 +955,7 @@
                     "theme_mode_pink": "Rózsaszín",
                     "theme_mode_material3": "Material 3",
                     "zoom": "Nagyítás",
+                    "vrc_profile_themes": "VRChat profil témák",
                     "vrcplus_profile_icons": "VRChat Plus profil ikonok",
                     "vrcplus_profile_icons_description": "VRChat+ kizárólagos profilikonok használata, ha elérhető.",
                     "show_instance_id": "helyzetazonosító megjelenítése",
@@ -960,7 +982,14 @@
                     "table_density_comfortable": "Kényelmes",
                     "table_density_compact": "Kompakt",
                     "table_entries_settings": "Táblázat bejegyzések beállításai",
-                    "table_entries_settings_description": "Szabályozza, hogy hány elem töltődjön be a listákhoz és keresésekhez."
+                    "table_entries_settings_description": "Szabályozza, hogy hány elem töltődjön be a listákhoz és keresésekhez.",
+                    "vrc_profile_backgrounds": "VRChat profil hátterek",
+                    "vrc_profile_backgrounds_description": "Profil hátterek megjelenítése a felhasználói ablakban, pl. színátmenet vagy VRC+ háttér.",
+                    "vrc_profile_backgrounds_opacity": "Profil háttér átlátszatlansága",
+                    "vrc_profile_backgrounds_opacity_description": "A magasabb érték rontja a szöveg olvashatóságát.",
+                    "vrc_profile_cosmetics": "Profil díszítések",
+                    "cosmetics_description": "Ikonkeretet és profil effekteket jelenít meg",
+                    "show_cosmetics": "Díszítések megjelenítése"
                 },
                 "display": {
                     "header": "Megjelenítés"
@@ -1322,7 +1351,8 @@
                         "filter_favorites": "Kedvencek",
                         "filter_friends": "Barátok",
                         "filter_everyone": "Mindenki",
-                        "message_timeout": "Üzenet időtúllépése"
+                        "message_timeout": "Üzenet időtúllépése",
+                        "type_filter_placeholder": "Szűrés"
                     },
                     "timeout_hud": {
                         "header": "Felhasználói időtúllépés HUD",
@@ -1412,10 +1442,13 @@
                 "unfriend_success_msg": "Barátság megszüntetve",
                 "logout": "Kijelentkezés",
                 "edit_note_memo": "Megjegyzés és memó szerkesztése",
-                "reset_home": "Otthon visszaállítása"
+                "reset_home": "Otthon visszaállítása",
+                "edit_profile": "Profil szerkesztése"
             },
             "info": {
                 "header": "Infó",
+                "vrcx_info": "VRCX infó",
+                "vrcx_info_tooltip": "A VRCX infó pontatlan lehet",
                 "launch_invite_tooltip": "Indítás/meghívás",
                 "self_invite_tooltip": "Önmeghívás",
                 "open_in_vrchat_tooltip": "Megnyitás VRChat-ben",
@@ -1458,6 +1491,7 @@
                 "copy_id": "Azonosító másolása",
                 "copy_url": "URL másolása",
                 "copy_display_name": "Megjelenített név másolása",
+                "icon_hides_avatar": "Ha a felhasználó ikont állított be, az avatar adatai rejtve vannak. Ez a feedben is elrejti az avatar változásokat",
                 "vrcplus_hides_avatar": "Ha VRC+ profilfotó van beállítva, az avatar adatai rejtve vannak. Ez a feedben is elrejti az avatar változásokat.",
                 "instance_full": "Teli",
                 "instance_closed_at": "Helyzet bezárva ekkor:",
@@ -1465,10 +1499,13 @@
                 "instance_age_restricted_tooltip": "Korhatáros helyzetben van",
                 "close_instance": "Helyzet bezárása",
                 "instance_age_gated": "Korhatáros",
+                "instance_role_restricted": "Szerepkörhöz kötött",
                 "open_previous_instance": "Korábbi helyzetek megnyitása",
                 "show_mutual_friends": "Közös barátok megtekintése",
                 "show_discord_connections": "Discord kapcsolatok megtekintése",
                 "instance_minimum_avatar_performance": "Minimális avatar teljesítmény",
+                "current_instance": "Jelenlegi helyzet",
+                "economy_creator": "Creator Economy alkotó",
                 "instance_hype_train": "Hype Train Active",
                 "instance_hype_train_gifts": "Gifts:",
                 "instance_hype_train_contributors": "Contributors:",
@@ -1479,6 +1516,7 @@
             "groups": {
                 "header": "Csoportok",
                 "total_count": "Összesen {count}",
+                "search_placeholder": "Csoportok keresése",
                 "sort_by": "Rendezés:",
                 "edit_mode": "Szerkesztési mód",
                 "exit_edit_mode": "Szerkesztési mód kilépése",
@@ -1498,6 +1536,7 @@
             "worlds": {
                 "header": "Világok",
                 "total_count": "Összesen {count}",
+                "search_placeholder": "Világok keresése",
                 "sort_by": "Rendezés:",
                 "order_by": "Sorrend:",
                 "sorting": {
@@ -1513,11 +1552,13 @@
                 }
             },
             "favorite_worlds": {
-                "header": "Kedvenc világok"
+                "header": "Kedvenc világok",
+                "search_placeholder": "Világok keresése"
             },
             "avatars": {
                 "header": "Avatarok",
                 "total_count": "Összesen {count}",
+                "search_placeholder": "Avatarok keresése",
                 "sort_by": "Rendezés:",
                 "sort_by_name": "Név",
                 "sort_by_update": "Frissítve",
@@ -1532,6 +1573,7 @@
             },
             "mutual_friends": {
                 "header": "Közös barátok",
+                "search_placeholder": "Barátok keresése",
                 "sorting": {
                     "alphabetical": "Betűrend",
                     "last_active": "Utolsó aktivitás",
@@ -1659,12 +1701,14 @@
                 "copy_name": "Név másolása",
                 "youtube_preview": "YouTube előnézet",
                 "author_tags": "Készítői címkék",
+                "more_info": "További infó",
                 "players": "Játékosok",
                 "favorites": "Kedvencek",
                 "visits": "Látogatások",
                 "capacity": "Kapacitás",
                 "heat": "Népszerűség (heat)",
                 "popularity": "Népszerűség",
+                "created": "Létrehozva",
                 "created_at": "Létrehozva",
                 "last_updated": "Utoljára frissítve",
                 "publication_date": "Közzététel dátuma",
@@ -1674,7 +1718,8 @@
                 "platform": "Platform",
                 "last_visited": "Utoljára látogatva",
                 "visit_count": "Látogatások száma",
-                "time_spent": "Eltöltött idő"
+                "time_spent": "Eltöltött idő",
+                "description": "Leírás"
             },
             "json": {
                 "header": "JSON"
@@ -1769,6 +1814,7 @@
                 "closed": "Zárt",
                 "joined": "Csatlakozva",
                 "banned": "Kitiltva",
+                "everyone": "Mindenki",
                 "visible": "Látható",
                 "friends": "Barátok",
                 "hidden": "Rejtett",
@@ -1798,8 +1844,11 @@
                 "leave": "Csoport elhagyása",
                 "block": "Csoport tiltása",
                 "unblock": "Csoport feloldása",
+                "unsubscribe_event": "Leiratkozás az esemény bejelentésekről",
+                "subscribe_event": "Feliratkozás az esemény bejelentésekre",
                 "create_event": "Create Event",
-                "transfer": "Transfer Group"
+                "transfer": "Transfer Group",
+                "delete": "Csoport törlése"
             },
             "info": {
                 "header": "Infó",
@@ -1807,6 +1856,8 @@
                 "announcement": "Bejelentés",
                 "rules": "Szabályok",
                 "members": "Tagok",
+                "online_members": "Online tagok",
+                "created": "Létrehozva",
                 "created_at": "Létrehozva",
                 "links": "Linkek",
                 "url": "Csoport URL",
@@ -1822,7 +1873,10 @@
                 "role_permissions": "Engedélyek:",
                 "last_visited": "Utoljára látogatva",
                 "past_events": "Korábbi események",
-                "upcoming_events": "Közelgő események"
+                "upcoming_events": "Közelgő események",
+                "member_info": "Tag infó",
+                "visibility": "Láthatóság",
+                "short_code": "Rövid kód"
             },
             "posts": {
                 "header": "Bejegyzések",
@@ -1940,6 +1994,7 @@
             "content_drones": "Drónok",
             "content_items": "Tárgyak",
             "content_third_person": "Harmadik személy",
+            "content_prop_movement": "Játékos mozgását módosító tárgyak",
             "world_id": "Világ azonosító",
             "instance_id": "Helyzet azonosító",
             "instance_id_placeholder": "Véletlenszerű",
@@ -2062,7 +2117,9 @@
             "send": "Küldés"
         },
         "world_export": {
-            "header": "Kedvenc világok exportálása"
+            "header": "Kedvenc világok exportálása",
+            "all_favorites": "Összes kedvenc",
+            "select_group": "Csoport kiválasztása"
         },
         "world_import": {
             "header": "Kedvenc világok importálása",
@@ -2079,7 +2136,9 @@
             "clear_errors": "Hibák törlése"
         },
         "avatar_export": {
-            "header": "Kedvenc avatarok exportálása"
+            "header": "Kedvenc avatarok exportálása",
+            "all_favorites": "Összes kedvenc",
+            "select_group": "Csoport kiválasztása"
         },
         "avatar_import": {
             "header": "Kedvenc avatarok importálása",
@@ -2095,7 +2154,9 @@
             "clear_errors": "Hibák törlése"
         },
         "friend_export": {
-            "header": "Kedvenc barátok exportálása"
+            "header": "Kedvenc barátok exportálása",
+            "all_favorites": "Összes kedvenc",
+            "select_group": "Csoport kiválasztása"
         },
         "friend_import": {
             "header": "Kedvenc barátok importálása",
@@ -2149,6 +2210,7 @@
             "stickers": "Matricák",
             "prints": "Nyomatok",
             "inventory": "Leltár",
+            "all_types": "Összes típus",
             "refresh": "Frissítés",
             "upload": "Feltöltés",
             "clear": "Törlés",
@@ -2438,7 +2500,8 @@
                 "description": "Leírás",
                 "export_to_calendar": "Exportálás naptárba",
                 "download_ics": ".ics letöltése",
-                "copied_event_link": "Naptáresemény URL vágólapra másolva"
+                "copied_event_link": "Naptáresemény URL vágólapra másolva",
+                "repeating_event_tooltip": "Ismétlődő esemény"
             },
             "featured_events": "Kiemelt események"
         },
@@ -2679,6 +2742,24 @@
             "send": "Send Announcement"
         },
         "edit_profile": {
+            "banner": "Banner",
+            "banner_color": "Banner színe",
+            "banner_type_color": "Szín",
+            "banner_type_avatar_banner": "Avatar kép",
+            "banner_type_custom_image": "Egyéni kép",
+            "button": "Gomb",
+            "icon": "Ikon",
+            "subtext": "Alszöveg",
+            "profile_theme": "Profil téma",
+            "theme_name_placeholder": "Téma neve",
+            "create_theme": "Téma létrehozása",
+            "delete_theme": "Téma törlése",
+            "profile_background": "Profil háttér",
+            "profile_background_type_none": "Nincs",
+            "profile_background_type_image": "Kép",
+            "profile_background_type_gradient": "Színátmenet",
+            "gradient_top": "Színátmenet felül",
+            "gradient_bottom": "Színátmenet alul",
             "profile_effect": "Profile effect",
             "nameplate_effect": "Nameplate effect",
             "icon_frame": "Icon frame",
@@ -2702,6 +2783,9 @@
         "decline_type": "Folytatja? {type} elutasítása",
         "delete_type": "Folytatja? {type}",
         "command_question": "Biztosan végrehajtja ezt: {command}?",
+        "command_question_toggle": "Biztosan {action} szeretnéd ezt: {command}?",
+        "enable_action": "engedélyezni",
+        "disable_action": "letiltani",
         "clear_group": "Folytatja? Csoport törlése",
         "delete_group": "Folytatja? {name} csoport törlése",
         "delete_post": "Biztosan törölni szeretnéd ezt a bejegyzést?",
@@ -2993,6 +3077,7 @@
             "join_request_sent": "Csatlakozási kérelem elküldve",
             "visibility_updated": "Csoport láthatósága frissítve",
             "subscription_updated": "Csoport előfizetés frissítve",
+            "event_announcement_updated": "Csoportesemény bejelentések frissítve",
             "transfer_requested": "Group transfer request sent"
         },
         "invite": {
@@ -3092,6 +3177,8 @@
         "trust_level": "Bizalmi szint: {trustLevel}",
         "display_name": "megváltoztatta a nevét erre: {displayName}",
         "group_announcement_title": "Csoport bejelentés",
+        "group_event_created_title": "Csoportesemény létrehozva",
+        "group_event_starting_title": "Csoportesemény kezdődik",
         "group_informative_title": "Csoport tájékoztató",
         "group_invite_title": "Csoport meghívó",
         "group_join_request_title": "Csatlakozási kérelem",
@@ -3362,7 +3449,8 @@
             "cta": "Értem",
             "common": {
                 "got_it": "Értem",
-                "view_changelog": "Összes változás megtekintése"
+                "view_changelog": "Összes változás megtekintése",
+                "support": "VRCX támogatása"
             },
             "releases": {
                 "2026_05_03": {
@@ -3442,6 +3530,24 @@
                         "performance": {
                             "title": "Kisebb terhelés tétlenül",
                             "description": "Az animált profileffektusok egy perc tétlenség után szünetelnek, így a tétlen BetterVRCX szinte nem használ processzort."
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "Új funkciók és javítások.",
+                    "items": {
+                        "explore": {
+                            "title": "Instanciák felfedezése",
+                            "description": "Böngéssz instanciák és események között az új Explore Instances oldalon."
+                        },
+                        "avatars_queue": {
+                            "title": "Avatarcímkék és sorriasztás",
+                            "description": "Szerkeszd a saját avatarjaid tartalomcímkéit a Set Avatar Tags eszközzel az Eszközök között. Kapcsold be a Queue Ready Alarm opciót, hogy halld, ha sorra kerülsz."
+                        },
+                        "fixes": {
+                            "title": "Javítások és biztonság",
+                            "description": "A telepítő Start BetterVRCX opciója ismét elindítja az alkalmazást, az átlátszó panelek megtartják a háttér színeit, és biztonsági frissítéseket is tartalmaz."
                         }
                     }
                 }

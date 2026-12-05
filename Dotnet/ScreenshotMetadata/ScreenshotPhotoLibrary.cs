@@ -6,9 +6,6 @@ using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Jpeg;
-using SixLabors.ImageSharp.Processing;
 
 namespace VRCX;
 
@@ -175,15 +172,13 @@ internal static class ScreenshotPhotoLibrary
         {
             return await Task.Run(() =>
             {
-                using var image = Image.Load(fullPath);
-                image.Mutate(x => x.Resize(new ResizeOptions
-                {
-                    Size = new Size(Math.Clamp(size, 64, 512), Math.Clamp(size, 64, 512)),
-                    Mode = ResizeMode.Max
-                }));
-                using var stream = new MemoryStream();
-                image.SaveAsJpeg(stream, new JpegEncoder { Quality = 72 });
-                return "data:image/jpeg;base64," + Convert.ToBase64String(stream.ToArray());
+                using var image = SafeImage.Decode(fullPath);
+                // fit inside a size x size box, keeping the aspect ratio
+                var box = Math.Clamp(size, 64, 512);
+                var scale = Math.Min(box / (double)image.Width, box / (double)image.Height);
+                using var thumbnail = SafeImage.Resize(image,
+                    (int)Math.Round(image.Width * scale), (int)Math.Round(image.Height * scale));
+                return "data:image/jpeg;base64," + Convert.ToBase64String(SafeImage.EncodeJpeg(thumbnail, 72));
             });
         }
         catch (Exception) { return null; }

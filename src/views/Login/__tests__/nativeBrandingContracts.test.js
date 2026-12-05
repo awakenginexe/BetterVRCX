@@ -38,7 +38,7 @@ describe('Task 9 native and BetterVRCX branding contracts', () => {
             'AppApiVr.GetExecuteVrOverlayFunctionQueue()'
         );
         expect(vrSource).toContain(
-            'workerTimers.setTimeout(() => updateVrElectronLoop(), 500)'
+            'setTimeout(() => updateVrElectronLoop(), 500)'
         );
     });
 

@@ -714,6 +714,7 @@
                 "capacity": "Sức chứa",
                 "heat": "Độ nóng",
                 "popularity": "Độ nổi tiếng",
+                "created": "Tạo lúc",
                 "created_at": "Tạo lúc",
                 "last_updated": "Lần cập nhật cuối",
                 "publication_date": "Publication Date",
@@ -830,6 +831,7 @@
                 "announcement": "Thông báo",
                 "rules": "Luật lệ",
                 "members": "Thành viên",
+                "created": "Tạo lúc",
                 "created_at": "Tạo lúc",
                 "links": "Đường dẫn",
                 "url": "URL nhóm",
@@ -1940,6 +1942,24 @@
                         "performance": {
                             "title": "Nhẹ hơn khi không dùng",
                             "description": "Hiệu ứng hồ sơ động tạm dừng sau một phút không thao tác, nên BetterVRCX gần như không dùng CPU khi rảnh."
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "Tính năng mới và bản sửa lỗi.",
+                    "items": {
+                        "explore": {
+                            "title": "Khám phá instance",
+                            "description": "Xem các instance và sự kiện trên trang Explore Instances mới."
+                        },
+                        "avatars_queue": {
+                            "title": "Thẻ avatar và báo hàng chờ",
+                            "description": "Sửa thẻ nội dung cho avatar của bạn bằng Set Avatar Tags trong Tools. Bật Queue Ready Alarm để nghe báo khi hàng chờ sẵn sàng."
+                        },
+                        "fixes": {
+                            "title": "Sửa lỗi và bảo mật",
+                            "description": "Tùy chọn Start BetterVRCX trong trình cài đặt đã mở được ứng dụng, các bảng trong suốt giữ đúng màu nền, kèm các bản cập nhật bảo mật."
                         }
                     }
                 }

@@ -33,12 +33,12 @@
                     <div
                         v-if="isRealInstance(userDialog.$location.tag)"
                         class="flex items-start gap-1.5 justify-between">
-                        <div class="flex min-w-0 flex-1 flex-col justify-between">
+                        <div class="flex min-w-0 flex-1 flex-col justify-between gap-1.5">
                             <span
                                 class="text-md text-foreground cursor-pointer block truncate"
                                 @click="showWorldDialog(userDialog.$location.tag)"
-                                :title="userDialog.instance?.ref?.world?.name"
-                                >{{ userDialog.instance?.ref?.world?.name }}</span
+                                :title="userDialog.instance?.ref?.world?.name || userDialog.$location.worldId"
+                                >{{ userDialog.instance?.ref?.world?.name || userDialog.$location.worldId }}</span
                             >
                             <div class="flex min-w-0 flex-wrap items-start gap-1.5">
                                 <LocationWorld
@@ -90,7 +90,9 @@
                                     <span
                                         class="block truncate font-medium leading-[18px]"
                                         :style="{ color: userDialog.$location.user.$userColour }"
-                                        v-text="userDialog.$location.user.displayName"></span>
+                                        v-text="
+                                            userDialog.$location.user.displayName || userDialog.$location.userId
+                                        "></span>
                                     <span class="block truncate text-xs">{{
                                         t('dialog.user.info.instance_creator')
                                     }}</span>
@@ -115,7 +117,7 @@
                                 <span
                                     class="block truncate font-medium leading-[18px]"
                                     :style="{ color: user.$userColour }"
-                                    v-text="user.displayName"></span>
+                                    v-text="user.displayName || user.id"></span>
                                 <span v-if="user.location === 'traveling'" class="block truncate text-xs">
                                     <Spinner class="inline-block mr-1" />
                                     <Timer :epoch="user.$travelingToTime" />
@@ -534,6 +536,7 @@
         isFriendOnline,
         isRealInstance,
         openExternalLink,
+        replaceBioSymbols,
         timeToText,
         userOnlineForTimestamp,
         timeAgo
@@ -655,7 +658,7 @@
         if (translateLoading.value) {
             return;
         }
-        const bio = userDialog.value.publicProfileRef?.bio;
+        const bio = replaceBioSymbols(userDialog.value.publicProfileRef?.bio);
         if (!bio) {
             return;
         }

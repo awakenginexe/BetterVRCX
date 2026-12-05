@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Diagnostics;
+using System.Linq;
 using System.Net.Http;
 using System.Security.Cryptography;
 using System.Threading;
@@ -48,8 +49,14 @@ namespace VRCX
 
         public static void Check()
         {
-            if (Process.GetProcessesByName("BetterVRCX_Setup").Length > 0 || Process.GetProcessesByName("VRCX_Setup").Length > 0)
-                Environment.Exit(0);
+            // The installer's "Start BetterVRCX" option starts us while setup is still closing,
+            // so give it a few seconds before treating a running setup as an update in progress.
+            for (var waited = 0; IsSetupRunning(); waited += 250)
+            {
+                if (waited >= 10_000)
+                    Environment.Exit(0);
+                Thread.Sleep(250);
+            }
 
             if (File.Exists(TempDownload))
                 File.Delete(TempDownload);
@@ -58,6 +65,16 @@ namespace VRCX
 
             if (File.Exists(UpdateExecutable))
                 InstallUpdate();
+        }
+
+        private static bool IsSetupRunning()
+        {
+            var processes = Process.GetProcessesByName("BetterVRCX_Setup")
+                .Concat(Process.GetProcessesByName("VRCX_Setup"))
+                .ToArray();
+            foreach (var process in processes)
+                process.Dispose();
+            return processes.Length > 0;
         }
 
         private static void InstallUpdate()

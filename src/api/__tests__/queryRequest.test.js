@@ -276,6 +276,7 @@ vi.mock('../avatar', () => ({
     }
 }));
 vi.mock('../friend', () => ({ default: { getFriends: vi.fn() } }));
+vi.mock('../instance', () => ({ default: { getInstance: vi.fn() } }));
 vi.mock('../favorite', () => ({
     default: {
         getFavoriteLimits: vi.fn(),

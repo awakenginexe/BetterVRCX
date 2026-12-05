@@ -317,6 +317,26 @@ const gameLog = {
         return ref;
     },
 
+    async getGroupJoinCount(groupId) {
+        var ref = {
+            joinCount: 0,
+            groupId
+        };
+        await sqliteService.execute(
+            (row) => {
+                ref = {
+                    joinCount: row[0] || 0,
+                    groupId
+                };
+            },
+            `SELECT COUNT(DISTINCT location) FROM gamelog_location WHERE location LIKE @groupId`,
+            {
+                '@groupId': `%${groupId}%`
+            }
+        );
+        return ref;
+    },
+
     async getPreviousInstancesByGroupId(groupId) {
         const data = new Map();
         await sqliteService.execute(
@@ -470,7 +490,7 @@ const gameLog = {
         // this makes me most sad
         var userIdsString = '';
         for (var userId of userIds) {
-            userIdsString += `'${userId}', `;
+            userIdsString += `'${String(userId).replaceAll("'", "''")}', `;
         }
         userIdsString = userIdsString.slice(0, -2);
         var displayNamesString = '';

@@ -10,8 +10,10 @@ const {
     dialog,
     Notification,
     nativeImage,
-    nativeTheme
+    nativeTheme,
+    shell
 } = require('electron');
+const { pathToFileURL } = require('url');
 const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const https = require('https');
@@ -127,6 +129,32 @@ interopApi.getDotNetObject('LogWatcher').Init();
 
 interopApi.getDotNetObject('SystemMonitorElectron').Init();
 interopApi.getDotNetObject('AppApiVrElectron').Init();
+
+const appPageRoot = pathToFileURL(path.join(rootDir, 'build/html') + path.sep).href;
+
+/**
+ * @param {string} url
+ * @returns {boolean}
+ */
+function isAppPage(url) {
+    return (
+        url.startsWith(appPageRoot) ||
+        (debug && url.startsWith('http://localhost:9000/'))
+    );
+}
+
+// App pages reach .NET through the preload, so a window must never load a remote page.
+app.on('web-contents-created', (_event, contents) => {
+    contents.setWindowOpenHandler(({ url }) => {
+        if (/^https?:\/\//i.test(url)) shell.openExternal(url);
+        return { action: 'deny' };
+    });
+    contents.on('will-navigate', (event, url) => {
+        if (isAppPage(url)) return;
+        event.preventDefault();
+        if (/^https?:\/\//i.test(url)) shell.openExternal(url);
+    });
+});
 
 ipcMain.handle('callDotNetMethod', (event, className, methodName, args) => {
     return interopApi.callMethod(className, methodName, args);
@@ -340,7 +368,8 @@ function createWindow() {
         autoHideMenuBar: true,
         titleBarStyle: 'hiddenInset',
         webPreferences: {
-            preload: path.join(__dirname, 'preload.js')
+            preload: path.join(__dirname, 'preload.js'),
+            backgroundThrottling: false
         }
     });
     applyWindowState();
@@ -482,7 +511,8 @@ function createOverlayWindowOffscreen() {
         webPreferences: {
             partition: 'vrcx-vr-overlay',
             offscreen: true,
-            preload: path.join(__dirname, 'preload.js')
+            preload: path.join(__dirname, 'preload.js'),
+            backgroundThrottling: false
         }
     });
     overlayWindow.webContents.setFrameRate(48);

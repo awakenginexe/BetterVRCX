@@ -6,13 +6,13 @@
             </DialogHeader>
             <div class="changelog-dialog">
                 <h2 v-text="changeLogDialog.buildName"></h2>
-                <VueShowdown
+                <!-- Safe: markdown-it runs with html: false, so release notes cannot inject markup. -->
+                <div
                     class="changelog-markdown mt-2"
-                    :markdown="changeLogDialog.changeLog"
-                    flavor="github"
-                    :options="showdownOptions"
+                    data-testid="changelog-markdown"
                     @click="handleLinkClick"
-                    style="height: 62vh; overflow-y: auto" />
+                    style="height: 62vh; overflow-y: auto"
+                    v-html="changeLogHtml"></div>
             </div>
             <DialogFooter>
                 <Button variant="ghost" class="mr-2" @click="openExternalLink(links.releases)">
@@ -29,7 +29,7 @@
 <script setup>
     import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
     import { Button } from '@/components/ui/button';
-    import { defineAsyncComponent } from 'vue';
+    import { ref, watch } from 'vue';
     import { storeToRefs } from 'pinia';
     import { useI18n } from 'vue-i18n';
 
@@ -37,26 +37,28 @@
     import { openExternalLink } from '../../../shared/utils';
     import { useVRCXUpdaterStore } from '../../../stores';
 
-    const VueShowdown = defineAsyncComponent(() => import('vue-showdown').then((module) => module.VueShowdown));
-
     const VRCXUpdaterStore = useVRCXUpdaterStore();
 
     const { changeLogDialog } = storeToRefs(VRCXUpdaterStore);
 
     const { t } = useI18n();
 
-    const showdownOptions = {
-        emoji: true,
-        openLinksInNewWindow: false,
-        simplifiedAutoLink: true,
-        excludeTrailingPunctuationFromURLs: true,
-        literalMidWordUnderscores: true,
-        strikethrough: true,
-        tables: true,
-        tablesHeaderId: false,
-        ghCodeBlocks: true,
-        tasklists: true
-    };
+    const changeLogHtml = ref('');
+    let markdownRenderer = null;
+
+    watch(
+        () => changeLogDialog.value.changeLog,
+        async (markdown) => {
+            if (!markdownRenderer) {
+                const { default: MarkdownIt } = await import('markdown-it');
+                // Raw HTML stays escaped and unsafe link schemes are dropped: this page can call native code.
+                markdownRenderer ??= new MarkdownIt({ html: false, linkify: true, breaks: true });
+            }
+            if (markdown !== changeLogDialog.value.changeLog) return;
+            changeLogHtml.value = markdownRenderer.render(markdown || '');
+        },
+        { immediate: true }
+    );
 
     /**
      *

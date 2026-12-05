@@ -63,7 +63,11 @@
                         v-else
                         class="w-full h-full object-cover cursor-pointer transition-transform duration-300 hover:scale-105"
                         :src="userImage(userDialog.publicProfileRef, true, '256')"
-                        @click.stop="showFullscreenImageDialog(userDialog.publicProfileRef?.iconUrl)"
+                        @click.stop="
+                            showFullscreenImageDialog(
+                                convertFileUrlToImageUrl(userDialog.publicProfileRef?.iconUrl, 2048)
+                            )
+                        "
                         @error="userIconError = true"
                         loading="lazy" />
                 </div>
@@ -108,8 +112,8 @@
                             </template>
                             <span
                                 class="font-bold cursor-pointer wrap-anywhere"
-                                v-text="userDialog.ref.displayName"
-                                :title="userDialog.ref.displayName"
+                                v-text="userDialog.ref.displayName || userDialog.id"
+                                :title="userDialog.ref.displayName || userDialog.id"
                                 @click="copyUserDisplayName(userDialog.ref.displayName)"></span>
                             <VrcPlusBadge v-if="isVrcPlusUser" size="md" class="ml-1" />
                             <TooltipWrapper
@@ -430,23 +434,12 @@
 
     <div class="bv-entity-card p-3 flex flex-col mt-2">
         <div class="bv-entity-card-header" :style="{ color: userDialog.theme.subtextColor }">
-            {{
-                userDialog.id !== currentUser.id &&
-                userDialog.ref.profilePicOverride &&
-                userDialog.ref.currentAvatarImageUrl &&
-                !verifiedObservedAvatar
-                    ? t('dialog.user.info.avatar_info_last_seen')
-                    : t('dialog.user.info.avatar_info')
-            }}
+            {{ t('dialog.user.info.avatar_info') }}
             <span class="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
                 <TooltipWrapper
-                    v-if="
-                        userDialog.ref.profilePicOverride &&
-                        !userDialog.ref.currentAvatarImageUrl &&
-                        !verifiedObservedAvatar
-                    "
+                    v-if="!userDialog.loading && !avatarImageUrl"
                     side="top"
-                    :content="t('dialog.user.info.vrcplus_hides_avatar')">
+                    :content="t('dialog.user.info.icon_hides_avatar')">
                     <Info class="inline-block h-3 w-3 align-middle" :style="{ color: userDialog.theme.iconColor }" />
                 </TooltipWrapper>
             </span>
@@ -454,8 +447,8 @@
         <template
             v-if="
                 userDialog.loading &&
-                !userDialog.ref.currentAvatarImageUrl &&
-                !userDialog.ref.currentAvatarThumbnailImageUrl &&
+                !avatarImageUrl &&
+                !avatarThumbnailImageUrl &&
                 !verifiedObservedAvatar
             ">
             <div class="flex items-center justify-between gap-2">
@@ -558,7 +551,13 @@
     import { userRequest } from '../../../api';
 
     import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-    import { copyToClipboard, formatDateFilter, languageClass, openDiscordProfile } from '../../../shared/utils';
+    import {
+        convertFileUrlToImageUrl,
+        copyToClipboard,
+        formatDateFilter,
+        languageClass,
+        openDiscordProfile
+    } from '../../../shared/utils';
     import { useUserDisplay } from '../../../composables/useUserDisplay';
     import { Popover, PopoverContent, PopoverTrigger } from '../../ui/popover';
     import {
@@ -572,7 +571,7 @@
         useUserStore
     } from '../../../stores';
     import { observedAvatarRequester } from '../../../services/observedAvatarRequest';
-    import { lookupAvatarsByAuthor } from '../../../coordinators/avatarCoordinator';
+    import { getAvatarName, lookupAvatarsByAuthor } from '../../../coordinators/avatarCoordinator';
     import { Badge } from '../../ui/badge';
     import { Checkbox } from '../../ui/checkbox';
     import { Skeleton } from '@/components/ui/skeleton';
@@ -617,16 +616,18 @@
     const avatarStore = useAvatarStore();
     const avatarProviderStore = useAvatarProviderStore();
     const verifiedObservedAvatar = ref(null);
-    const avatarImageUrl = computed(() =>
-        verifiedObservedAvatar.value
-            ? verifiedObservedAvatar.value.imageUrl
-            : userDialog.value.ref.currentAvatarImageUrl
-    );
-    const avatarThumbnailImageUrl = computed(() =>
-        verifiedObservedAvatar.value
-            ? verifiedObservedAvatar.value.thumbnailImageUrl
-            : userDialog.value.ref.currentAvatarThumbnailImageUrl
-    );
+    // The API no longer gives other users' currentAvatarImageUrl; their iconUrl is the avatar image when no custom icon is set.
+    const hasAvatarSet = ref(false);
+    const isSelf = computed(() => userDialog.value.id === currentUser.value.id);
+    const iconAvatarUrl = computed(() => (hasAvatarSet.value ? userDialog.value.publicProfileRef?.iconUrl || '' : ''));
+    const avatarImageUrl = computed(() => {
+        if (verifiedObservedAvatar.value) return verifiedObservedAvatar.value.imageUrl;
+        return isSelf.value ? currentUser.value.currentAvatarImageUrl : iconAvatarUrl.value;
+    });
+    const avatarThumbnailImageUrl = computed(() => {
+        if (verifiedObservedAvatar.value) return verifiedObservedAvatar.value.thumbnailImageUrl;
+        return isSelf.value ? currentUser.value.currentAvatarThumbnailImageUrl : iconAvatarUrl.value;
+    });
     const avatarTags = computed(() =>
         verifiedObservedAvatar.value ? verifiedObservedAvatar.value.tags || [] : userDialog.value.ref.currentAvatarTags
     );
@@ -814,6 +815,19 @@
 
     const profileImageError = ref(false);
     const userIconError = ref(false);
+
+    watch(
+        [() => userDialog.value.id, () => userDialog.value.publicProfileRef?.iconUrl],
+        async ([userId, iconUrl]) => {
+            hasAvatarSet.value = false;
+            // check if image is from an avatar
+            const avatarInfo = await getAvatarName(iconUrl);
+            if (userId === userDialog.value.id && iconUrl === userDialog.value.publicProfileRef?.iconUrl) {
+                hasAvatarSet.value = Boolean(avatarInfo.ownerId);
+            }
+        },
+        { immediate: true }
+    );
 
     watch(
         () => userDialog.value.id,

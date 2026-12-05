@@ -44,8 +44,6 @@ import { useVrcxStore } from '../stores/vrcx';
 
 import gameLogService from '../services/gameLog.js';
 
-import * as workerTimers from 'worker-timers';
-
 /**
  * Loads the player list from game log history and syncs it to
  * locationStore, instanceStore, vrStore, and userStore.
@@ -605,15 +603,20 @@ export async function getGameLogTable() {
 async function updateGameLog(dateTill) {
     await gameLogService.setDateTill(dateTill);
     await new Promise((resolve) => {
-        workerTimers.setTimeout(resolve, 10000);
+        setTimeout(resolve, 10000);
     });
-    let location = '';
-    for (const gameLog of await gameLogService.getAll()) {
-        if (gameLog.type === 'location') {
-            location = gameLog.location;
+    // Same queue as live events, so replayed and live entries never interleave.
+    const operation = gameLogEventQueue.catch(console.error).then(async () => {
+        let location = '';
+        for (const gameLog of await gameLogService.getAll()) {
+            if (gameLog.type === 'location') {
+                location = gameLog.location;
+            }
+            await addGameLogEntry(gameLog, location);
         }
-        await addGameLogEntry(gameLog, location);
-    }
+    });
+    gameLogEventQueue = operation;
+    await operation;
 }
 
 /**

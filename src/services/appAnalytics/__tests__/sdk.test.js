@@ -1,10 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import { createInstance } from '@amplitude/analytics-browser';
 import { createAppUsageTracker } from '../tracker';
-vi.mock('worker-timers', () => ({
-    setTimeout: () => 1,
-    clearTimeout: () => {}
-}));
 it('real SDK sends only allowlisted payloads and no initialization/autocapture requests', async () => {
     localStorage.clear();
     sessionStorage.clear();

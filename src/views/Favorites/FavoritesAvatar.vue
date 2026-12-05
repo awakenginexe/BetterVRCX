@@ -482,8 +482,6 @@
     import FavoritesToolbar from './components/FavoritesToolbar.vue';
     import InvalidAvatarsProgressToast from './components/InvalidAvatarsProgressToast.jsx';
 
-    import * as workerTimers from 'worker-timers';
-
     const AVATAR_GROUP_PLACEHOLDERS = Array.from({ length: 5 }, (_, index) => ({
         key: `avatar:avatars${index + 1}`,
         displayName: `Group ${index + 1}`
@@ -1159,7 +1157,7 @@
                 }
                 await new Promise((resolve) => {
                     token.resolve = resolve;
-                    worker.value = workerTimers.setTimeout(() => {
+                    worker.value = setTimeout(() => {
                         worker.value = null;
                         resolve();
                     }, 1000);
@@ -1167,7 +1165,7 @@
             }
         } finally {
             if (worker.value) {
-                workerTimers.clearTimeout(worker.value);
+                clearTimeout(worker.value);
                 worker.value = null;
             }
             if (refreshCancelToken.value === token) {
@@ -1191,7 +1189,7 @@
             }
         }
         if (worker.value) {
-            workerTimers.clearTimeout(worker.value);
+            clearTimeout(worker.value);
             worker.value = null;
         }
         refreshingLocalFavorites.value = false;

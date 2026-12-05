@@ -145,7 +145,7 @@
                         </TooltipWrapper>
                     </div>
                 </template>
-                <div :class="cn('flex items-center gap-0.5', !instance?.hasCapacityForYou ? 'text-red-500' : null)">
+                <div :class="cn('flex items-center gap-0.5', instance?.hasCapacityForYou === false ? 'text-red-500' : null)">
                     <UsersRound class="h-4 w-4" />
                     <span v-if="resolvedInstanceLocation === locationStore.lastLocation.location">
                         {{ locationStore.lastLocation.playerList.size }}/{{ instance?.capacity }}
@@ -176,19 +176,25 @@
             </span>
 
             <template v-if="hasInstanceMetadata">
-                <TooltipWrapper side="top" :content="t('dialog.user.info.instance_queue')">
-                    <span v-if="instance?.queueSize" class="flex items-center gap-0.5">
+                <TooltipWrapper v-if="instance?.queueSize" side="top" :content="t('dialog.user.info.instance_queue')">
+                    <span class="flex items-center gap-0.5">
                         <SquareStack class="h-4 w-4" />
                         {{ instance.queueSize }}
                     </span>
                 </TooltipWrapper>
-                <TooltipWrapper side="top" :content="t('dialog.user.info.instance_age_gated')">
-                    <span v-if="instanceInfoState.isAgeGated" class="flex items-center gap-0.5 text-red-500">
+                <TooltipWrapper
+                    v-if="instanceInfoState.isAgeGated"
+                    side="top"
+                    :content="t('dialog.user.info.instance_age_gated')">
+                    <span class="flex items-center gap-0.5 text-red-500">
                         <IdCard class="h-4 w-4" />
                     </span>
                 </TooltipWrapper>
-                <TooltipWrapper side="top" :content="t('dialog.user.info.instance_role_restricted')">
-                    <span v-if="instanceInfoState.isRoleRestricted" class="flex items-center gap-0.5 text-red-500">
+                <TooltipWrapper
+                    v-if="instanceInfoState.isRoleRestricted"
+                    side="top"
+                    :content="t('dialog.user.info.instance_role_restricted')">
+                    <span class="flex items-center gap-0.5 text-red-500">
                         <UserLock class="h-4 w-4" />
                     </span>
                 </TooltipWrapper>

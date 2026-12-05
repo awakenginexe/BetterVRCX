@@ -39,6 +39,7 @@ import { useFriendStore } from './friend';
 import { useGroupStore } from './group';
 import { useLocationStore } from './location';
 import { useNotificationStore } from './notification';
+import { useNotificationsSettingsStore } from './settings/notifications';
 import { usePhotonStore } from './photon';
 import { useSharedFeedStore } from './sharedFeed';
 import { useUiStore } from './ui';
@@ -51,6 +52,26 @@ import { createPublicProfileQueue } from '../services/publicProfileQueue';
 import configRepository from '../services/config';
 import { getWorldInstances } from '../shared/utils/instanceImprovements';
 
+/** Plays a short two-tone chime when a queued instance is ready. */
+function playQueueReadyChime() {
+    const ctx = new AudioContext();
+    const gain = ctx.createGain();
+    gain.connect(ctx.destination);
+    [880, 1320].forEach((frequency, i) => {
+        const start = ctx.currentTime + i * 0.15;
+        const osc = ctx.createOscillator();
+        osc.frequency.value = frequency;
+        osc.connect(gain);
+        gain.gain.setValueAtTime(0.3, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.15);
+        osc.start(start);
+        osc.stop(start + 0.15);
+        if (i === 1) {
+            osc.onended = () => ctx.close();
+        }
+    });
+}
+
 export const useInstanceStore = defineStore('Instance', () => {
     const locationStore = useLocationStore();
     const worldStore = useWorldStore();
@@ -58,6 +79,7 @@ export const useInstanceStore = defineStore('Instance', () => {
     const appearanceSettingsStore = useAppearanceSettingsStore();
     const groupStore = useGroupStore();
     const notificationStore = useNotificationStore();
+    const notificationsSettingsStore = useNotificationsSettingsStore();
     const uiStore = useUiStore();
     const userStore = useUserStore();
     const sharedFeedStore = useSharedFeedStore();
@@ -94,6 +116,24 @@ export const useInstanceStore = defineStore('Instance', () => {
     }
 
     const lastInstanceApplied = ref('');
+
+    const instanceCategories = ref([]);
+    const instanceVibes = ref([]);
+
+    async function loadInstanceCategoriesAndVibes() {
+        if (instanceCategories.value.length > 0 && instanceVibes.value.length > 0) {
+            return;
+        }
+        try {
+            const args = await instanceRequest.getInstanceOptions();
+            instanceCategories.value = (args.json?.categories ?? [])
+                .filter((category) => !category.deleted)
+                .sort((a, b) => a.order - b.order);
+            instanceVibes.value = (args.json?.vibes ?? []).filter((vibe) => !vibe.deleted);
+        } catch (err) {
+            console.error(err);
+        }
+    }
 
     const currentInstanceWorld = ref({
         ref: {},
@@ -508,8 +548,8 @@ export const useInstanceStore = defineStore('Instance', () => {
             } else {
                 L = parseLocation(instanceId);
                 if (L.isRealInstance) {
-                    instanceRequest
-                        .getInstance({
+                    queryRequest
+                        .fetch('instance', {
                             worldId: L.worldId,
                             instanceId: L.instanceId
                         })
@@ -605,7 +645,11 @@ export const useInstanceStore = defineStore('Instance', () => {
         const L = parseLocation(location);
         if (L.isRealInstance && L.worldId && L.instanceId) {
             try {
-                const args = await instanceRequest.getInstance({
+                const instance = cachedInstances.get(location);
+                if (instance) {
+                    return instance.displayName;
+                }
+                const args = await queryRequest.fetch('instance', {
                     worldId: L.worldId,
                     instanceId: L.instanceId
                 });
@@ -722,6 +766,24 @@ export const useInstanceStore = defineStore('Instance', () => {
         } catch (err) {
             console.error(err);
             return null;
+        }
+    }
+
+    const DIALOG_INSTANCE_STALE_MS = 60_000;
+
+    async function refreshStaleDialogInstance(tag, cachedRef) {
+        if (!isRealInstance(tag)) {
+            return;
+        }
+        const fetchedAt = Date.parse(cachedRef?.$fetchedAt) || 0;
+        if (Date.now() - fetchedAt < DIALOG_INSTANCE_STALE_MS) {
+            return;
+        }
+        const L = parseLocation(tag);
+        try {
+            await queryRequest.fetch('instance', { worldId: L.worldId, instanceId: L.instanceId });
+        } catch {
+            // ignored
         }
     }
 
@@ -861,6 +923,10 @@ export const useInstanceStore = defineStore('Instance', () => {
             }
             instance.$location = L;
             L.user = {};
+            const cachedOwnerId = cachedInstances.get(L.tag)?.ownerId;
+            if (!L.userId && cachedOwnerId && !cachedOwnerId.startsWith('grp_')) {
+                L.userId = cachedOwnerId;
+            }
             if (L.userId) {
                 ref = userStore.cachedUsers.get(L.userId);
                 if (typeof ref === 'undefined') {
@@ -889,12 +955,12 @@ export const useInstanceStore = defineStore('Instance', () => {
             }
             rooms.push(instance);
         }
-        // get instance from cache
         for (const room of rooms) {
             ref = cachedInstances.get(room.tag);
             if (typeof ref !== 'undefined') {
                 Object.assign(room.ref, ref);
             }
+            refreshStaleDialogInstance(room.tag, ref);
         }
         rooms.sort(function (a, b) {
             // sort selected and current instance to top
@@ -1072,17 +1138,12 @@ export const useInstanceStore = defineStore('Instance', () => {
             }
             rooms.push(instance);
         }
-        // get instance
         for (const room of rooms) {
             ref = cachedInstances.get(room.tag);
             if (typeof ref !== 'undefined') {
                 Object.assign(room.ref, ref);
-            } else if (isRealInstance(room.tag)) {
-                instanceRequest.getInstance({
-                    worldId: room.$location.worldId,
-                    instanceId: room.$location.instanceId
-                });
             }
+            refreshStaleDialogInstance(room.tag, ref);
         }
         rooms.sort(function (a, b) {
             // sort current instance to top
@@ -1153,8 +1214,8 @@ export const useInstanceStore = defineStore('Instance', () => {
         if (!queuedInstances.has(instanceId)) {
             const L = parseLocation(instanceId);
             if (L.isRealInstance) {
-                instanceRequest
-                    .getInstance({
+                queryRequest
+                    .fetch('instance.force', {
                         worldId: L.worldId,
                         instanceId: L.instanceId
                     })
@@ -1215,6 +1276,10 @@ export const useInstanceStore = defineStore('Instance', () => {
         notificationStore.queueNotificationNoty(noty);
         sharedFeedStore.addEntry(noty);
         notificationStore.notificationTable.data.push(noty);
+        if (notificationsSettingsStore.queueReadyAlarm) {
+            playQueueReadyChime();
+            AppApi.FlashWindow();
+        }
     }
 
     /**
@@ -1262,7 +1327,7 @@ export const useInstanceStore = defineStore('Instance', () => {
             }
         );
         queuedInstances.set(instanceId, ref);
-        // workerTimers.setTimeout(this.instanceQueueTimeout, 3600000);
+        // setTimeout(this.instanceQueueTimeout, 3600000);
     }
 
     /**
@@ -1475,6 +1540,9 @@ export const useInstanceStore = defineStore('Instance', () => {
 
         cachedInstances,
         lastInstanceApplied,
+        instanceCategories,
+        instanceVibes,
+        loadInstanceCategoriesAndVibes,
         currentInstanceWorld,
         currentInstanceLocation,
         queuedInstances,

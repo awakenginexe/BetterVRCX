@@ -57,7 +57,7 @@ export const useAdvancedSettingsStore = defineStore('AdvancedSettings', () => {
     const translationApiPrompt = ref('');
     const progressPie = ref(false);
     const progressPieFilter = ref(true);
-    const showConfirmationOnSwitchAvatar = ref(false);
+    const showConfirmationOnSwitchAvatar = ref(true);
     const gameLogDisabled = ref(false);
     const sqliteTableSizes = ref({});
     const avatarAutoCleanup = ref('Off');
@@ -157,7 +157,7 @@ export const useAdvancedSettingsStore = defineStore('AdvancedSettings', () => {
             configRepository.getBool('VRCX_progressPieFilter', true),
             configRepository.getBool(
                 'VRCX_showConfirmationOnSwitchAvatar',
-                false
+                true
             ),
             configRepository.getBool('VRCX_gameLogDisabled', false),
             configRepository.getString('VRCX_avatarAutoCleanup', 'Off'),

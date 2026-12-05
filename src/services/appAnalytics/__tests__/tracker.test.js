@@ -1,8 +1,4 @@
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
-vi.mock('worker-timers', () => ({
-    setTimeout: (fn, ms) => setTimeout(fn, ms),
-    clearTimeout: (id) => clearTimeout(id)
-}));
 import { createAppUsageTracker, sanitizeUsageEvent } from '../tracker';
 const session = { sessionId: 'run-1', startedAt: 1000000, platform: 'win32' };
 let client, load, getSession, tracker;

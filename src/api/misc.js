@@ -17,6 +17,23 @@ const miscReq = {
         }).then((json) => ({ json, params }));
     },
 
+    getInfoPushContent(params) {
+        const query = {
+            n: params.n ?? 5,
+            languageCode: params.languageCode ?? 'en'
+        };
+        if (params.nextCursor) {
+            query.nextCursor = params.nextCursor;
+        }
+        return request(
+            `infoPush/${encodeURIComponent(params.entryId)}/content`,
+            {
+                method: 'GET',
+                params: query
+            }
+        ).then((json) => ({ json, params }));
+    },
+
     getFile(params) {
         return request(`file/${params.fileId}`, {
             method: 'GET'

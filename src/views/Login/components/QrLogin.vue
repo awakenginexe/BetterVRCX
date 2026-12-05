@@ -25,7 +25,6 @@
     import { useI18n } from 'vue-i18n';
     import { storeToRefs } from 'pinia';
     import QRCode from 'qrcode';
-    import * as workerTimers from 'worker-timers';
     import { AppDebug } from '../../../services/appConfig';
     import { authRequest } from '../../../api';
     import { getCurrentUser } from '../../../coordinators/userCoordinator';
@@ -66,7 +65,7 @@
             while (current === session) {
                 await new Promise((resolve) => {
                     resumePause = resolve;
-                    pauseTimer = workerTimers.setTimeout(
+                    pauseTimer = setTimeout(
                         resolve,
                         Math.min(interval * 1000, Math.max(0, expiresAt - Date.now()))
                     );
@@ -105,7 +104,7 @@
         active.value = false;
         qrImage.value = '';
         if (resumePause) {
-            workerTimers.clearTimeout(pauseTimer);
+            clearTimeout(pauseTimer);
             resumePause();
             resumePause = null;
         }

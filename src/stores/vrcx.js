@@ -672,11 +672,22 @@ export const useVrcxStore = defineStore('Vrcx', () => {
                     addLocalAvatarFavorite(avatarIdFav, avatarGroup);
                 });
                 break;
-            case 'addavatardb':
-                avatarProviderStore.addAvatarProvider(
-                    input.replace('addavatardb/', '')
-                );
+            case 'addavatardb': {
+                const providerUrl = input.replace('addavatardb/', '');
+                // Any website can open this link, and a provider receives every avatar search.
+                modalStore
+                    .confirm({
+                        title: t('confirm.title'),
+                        description: t('confirm.add_avatar_provider', {
+                            url: providerUrl
+                        })
+                    })
+                    .then(({ ok }) => {
+                        if (ok) avatarProviderStore.addAvatarProvider(providerUrl);
+                    })
+                    .catch(() => {});
                 break;
+            }
             case 'switchavatar':
                 const avatarId = commandArg;
                 const regexAvatarId =

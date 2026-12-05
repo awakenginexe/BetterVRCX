@@ -80,11 +80,6 @@ vi.mock('../../coordinators/imageUploadCoordinator', () => ({
     handleImageUploadInput: vi.fn()
 }));
 
-vi.mock('worker-timers', () => ({
-    setInterval: vi.fn(),
-    clearInterval: vi.fn()
-}));
-
 vi.mock('vue-sonner', () => ({
     toast: {
         info: vi.fn(),

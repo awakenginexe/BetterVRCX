@@ -81,8 +81,29 @@ function devLocalImages() {
 }
 
 /**
+ * Load inline workers from data URLs, Chromium 154+ blocks blob workers on file://vrcx.
  *
- * @param assetId
+ * @returns {import('vite').Plugin}
+ */
+function inlineWorkersAsDataUrl() {
+    const createBlobUrl = 'objURL = blob && (self.URL || self.webkitURL).createObjectURL(blob);';
+
+    return {
+        name: 'inline-workers-as-data-url',
+        apply: 'build',
+        enforce: 'post',
+        transform(code, id) {
+            if (!/[?&]worker\b/.test(id) || !/[?&]inline\b/.test(id)) return;
+            if (!code.includes(createBlobUrl)) {
+                this.error(`Vite inline worker template changed: ${id}`);
+            }
+            return { code: code.replace(createBlobUrl, ''), map: null };
+        }
+    };
+}
+
+/**
+ * @param {string | undefined} assetId
  */
 function getAssetLanguage(assetId) {
     if (!assetId) return null;
@@ -159,6 +180,7 @@ export default defineConfig(({ mode }) => {
         plugins: [
             remixiconWoff2Only(),
             devLocalImages(),
+            inlineWorkersAsDataUrl(),
             vue(),
             vueJsx({
                 tsTransform: 'built-in'
@@ -242,7 +264,8 @@ export default defineConfig(({ mode }) => {
                 },
                 output: {
                     assetFileNames: getAssetFilename,
-                    manualChunks: getManualChunk
+                    manualChunks: getManualChunk,
+                    strictExecutionOrder: true
                 }
             }
         }

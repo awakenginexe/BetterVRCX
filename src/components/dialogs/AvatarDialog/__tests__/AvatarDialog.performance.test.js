@@ -27,7 +27,8 @@ vi.mock('../../../../stores', () => ({
     useGameStore: () => ({}),
     useAuthStore: () => ({ cachedConfig: {} }),
     useModalStore: () => ({}),
-    useUiStore: () => ({})
+    useUiStore: () => ({}),
+    useToolsStore: () => ({ openSetAvatarTagsDialog: vi.fn() })
 }));
 vi.mock('../../../../services/avatarPerformance/service', () => ({
     fetchAvatarPerformance: (...args) => mocks.fetch(...args),

@@ -100,7 +100,8 @@ vi.mock('../../../stores', () => ({
             mocks.handleNotificationV2Hide(...args),
         handleNotificationSee: (...args) => mocks.handleNotificationSee(...args),
         handleNotificationV2Update: (...args) =>
-            mocks.handleNotificationV2Update(...args)
+            mocks.handleNotificationV2Update(...args),
+        markAllAsSeen: vi.fn()
     }),
     useVrcxStore: () => ({ maxTableSize: 100 }),
     useUserStore: () => ({

@@ -99,6 +99,9 @@ Function SkipIfUpgrade
 FunctionEnd
 
 Function .onInit
+    ; Var starts empty, which the "StrCmp ... 0" checks would treat as an upgrade (skipping vc_redist on fresh installs)
+    StrCpy $upgradeInstallation 0
+
     ; Check if 64-bit Windows
     ${IfNot} ${RunningX64}
         MessageBox MB_OK|MB_ICONSTOP "This software only runs on 64-bit Windows." /SD IDOK
@@ -151,7 +154,11 @@ Function .onInit
 FunctionEnd
 
 Function .onInstSuccess
-    ${If} $upgradeInstallation = 1
+    ; Interactive installs launch only from the finish page checkbox; launching here too
+    ; started a second instance that raced the first one's duplicate check and both exited.
+    ; Silent upgrades have no finish page, so relaunch the app for them here.
+    ${If} ${Silent}
+    ${AndIf} $upgradeInstallation = 1
         Call launchBetterVRCX
     ${EndIf}
 FunctionEnd

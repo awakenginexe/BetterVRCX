@@ -1082,6 +1082,7 @@
                 "capacity": "Pojemność",
                 "heat": "Zainteresowanie",
                 "popularity": "Popularność",
+                "created": "Data utworzenia",
                 "created_at": "Data utworzenia",
                 "last_updated": "Ostatnia aktualizacja",
                 "publication_date": "Data publikacji",
@@ -1206,6 +1207,7 @@
                 "announcement": "Ogłoszenie",
                 "rules": "Zasady",
                 "members": "Członkowie",
+                "created": "Data utworzenia",
                 "created_at": "Data utworzenia",
                 "links": "Linki",
                 "url": "URL grupy",
@@ -2558,6 +2560,24 @@
                         "performance": {
                             "title": "Lżej w bezczynności",
                             "description": "Animowane efekty profilu wstrzymują się po minucie bez aktywności, więc bezczynny BetterVRCX prawie nie używa procesora."
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "Nowe funkcje i poprawki.",
+                    "items": {
+                        "explore": {
+                            "title": "Odkrywaj instancje",
+                            "description": "Przeglądaj instancje i wydarzenia na nowej stronie Explore Instances."
+                        },
+                        "avatars_queue": {
+                            "title": "Tagi awatarów i alarm kolejki",
+                            "description": "Edytuj tagi treści swoich awatarów za pomocą Set Avatar Tags w Narzędziach. Włącz Queue Ready Alarm, aby usłyszeć, gdy kolejka będzie gotowa."
+                        },
+                        "fixes": {
+                            "title": "Poprawki i bezpieczeństwo",
+                            "description": "Opcja Start BetterVRCX w instalatorze znów uruchamia aplikację, przezroczyste panele zachowują kolory tła, a w pakiecie są aktualizacje bezpieczeństwa."
                         }
                     }
                 }

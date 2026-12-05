@@ -81,7 +81,7 @@ namespace VRCX
             catch (Exception ex)
             {
                 logger.Error(ex, "Failed to read version file");
-                Version = "BetterVRCX v5.0.0 B 2026.11.29";
+                Version = "BetterVRCX v5.1.0 B 2026.12.05";
             }
         }
 

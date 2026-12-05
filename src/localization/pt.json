@@ -1595,6 +1595,7 @@
                 "capacity": "Capacidade",
                 "heat": "Calor",
                 "popularity": "Popularidade",
+                "created": "Criado em",
                 "created_at": "Criado em",
                 "last_updated": "Última Atualização",
                 "publication_date": "Data de Publicação",
@@ -1729,6 +1730,7 @@
                 "announcement": "Anúncio",
                 "rules": "Regras",
                 "members": "Membros",
+                "created": "Criado em",
                 "created_at": "Criado em",
                 "links": "Links",
                 "url": "URL do Grupo",
@@ -3292,6 +3294,24 @@
                         "performance": {
                             "title": "Mais leve em repouso",
                             "description": "Efeitos de perfil animados pausam após um minuto sem uso, então o BetterVRCX ocioso quase não usa CPU."
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "Novos recursos e correções.",
+                    "items": {
+                        "explore": {
+                            "title": "Explorar instâncias",
+                            "description": "Navegue por instâncias e eventos na nova página Explore Instances."
+                        },
+                        "avatars_queue": {
+                            "title": "Tags de avatar e alarme de fila",
+                            "description": "Edite as tags de conteúdo dos seus avatares com Set Avatar Tags em Ferramentas. Ative Queue Ready Alarm para ouvir quando sua fila estiver pronta."
+                        },
+                        "fixes": {
+                            "title": "Correções e segurança",
+                            "description": "A opção Start BetterVRCX do instalador volta a abrir o app, os painéis transparentes mantêm as cores do seu fundo e há atualizações de segurança."
                         }
                     }
                 }

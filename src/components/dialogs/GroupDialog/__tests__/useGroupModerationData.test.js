@@ -88,11 +88,6 @@ vi.mock('../../../../api', () => ({
     }
 }));
 
-vi.mock('worker-timers', () => ({
-    setTimeout: (fn, ms) => globalThis.setTimeout(fn, ms),
-    clearTimeout: (id) => globalThis.clearTimeout(id)
-}));
-
 import { useGroupModerationData } from '../useGroupModerationData';
 import { queryRequest } from '../../../../api';
 

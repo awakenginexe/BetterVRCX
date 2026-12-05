@@ -1034,6 +1034,7 @@
                 "capacity": "Capacité",
                 "heat": "Chaleur",
                 "popularity": "Popularité",
+                "created": "Créé le",
                 "created_at": "Créé le",
                 "last_updated": "Dernière mise à jour",
                 "publication_date": "Date de publication",
@@ -1151,6 +1152,7 @@
                 "announcement": "Annonces",
                 "rules": "Régles",
                 "members": "Membres",
+                "created": "Créé le",
                 "created_at": "Créé le",
                 "links": "Liens",
                 "url": "URL du groupe",
@@ -2445,6 +2447,24 @@
                         "performance": {
                             "title": "Plus léger au repos",
                             "description": "Les effets de profil animés se mettent en pause après une minute d'inactivité : BetterVRCX inactif n'utilise presque plus le processeur."
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "Nouvelles fonctionnalités et corrections.",
+                    "items": {
+                        "explore": {
+                            "title": "Explorer les instances",
+                            "description": "Parcourez des instances et des événements sur la nouvelle page Explore Instances."
+                        },
+                        "avatars_queue": {
+                            "title": "Tags d'avatar et alarme de file",
+                            "description": "Modifiez les tags de contenu de vos avatars avec Set Avatar Tags dans Outils. Activez Queue Ready Alarm pour être averti quand votre file d'attente est prête."
+                        },
+                        "fixes": {
+                            "title": "Corrections et sécurité",
+                            "description": "L'option Start BetterVRCX de l'installateur ouvre de nouveau l'app, les panneaux transparents gardent les couleurs de votre fond, et des mises à jour de sécurité sont incluses."
                         }
                     }
                 }

@@ -101,7 +101,8 @@ export const createColumns = ({
     selectedFriends,
     onToggleFriendSelection,
     onConfirmDeleteFriend,
-    userImage
+    userImage,
+    friendProfiles
 }) => {
     const cols = [];
 
@@ -307,21 +308,19 @@ export const createColumns = ({
             meta: { label: () => t('table.friendList.bioLink') },
             cell: ({ row }) => (
                 <div class="flex items-center">
-                    {(row.original?.bioLinks ?? [])
-                        .filter(Boolean)
-                        .map((link, index) => (
-                            <TooltipWrapper key={index} content={String(link)}>
-                                <img
-                                    src={getFaviconUrl(link)}
-                                    class="h-4 w-4 mr-1 align-middle cursor-pointer"
-                                    onClick={(event) => {
-                                        event.stopPropagation();
-                                        openExternalLink(link);
-                                    }}
-                                    loading="lazy"
-                                />
-                            </TooltipWrapper>
-                        ))}
+                    {(friendProfiles.value.get(row.original?.id)?.bioLinks ?? []).filter(Boolean).map((link, index) => (
+                        <TooltipWrapper key={index} content={String(link)}>
+                            <img
+                                src={getFaviconUrl(link)}
+                                class="h-4 w-4 mr-1 align-middle cursor-pointer"
+                                onClick={(event) => {
+                                    event.stopPropagation();
+                                    openExternalLink(link);
+                                }}
+                                loading="lazy"
+                            />
+                        </TooltipWrapper>
+                    ))}
                 </div>
             )
         },

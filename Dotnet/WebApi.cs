@@ -13,7 +13,6 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Cookie = System.Net.Cookie;
 using NLog;
-using SixLabors.ImageSharp;
 using Timer = System.Threading.Timer;
 
 #if !LINUX
@@ -331,13 +330,15 @@ namespace VRCX
             if (options.TryGetValue("cropWhiteBorder", out var cropWhiteBorder) && (bool)cropWhiteBorder)
             {
                 var oldImageData = options["imageData"] as string;
-                var ms = new MemoryStream(Convert.FromBase64String(oldImageData));
-                var print = await Image.LoadAsync(ms);
-                if (Program.AppApiInstance.CropPrint(ref print))
+                var print = SafeImage.Decode(Convert.FromBase64String(oldImageData));
+                try
                 {
-                    var ms2 = new MemoryStream();
-                    await print.SaveAsPngAsync(ms2);
-                    options["imageData"] = Convert.ToBase64String(ms2.ToArray());
+                    if (Program.AppApiInstance.CropPrint(ref print))
+                        options["imageData"] = Convert.ToBase64String(SafeImage.EncodePng(print));
+                }
+                finally
+                {
+                    print.Dispose();
                 }
             }
 

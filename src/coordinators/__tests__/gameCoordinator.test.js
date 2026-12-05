@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     userStore: {
@@ -140,10 +140,6 @@ vi.mock('../../services/config', () => ({
     default: mocks.configRepository
 }));
 
-vi.mock('worker-timers', () => ({
-    setTimeout: mocks.schedule
-}));
-
 import {
     runGameRunningChangedFlow,
     runCheckIfGameCrashedFlow
@@ -191,6 +187,10 @@ describe('runGameRunningChangedFlow', () => {
 });
 
 describe('persisted crash notifications', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     test.each([false, true])(
         'notifies only successful inserts with their row ID (inserted=%s)',
         async (inserted) => {
@@ -207,6 +207,9 @@ describe('persisted crash notifications', () => {
                 .fn()
                 .mockResolvedValue(false);
             globalThis.AppApi.FocusWindow = vi.fn();
+            vi.spyOn(globalThis, 'setTimeout').mockImplementation(
+                mocks.schedule
+            );
             runCheckIfGameCrashedFlow();
             await Promise.resolve();
             await mocks.schedule.mock.calls[0][0]();

@@ -28,8 +28,6 @@ import { watchState } from '../../services/watchState';
 
 import configRepository from '../../services/config';
 
-import * as workerTimers from 'worker-timers';
-
 const SESSIONS_EVENT_FILTER_ALL = 'All';
 const SESSIONS_EVENT_FILTER_TYPES = [
     'OnPlayerJoined',
@@ -394,7 +392,7 @@ export const useGameLogStore = defineStore('GameLog', () => {
 
     function stopNowPlayingTicker() {
         if (nowPlayingTimer !== null) {
-            workerTimers.clearTimeout(nowPlayingTimer);
+            clearTimeout(nowPlayingTimer);
             nowPlayingTimer = null;
         }
     }
@@ -426,7 +424,7 @@ export const useGameLogStore = defineStore('GameLog', () => {
         np.percentage = Math.round(((np.elapsed * 100) / np.length) * 10) / 10;
         vrStore.updateVrNowPlaying();
         if (!np.paused && np.elapsed < np.length) {
-            nowPlayingTimer = workerTimers.setTimeout(
+            nowPlayingTimer = setTimeout(
                 () => updateNowPlaying(),
                 1000
             );
@@ -761,16 +759,6 @@ export const useGameLogStore = defineStore('GameLog', () => {
      * @param {Array<object>} segments
      * @returns {Array<object>}
      */
-    function dropEmptySessionsSegments(segments) {
-        return segments.filter(
-            (segment) => segment.events && segment.events.length > 0
-        );
-    }
-
-    /**
-     * @param {Array<object>} segments
-     * @returns {Array<object>}
-     */
     function filterSessionsSegmentsByDateRange(segments) {
         if (!sessionsDateRangeActive.value) {
             return segments;
@@ -787,7 +775,7 @@ export const useGameLogStore = defineStore('GameLog', () => {
     function applySessionsSearchFilter(segments) {
         const value = normalizeSessionsSearch(sessionsSearch.value);
         if (!value) {
-            return dropEmptySessionsSegments(segments);
+            return segments;
         }
 
         const filtered = [];

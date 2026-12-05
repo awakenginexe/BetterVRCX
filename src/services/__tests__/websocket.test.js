@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     state: { isLoggedIn: true, isFriendsLoaded: true },
@@ -15,7 +15,6 @@ vi.mock('../request', () => ({ request: mocks.request }));
 vi.mock('../appConfig', () => ({
     AppDebug: { websocketDomain: 'wss://example.test' }
 }));
-vi.mock('worker-timers', () => ({ setTimeout: (fn) => mocks.timers.push(fn) }));
 vi.mock('vue-sonner', () => ({ toast: { dismiss: vi.fn(), error: vi.fn() } }));
 vi.mock('../../stores', () => ({
     useUserStore: () => mocks.user,
@@ -58,11 +57,18 @@ vi.mock('../../shared/utils', () => ({ parseLocation: vi.fn() }));
 vi.mock('../../api', () => ({ groupRequest: {} }));
 
 describe('websocket lifecycle', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     beforeEach(() => {
         vi.resetModules();
         vi.clearAllMocks();
         mocks.sockets.length = 0;
         mocks.timers.length = 0;
+        vi.spyOn(globalThis, 'setTimeout').mockImplementation((fn) =>
+            mocks.timers.push(fn)
+        );
         mocks.state.isLoggedIn = true;
         mocks.state.isFriendsLoaded = true;
         mocks.request.mockResolvedValue({ ok: true, token: 'token' });

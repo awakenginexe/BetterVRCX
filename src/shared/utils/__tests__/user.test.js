@@ -457,27 +457,6 @@ describe('User Utils', () => {
             expect(userImage(undefined)).toBe('');
         });
 
-        test('returns profilePicOverrideThumbnail when available', () => {
-            const user = {
-                profilePicOverrideThumbnail: 'https://img.com/pic/256/thumb'
-            };
-            expect(userImage(user)).toBe('https://img.com/pic/256/thumb');
-        });
-
-        test('replaces resolution for icon mode with profilePicOverrideThumbnail', () => {
-            const user = {
-                profilePicOverrideThumbnail: 'https://img.com/pic/256/thumb'
-            };
-            expect(userImage(user, true, '64')).toBe(
-                'https://img.com/pic/64/thumb'
-            );
-        });
-
-        test('returns profilePicOverride when no thumbnail', () => {
-            const user = { profilePicOverride: 'https://img.com/full' };
-            expect(userImage(user)).toBe('https://img.com/full');
-        });
-
         test('returns thumbnailUrl as fallback', () => {
             const user = { thumbnailUrl: 'https://img.com/thumb' };
             expect(userImage(user)).toBe('https://img.com/thumb');

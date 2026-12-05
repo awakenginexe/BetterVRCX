@@ -5,8 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 using VRCX;
 using Xunit;
 
@@ -53,7 +52,7 @@ public class ScreenshotPhotoLibraryTests
         var outside = Path.Combine(Path.GetTempPath(), "bettervrcx-outside-" + Guid.NewGuid() + ".png");
         try
         {
-            using (var image = new Image<Rgba32>(2, 2)) image.SaveAsPng(outside);
+            WritePng(outside);
             Assert.Null(await ScreenshotPhotoLibrary.GetThumbnailAsync(fixture.Root, outside, 128));
         }
         finally { if (File.Exists(outside)) File.Delete(outside); }
@@ -152,6 +151,13 @@ public class ScreenshotPhotoLibraryTests
         Assert.Equal("Historical name", item.Players.Single().DisplayName);
     }
 
+    private static void WritePng(string path)
+    {
+        using var bitmap = new SKBitmap(2, 2);
+        using var stream = File.Create(path);
+        Assert.True(bitmap.Encode(stream, SKEncodedImageFormat.Png, 100));
+    }
+
     private sealed class PhotoFixture : IDisposable
     {
         public string Root { get; } = Path.Combine(Path.GetTempPath(), "bettervrcx-library-" + Guid.NewGuid());
@@ -166,7 +172,7 @@ public class ScreenshotPhotoLibraryTests
         public string Photo(string name, string modified, string? world, string? player, bool metadata)
         {
             var path = Path.Combine(Root, name);
-            using (var image = new Image<Rgba32>(2, 2)) image.SaveAsPng(path);
+            WritePng(path);
             if (metadata) AddMetadata(path, world!, player!);
             File.SetLastWriteTimeUtc(path, DateTime.Parse(modified).ToUniversalTime());
             return path;

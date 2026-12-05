@@ -156,6 +156,20 @@ const instanceReq = {
                 params
             };
         });
+    },
+
+    /**
+     * Instance categories and vibes
+     * @returns {Promise<{json: {categories: object[], vibes: object[]}}>}
+     */
+    getInstanceOptions() {
+        return request('instanceOptions', {
+            method: 'GET'
+        }).then((json) => {
+            return {
+                json
+            };
+        });
     }
 };
 

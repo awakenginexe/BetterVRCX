@@ -65,6 +65,7 @@
         </p>
         <GallerySelectDialog :gallery-select-dialog="gallerySelectDialog" @select-image="submitImage" />
         <TabsUnderline
+            v-if="groupDialog.ref.galleries?.length"
             v-model="groupDialogGalleryCurrentName"
             :items="groupGalleryTabs"
             :unmount-on-hide="false"

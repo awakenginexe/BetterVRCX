@@ -4,6 +4,10 @@
     "common": {
         "no_data": "無資料",
         "no_matching_records": "無符合記錄",
+        "tabs": {
+            "scroll_left": "向左滾動標籤頁",
+            "scroll_right": "向右滾動標籤頁"
+        },
         "feature_relocated": {
             "title": "停用通知",
             "description": "此功能將於未來的更新中移除。請改用 {feature}"
@@ -33,12 +37,16 @@
             "month": "月",
             "day": "天",
             "hour": "時",
+            "min": "分",
+            "sec": "秒",
             "minute": "分",
             "second": "秒",
             "years": "年",
             "months": "月",
             "days": "天",
             "hours": "時",
+            "mins": "分",
+            "secs": "秒",
             "minutes": "分",
             "seconds": "秒"
         },
@@ -528,7 +536,8 @@
                     "contentrestriction": "內容審核與限制"
                 },
                 "instance": {
-                    "closed": "房間關閉"
+                    "closed": "房間關閉",
+                    "announcement": "房間公告"
                 },
                 "badge": {
                     "earned": "徽章獲取"
@@ -542,6 +551,9 @@
                         "gift": "已接收禮物"
                     },
                     "alert": "經濟提醒"
+                },
+                "twitchdrop": {
+                    "fulfilled": "Twitch Drop 已發放"
                 }
             }
         },
@@ -968,7 +980,14 @@
                     "table_density_comfortable": "舒適",
                     "table_density_compact": "緊湊",
                     "table_entries_settings": "表格最大列數",
-                    "table_entries_settings_description": "控制清單與搜尋載入的項目數量。"
+                    "table_entries_settings_description": "控制清單與搜尋載入的項目數量。",
+                    "vrc_profile_backgrounds": "VRChat 個人檔案背景",
+                    "vrc_profile_backgrounds_description": "在玩家資訊中顯示個人檔案背景，例如漸變或 VRC+ 背景。",
+                    "vrc_profile_backgrounds_opacity": "個人檔案背景不透明度",
+                    "vrc_profile_backgrounds_opacity_description": "較高的值會影響文字的可讀性。",
+                    "vrc_profile_cosmetics": "個人檔案外觀",
+                    "cosmetics_description": "顯示頭像邊框和個人檔案特效",
+                    "show_cosmetics": "顯示外觀"
                 },
                 "display": {
                     "header": "顯示"
@@ -1479,7 +1498,9 @@
                 "open_previous_instance": "開啟過去的房間",
                 "show_mutual_friends": "顯示共同好友",
                 "show_discord_connections": "顯示 Discord 連結",
+                "instance_minimum_avatar_performance": "角色性能評級限制",
                 "current_instance": "當前房間",
+                "economy_creator": "商業創作者",
                 "instance_hype_train": "Hype Train Active",
                 "instance_hype_train_gifts": "Gifts:",
                 "instance_hype_train_contributors": "Contributors:",
@@ -1672,6 +1693,7 @@
                 "capacity": "最大用戶上限",
                 "heat": "熱度",
                 "popularity": "熱門度",
+                "created": "創建時間",
                 "created_at": "創建時間",
                 "last_updated": "最後更新",
                 "publication_date": "發佈日期",
@@ -1776,6 +1798,7 @@
                 "closed": "關閉",
                 "joined": "已加入",
                 "banned": "已封鎖",
+                "everyone": "能見度：所有人",
                 "visible": "能見度：所有人",
                 "friends": "能見度：好友",
                 "hidden": "能見度：隱藏",
@@ -1814,11 +1837,15 @@
                 "announcement": "公告",
                 "rules": "規則",
                 "members": "成員",
+                "online_members": "在綫成員",
+                "created": "創建時間",
                 "created_at": "創建時間",
                 "links": "連結",
                 "url": "群組連結",
                 "url_tooltip": "複製連結到剪貼簿",
                 "id": "群組 ID",
+                "copy_id": "複製 ID",
+                "copy_url": "複製 URL",
                 "id_tooltip": "複製 ID 到剪貼簿",
                 "joined_at": "加入時間",
                 "roles": "身分",
@@ -1829,7 +1856,10 @@
                 "role_permissions": "權限：",
                 "last_visited": "上次造訪",
                 "past_events": "過去的活動",
-                "upcoming_events": "即將到來的活動"
+                "upcoming_events": "即將到來的活動",
+                "member_info": "成員資訊",
+                "visibility": "能見度",
+                "short_code": "群組代碼"
             },
             "posts": {
                 "header": "貼文",
@@ -1928,7 +1958,9 @@
             "banner_type_color": "顏色",
             "banner_type_avatar_banner": "模型圖片",
             "banner_type_custom_image": "自訂圖片",
+            "button": "按鈕",
             "icon": "頭像",
+            "subtext": "次要文字",
             "profile_theme": "個人檔案主題",
             "theme_name_placeholder": "主題名稱",
             "create_theme": "創建主題",
@@ -2725,6 +2757,9 @@
         "decline_type": "確定要拒絕 {type} 嗎？",
         "delete_type": "確定要刪除 {type} 嗎？",
         "command_question": "確定要執行 {command} 嗎？",
+        "command_question_toggle": "確定要執行 {action}{command} 吗？",
+        "enable_action": "啟用",
+        "disable_action": "禁用",
         "clear_group": "確定要清空群組嗎？",
         "delete_group": "確定要刪除群組 {name} 嗎？",
         "delete_post": "確定要刪除這則貼文嗎？",
@@ -3387,7 +3422,8 @@
             "cta": "了解",
             "common": {
                 "got_it": "了解",
-                "view_changelog": "查看所有變更"
+                "view_changelog": "查看所有變更",
+                "support": "支援 VRCX"
             },
             "releases": {
                 "2026_05_03": {
@@ -3467,6 +3503,24 @@
                         "performance": {
                             "title": "閒置時更輕量",
                             "description": "一分鐘無操作後，動態個人檔案特效會暫停，閒置時的 BetterVRCX 幾乎不占用 CPU。"
+                        }
+                    }
+                },
+                "2026_12_05": {
+                    "title": "BetterVRCX 5.1.0",
+                    "subtitle": "新功能與修正。",
+                    "items": {
+                        "explore": {
+                            "title": "探索房間",
+                            "description": "在新的 Explore Instances 頁面瀏覽房間與活動。"
+                        },
+                        "avatars_queue": {
+                            "title": "虛擬形象標籤與排隊提醒",
+                            "description": "在工具中使用 Set Avatar Tags 編輯你自己虛擬形象的內容標籤。開啟 Queue Ready Alarm，排隊完成時會響鈴提醒。"
+                        },
+                        "fixes": {
+                            "title": "修正與安全性",
+                            "description": "安裝程式中的「Start BetterVRCX」選項可以正常啟動應用程式，半透明面板保持背景原本的顏色，並包含安全性更新。"
                         }
                     }
                 }
