@@ -527,7 +527,7 @@
         font-weight: 600;
         line-height: 18px;
         font-variant-numeric: tabular-nums;
-        background: color-mix(in oklch, var(--foreground) 6%, transparent);
+        background: color-mix(in srgb, var(--foreground) 6%, transparent);
         color: var(--muted-foreground);
         transition:
             background-color 0.2s,
@@ -540,9 +540,9 @@
         margin: 0 2px;
         width: auto;
         padding: 3px;
-        border: 1px solid color-mix(in oklch, var(--foreground) 6%, transparent);
+        border: 1px solid color-mix(in srgb, var(--foreground) 6%, transparent);
         border-radius: 12px;
-        background: color-mix(in oklch, var(--foreground) 3%, transparent);
+        background: color-mix(in srgb, var(--foreground) 3%, transparent);
     }
 
     .bv-right-sidebar :deep([data-slot='tabs-indicator']) {
