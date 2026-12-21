@@ -53,25 +53,6 @@ import configRepository from '../services/config';
 import { getWorldInstances } from '../shared/utils/instanceImprovements';
 
 /** Plays a short two-tone chime when a queued instance is ready. */
-function playQueueReadyChime() {
-    const ctx = new AudioContext();
-    const gain = ctx.createGain();
-    gain.connect(ctx.destination);
-    [880, 1320].forEach((frequency, i) => {
-        const start = ctx.currentTime + i * 0.15;
-        const osc = ctx.createOscillator();
-        osc.frequency.value = frequency;
-        osc.connect(gain);
-        gain.gain.setValueAtTime(0.3, start);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.15);
-        osc.start(start);
-        osc.stop(start + 0.15);
-        if (i === 1) {
-            osc.onended = () => ctx.close();
-        }
-    });
-}
-
 export const useInstanceStore = defineStore('Instance', () => {
     const locationStore = useLocationStore();
     const worldStore = useWorldStore();
@@ -1276,8 +1257,8 @@ export const useInstanceStore = defineStore('Instance', () => {
         notificationStore.queueNotificationNoty(noty);
         sharedFeedStore.addEntry(noty);
         notificationStore.notificationTable.data.push(noty);
-        if (notificationsSettingsStore.queueReadyAlarm) {
-            playQueueReadyChime();
+        if (notificationsSettingsStore.queueReadyAlarm && notificationsSettingsStore.sharedFeedFilters?.alarm?.['group.queueReady'] !== 'On') {
+            notificationsSettingsStore.playNotificationAlarm({ repeat: true });
             AppApi.FlashWindow();
         }
     }

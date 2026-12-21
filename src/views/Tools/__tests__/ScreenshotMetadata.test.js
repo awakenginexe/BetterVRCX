@@ -62,6 +62,7 @@ vi.mock('@/coordinators/userCoordinator', () => ({
 globalThis.AppApi = {
     GetLastScreenshot: getLastScreenshot,
     FindScreenshotsBySearch: findScreenshotsBySearch,
+    GetImageBase64: vi.fn(async (path) => path),
     GetScreenshotMetadata: getScreenshotMetadata,
     GetExtraScreenshotData: getExtraScreenshotData
 };

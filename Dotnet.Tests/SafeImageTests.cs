@@ -115,6 +115,36 @@ public class SafeImageTests
     }
 
     [Fact]
+    public async System.Threading.Tasks.Task MediaReadersRejectMismatchesAndOversizedUploads()
+    {
+        var api = new AppApiElectron();
+        var directory = Directory.CreateTempSubdirectory();
+        try
+        {
+            var path = Path.Combine(directory.FullName, "photo.PNG");
+            File.WriteAllText(path, "not a screenshot");
+            Assert.Null(api.GetScreenshotBase64(path));
+            Assert.Null(api.GetImageBase64(path));
+            Assert.Null(await api.GetScreenshotThumbnail(path));
+            var png = Png(32, 16);
+            File.WriteAllBytes(path, png);
+            Assert.Equal(Convert.ToBase64String(png), api.GetScreenshotBase64(path));
+            Assert.StartsWith("data:image/png;base64,", api.GetImageBase64(path));
+            Assert.StartsWith("data:image/jpeg;base64,", await api.GetScreenshotThumbnail(path));
+            var audio = Path.ChangeExtension(path, ".wav");
+            File.WriteAllBytes(audio, png);
+            Assert.Null(api.GetAudioBase64(audio));
+            using (var stream = File.OpenWrite(path))
+                stream.SetLength(10_000_001);
+            Assert.Null(api.GetScreenshotBase64(path));
+        }
+        finally
+        {
+            directory.Delete(true);
+        }
+    }
+
+    [Fact]
     public void FitsUploadsIntoLimitsAndKeepsAspectRatio()
     {
         var api = new AppApiElectron();

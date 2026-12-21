@@ -2563,6 +2563,24 @@
                         }
                     }
                 },
+                "2026_12_21": {
+                    "title": "BetterVRCX 5.2.0",
+                    "subtitle": "Nowe funkcje i poprawki.",
+                    "items": {
+                        "search": {
+                            "title": "Wyszukiwanie i kanał",
+                            "description": "Wróć do ostatnich wyszukiwań i ukryj wybrane osoby w kanale."
+                        },
+                        "gallery": {
+                            "title": "Galeria",
+                            "description": "Przeglądaj zrzuty w siatce i ustawiaj emoji oraz naklejki."
+                        },
+                        "alarms": {
+                            "title": "Alarmy",
+                            "description": "Wybierz dźwięk i powtarzaj alerty do powrotu do aplikacji."
+                        }
+                    }
+                },
                 "2026_12_05": {
                     "title": "BetterVRCX 5.1.0",
                     "subtitle": "Nowe funkcje i poprawki.",

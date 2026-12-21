@@ -125,6 +125,7 @@ vi.mock('@/coordinators/groupCoordinator', () => ({
     showGroupDialog: vi.fn()
 }));
 vi.mock('../../../../coordinators/avatarCoordinator', () => ({
+    getAvatarName: vi.fn().mockResolvedValue(''),
     lookupAvatarsByAuthor: vi.fn()
 }));
 

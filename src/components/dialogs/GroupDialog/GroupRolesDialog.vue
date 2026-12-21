@@ -8,7 +8,7 @@
                 <Button variant="outline" size="sm" :disabled="loading" @click="reload">{{
                     t('group_management.refresh')
                 }}</Button>
-                <Button v-if="canManage" size="sm" :disabled="loading" @click="select()">{{
+                <Button v-if="canManage" size="sm" :disabled="loading || atRoleLimit" @click="select()">{{
                     t('group_management.new_role')
                 }}</Button>
             </div>
@@ -152,7 +152,7 @@
     import { Field, FieldLabel } from '@/components/ui/field';
     import { InputGroupField, InputGroupTextareaField } from '@/components/ui/input-group';
     import { groupRequest } from '../../../api';
-    import { useModalStore, useUserStore } from '../../../stores';
+    import { useAuthStore, useModalStore, useUserStore } from '../../../stores';
     import { useGroupRoles } from './useGroupRoles';
 
     const props = defineProps({ group: { type: Object, required: true } });
@@ -181,9 +181,14 @@
     );
     const form = ref(null);
     const validationError = ref('');
+    const auth = useAuthStore();
+    const atRoleLimit = computed(
+        () => roles.value.length >= Number(auth.cachedConfig?.constants?.GROUPS?.MAX_ROLES ?? 50)
+    );
     const selectedRole = computed(() => roles.value.find((role) => role.id === form.value?.id));
     const readOnly = computed(
-        () => loading.value || (selectedRole.value ? !canEdit(selectedRole.value) : !canManage.value)
+        () =>
+            loading.value || (selectedRole.value ? !canEdit(selectedRole.value) : !canManage.value || atRoleLimit.value)
     );
     function select(role) {
         validationError.value = '';

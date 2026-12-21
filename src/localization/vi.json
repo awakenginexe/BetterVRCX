@@ -1945,6 +1945,24 @@
                         }
                     }
                 },
+                "2026_12_21": {
+                    "title": "BetterVRCX 5.2.0",
+                    "subtitle": "Tính năng mới và bản sửa lỗi.",
+                    "items": {
+                        "search": {
+                            "title": "Tìm kiếm và bảng tin",
+                            "description": "Mở lại tìm kiếm gần đây và ẩn người dùng khỏi bảng tin."
+                        },
+                        "gallery": {
+                            "title": "Thư viện",
+                            "description": "Xem ảnh chụp theo lưới và sắp xếp biểu tượng cảm xúc cùng nhãn dán."
+                        },
+                        "alarms": {
+                            "title": "Âm báo",
+                            "description": "Chọn âm thanh và lặp lại thông báo đến khi quay lại ứng dụng."
+                        }
+                    }
+                },
                 "2026_12_05": {
                     "title": "BetterVRCX 5.1.0",
                     "subtitle": "Tính năng mới và bản sửa lỗi.",

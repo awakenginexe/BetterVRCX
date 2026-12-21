@@ -388,6 +388,17 @@
                     v-if="currentUser.id === userDialog.id"
                     class="border-t border-muted-foreground/20 flex flex-col gap-1.5">
                     <div
+                        v-if="currentUser.ageVerified"
+                        class="flex justify-between items-center text-xs cursor-pointer hover:text-foreground"
+                        @click="toggleAgeVerificationVisibility">
+                        <span class="text-muted-foreground">{{ t('dialog.user.info.display_age_verification') }}</span>
+                        <span class="text-muted-foreground">{{
+                            currentUser.ageVerificationStatus !== 'hidden'
+                                ? t('dialog.user.info.avatar_cloning_allow')
+                                : t('dialog.user.info.avatar_cloning_deny')
+                        }}</span>
+                    </div>
+                    <div
                         class="flex justify-between items-center text-xs cursor-pointer hover:text-foreground mt-1.5"
                         @click="toggleAvatarCopying">
                         <span class="text-muted-foreground">{{ t('dialog.user.info.avatar_cloning') }}</span>
@@ -444,13 +455,7 @@
                 </TooltipWrapper>
             </span>
         </div>
-        <template
-            v-if="
-                userDialog.loading &&
-                !avatarImageUrl &&
-                !avatarThumbnailImageUrl &&
-                !verifiedObservedAvatar
-            ">
+        <template v-if="userDialog.loading && !avatarImageUrl && !avatarThumbnailImageUrl && !verifiedObservedAvatar">
             <div class="flex items-center justify-between gap-2">
                 <div class="space-y-1.5 flex-1">
                     <Skeleton class="h-3.5 w-28 rounded-md" />
@@ -792,8 +797,13 @@
         },
         { immediate: true }
     );
-    const { toggleSharedConnectionsOptOut, toggleDiscordFriendsOptOut, toggleAvatarCopying, toggleAllowBooping } =
-        useUserStore();
+    const {
+        toggleSharedConnectionsOptOut,
+        toggleDiscordFriendsOptOut,
+        toggleAgeVerificationVisibility,
+        toggleAvatarCopying,
+        toggleAllowBooping
+    } = useUserStore();
 
     const isVrcPlusUser = computed(() =>
         Boolean(

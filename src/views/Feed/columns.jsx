@@ -2,6 +2,7 @@ import AvatarInfo from '../../components/AvatarInfo.vue';
 import Location from '../../components/Location.vue';
 import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';
+import { ContextMenuItem, ContextMenuSeparator } from '../../components/ui/context-menu';
 import {
     Tooltip,
     TooltipContent,
@@ -16,7 +17,7 @@ import {
 } from 'lucide-vue-next';
 import { formatDateFilter, statusClass, timeToText } from '../../shared/utils';
 import { i18n } from '../../plugins/i18n';
-import { useGalleryStore, useFriendStore } from '../../stores';
+import { useFeedStore, useGalleryStore, useFriendStore } from '../../stores';
 import { showUserDialog } from '../../coordinators/userCoordinator';
 import UserContextMenu from '../../components/UserContextMenu.vue';
 
@@ -193,6 +194,10 @@ const expandedRow = ({ row }) => {
     if (type === 'Bio') {
         return (
             <div class="pl-5 text-sm">
+                <div class="mb-2 flex w-fit items-center gap-1.5 rounded-md bg-muted/50 px-2 py-1 text-xs text-muted-foreground">
+                    <Info class="size-3.5 shrink-0" />
+                    <span>{t('view.feed.bio_time_inaccurate')}</span>
+                </div>
                 <pre
                     class="text-xs leading-5.5 whitespace-pre-wrap font-[inherit]"
                     innerHTML={formatDifference(
@@ -323,12 +328,26 @@ export const columns = [
                     state={friend?.state ?? ''}
                     location={friend?.ref?.location ?? ''}
                 >
-                    <span
-                        class="cursor-pointer pr-2.5"
-                        onClick={() => showUserDialog(original.userId)}
-                    >
-                        {original.displayName}
-                    </span>
+                    {{
+                        default: () => (
+                            <span class="cursor-pointer pr-2.5" onClick={() => showUserDialog(original.userId)}>
+                                {original.displayName}
+                            </span>
+                        ),
+                        append: () => (
+                            <>
+                                <ContextMenuSeparator />
+                                <ContextMenuItem
+                                    onClick={() =>
+                                        useFeedStore().excludeFeedUser(original.userId, original.displayName)
+                                    }
+                                >
+                                    <EyeOff class="size-4" />
+                                    {t('view.feed.exclude_user')}
+                                </ContextMenuItem>
+                            </>
+                        )
+                    }}
                 </UserContextMenu>
             );
         }

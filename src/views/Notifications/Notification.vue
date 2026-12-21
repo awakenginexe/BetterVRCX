@@ -72,7 +72,8 @@
                                             'moderation.contentrestriction',
                                             'instance.closed',
                                             'economy.alert',
-                                            'twitchdrop.fulfilled'
+                                            'twitchdrop.fulfilled',
+                                            'hypetrain.reward'
                                         ]"
                                         :key="type"
                                         :value="type">

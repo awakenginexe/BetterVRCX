@@ -334,7 +334,9 @@
             "past_notifications": "Last 24 hours",
             "no_new_notifications": "No new notifications in the past 24 hours",
             "no_unseen_notifications": "No unread notifications"
-        }
+        },
+        "search_recent": "Recent",
+        "search_clear_history": "Clear history"
     },
     "view": {
         "home": {
@@ -399,7 +401,12 @@
                 "Avatar": "Avatar",
                 "Bio": "Bio"
             },
-            "photon_event_logging": "Photon Event Logging"
+            "photon_event_logging": "Photon Event Logging",
+            "date_filter_tooltip": "Filter by date range",
+            "user_filter_placeholder": "Exclude users",
+            "user_filter_selected": "Excluded",
+            "exclude_user": "Hide from feed",
+            "bio_time_inaccurate": "Bio changes are detected when VRCX next refreshes this user, so the time shown may not match when the bio was actually changed."
         },
         "friends_locations": {
             "online": "Online",
@@ -677,6 +684,9 @@
                 },
                 "twitchdrop": {
                     "fulfilled": "Twitch Drop Fulfilled"
+                },
+                "hypetrain": {
+                    "reward": "Hype Train Reward"
                 }
             }
         },
@@ -1383,7 +1393,9 @@
                     },
                     "non_friend_instance_types": "Non-Friend Notification Instance Types",
                     "non_friend_instance_types_description": "Select instance types where non-friend join and leave notifications will trigger (excludes public by default to prevent spam).",
-                    "non_friend_instance_types_placeholder": "Select instance types"
+                    "non_friend_instance_types_placeholder": "Select instance types",
+                    "notification_alarm_repeat": "Repeat Alarm",
+                    "notification_alarm_repeat_description": "Keep playing the alarm until VRCX is focused (up to 1 minute). Preview plays once."
                 }
             },
             "wrist_overlay": {
@@ -1801,7 +1813,8 @@
                 "instance_hype_train_started": "Started:",
                 "instance_hype_train_time_remaining": "Time Remaining:",
                 "instance_announcement_tooltip": "Send Instance Announcement",
-                "instance_calendar_link_tooltip": "Assign Group Event"
+                "instance_calendar_link_tooltip": "Assign Group Event",
+                "display_age_verification": "Display Age Verification"
             },
             "groups": {
                 "header": "Groups",
@@ -1817,11 +1830,15 @@
                 "sorting": {
                     "alphabetical": "Alphabetical",
                     "members": "Members",
-                    "in_game": "In-Game Order"
+                    "in_game": "In-Game Order",
+                    "visibility": "Visibility"
                 },
                 "leave_group_tooltip": "Leave Group",
                 "create_requires_vrc_plus": "Creating a group requires VRC+",
-                "create_limit_reached": "You have reached the owned group limit"
+                "create_limit_reached": "You have reached the owned group limit",
+                "group_by_visibility": "Group by visibility",
+                "reset_order": "Reset Order",
+                "reset_order_confirm": "Save the current sort as your in-game group order? This replaces your existing order."
             },
             "worlds": {
                 "header": "Worlds",
@@ -2640,6 +2657,8 @@
             "clear_errors": "Clear Errors"
         },
         "gallery_icons": {
+            "slots_load_failed": "Could not load slots. Refresh before saving.",
+            "upload_preview": "Upload with preview",
             "header": "Manage Photos, Icons, Emojis and Stickers",
             "recommended_image_size": "Recommended image size",
             "gallery": "Photos",
@@ -2672,7 +2691,49 @@
             "crop_image": "Confirm Upload",
             "favorite_print": "Favorite print",
             "unfavorite_print": "Remove print favorite",
-            "protected_print": "Remove this print from favorites before deleting it."
+            "protected_print": "Remove this print from favorites before deleting it.",
+            "show_vrc_emojis": "Show VRChat emojis",
+            "show_vrc_stickers": "Show VRChat stickers",
+            "upload_drop_hint": "Drop an image here or click to select",
+            "upload_crop": "Crop",
+            "emoji_upload": {
+                "header": "Upload Emoji"
+            },
+            "sticker_upload": {
+                "header": "Upload Sticker"
+            },
+            "print_upload": {
+                "header": "Upload Print"
+            },
+            "emoji_slots": {
+                "header": "Emoji Slots",
+                "save": "Save",
+                "game_running_locked": "Close VRChat to edit emoji slots.",
+                "your_items": "Your emojis",
+                "vrchat_items": "VRChat emojis",
+                "over_limit": "Too many emojis, remove some to save",
+                "saved": "Emoji slots saved",
+                "save_failed": "Failed to save emoji slots",
+                "unknown_item": "Unknown emoji"
+            },
+            "sticker_slots": {
+                "header": "Sticker Slots",
+                "save": "Save",
+                "game_running_locked": "Close VRChat to edit sticker slots.",
+                "your_items": "Your stickers",
+                "vrchat_items": "VRChat stickers",
+                "over_limit": "Too many stickers, remove some to save",
+                "saved": "Sticker slots saved",
+                "save_failed": "Failed to save sticker slots",
+                "unknown_item": "Unknown sticker"
+            },
+            "show_archived": "Archived",
+            "new_item": "New",
+            "emoji_loop_pingpong_tooltip": "Play the animation forwards then backwards, instead of restarting from the first frame",
+            "archive": "Archive",
+            "unarchive": "Unarchive",
+            "archived": "Item archived",
+            "unarchived": "Item unarchived"
         },
         "image_crop": {
             "rotate_left": "Rotate Left",
@@ -2733,7 +2794,15 @@
             "col_match": "Match",
             "col_author": "Author",
             "back_to_results": "Back to {count} results",
-            "result_count": "{count} results"
+            "result_count": "{count} results",
+            "view_detail": "Detail view",
+            "view_grid": "Grid view",
+            "view_table": "Table view",
+            "category_photos": "Photos",
+            "category_prints": "Prints",
+            "category_stickers": "Stickers",
+            "category_emoji": "Emoji",
+            "no_images": "No images found"
         },
         "set_world_tags": {
             "header": "Set World Tags",
@@ -2749,7 +2818,13 @@
             "content_sex": "Sexual",
             "default_content_settings": "Default Content Settings",
             "cancel": "Cancel",
-            "save": "Save"
+            "save": "Save",
+            "ai_tags": "AI Tags",
+            "ai_assets": "AI Assets",
+            "ai_code": "AI Code",
+            "ai_other": "AI Other",
+            "ai_none": "No AI",
+            "ai_disclosure": "AI Disclosure"
         },
         "set_avatar_tags": {
             "header": "Set Avatar Tags",
@@ -3203,7 +3278,13 @@
             "save": "Save Changes",
             "create": "Create Group",
             "create_success": "Group created",
-            "edit_success": "Group updated"
+            "edit_success": "Group updated",
+            "nameplate": "Nameplate Banner",
+            "nameplate_anchor": "Anchor",
+            "nameplate_anchor_centered": "Centered",
+            "nameplate_anchor_anchored": "Bottom-left anchored",
+            "nameplate_templates": "Templates:",
+            "upload_image": "Upload Image"
         },
         "group_event_edit": {
             "create_header": "Create Group Event",
@@ -3756,7 +3837,8 @@
         "blocked": "has blocked you",
         "unblocked": "has unblocked you",
         "muted": "has muted you",
-        "unmuted": "has unmuted you"
+        "unmuted": "has unmuted you",
+        "bio": "updated their bio"
     },
     "status": {
         "title": "VRChat Status"
@@ -4091,6 +4173,24 @@
                         "performance": {
                             "title": "Lighter when idle",
                             "description": "Animated profile effects pause after a minute without input, so an idle BetterVRCX uses almost no CPU."
+                        }
+                    }
+                },
+                "2026_12_21": {
+                    "title": "BetterVRCX 5.2.0",
+                    "subtitle": "New features and fixes.",
+                    "items": {
+                        "search": {
+                            "title": "Search and feed",
+                            "description": "Reopen recent searches and hide selected users from the feed."
+                        },
+                        "gallery": {
+                            "title": "Gallery",
+                            "description": "Browse screenshot grids and arrange emoji and sticker slots."
+                        },
+                        "alarms": {
+                            "title": "Alarms",
+                            "description": "Choose a sound and repeat alerts until you focus the app."
                         }
                     }
                 },

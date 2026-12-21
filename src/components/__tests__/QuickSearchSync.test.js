@@ -34,8 +34,13 @@ vi.mock('@/components/ui/command', async () => {
     };
 });
 
+vi.mock('reka-ui', () => ({
+    injectListboxRootContext: () => ({ highlightedElement: { value: null } })
+}));
+
 vi.mock('../../stores/quickSearch', () => ({
     useQuickSearchStore: () => ({
+        historyResults: [],
         setQuery: (...args) => mocks.setQuery(...args)
     })
 }));

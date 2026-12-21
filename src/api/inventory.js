@@ -16,6 +16,10 @@ function refetchActiveInventoryQueries() {
 }
 
 const inventoryReq = {
+    markItemSeen({ inventoryId }) {
+        return request(`inventory/${inventoryId}`, { method: 'PUT', params: { isSeen: true } });
+    },
+
     /**
      * @param {{ inventoryId: string, userId: string, flags }} params
      * @returns {Promise<{json: any, params}>}

@@ -1,5 +1,5 @@
 <template>
-    <template v-if="displayVRCProfileEffects">
+    <template v-if="enabled ?? displayVRCProfileEffects">
         <PausableAnimatedImage
             v-if="mainUrl && !mainAssetError"
             :visible="!introActive"
@@ -38,6 +38,8 @@
     defineOptions({ inheritAttrs: false });
 
     const props = defineProps({
+        metadata: { type: Object, default: null },
+        enabled: { type: Boolean, default: undefined },
         profileEffect: { type: String, default: '' }
     });
 
@@ -70,7 +72,10 @@
     }
 
     watch(
-        () => [props.profileEffect, cachedProfileEffects.value.get(props.profileEffect)],
+        () => [
+            props.profileEffect,
+            props.metadata ? { metadata: props.metadata } : cachedProfileEffects.value.get(props.profileEffect)
+        ],
         ([, effect]) => {
             introTimer.reset();
             mainUrl.value = '';

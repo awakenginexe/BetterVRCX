@@ -146,6 +146,10 @@ vi.mock('lucide-vue-next', () => ({
     X: { template: '<i />' }
 }));
 
+vi.mock('../../../components/CosmeticPreviewCard.vue', () => ({ default: { template: '<div />' } }));
+vi.mock('../dialogs/ItemSlotsDialog/ItemSlotsDialog.vue', () => ({ default: { template: '<div />' } }));
+vi.mock('../dialogs/GalleryImageUploadDialog.vue', () => ({ default: { template: '<div />' } }));
+
 import Gallery from '../Gallery.vue';
 import { toast } from 'vue-sonner';
 

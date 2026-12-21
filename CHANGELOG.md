@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.2.0
+
+- **Quick Search and Feed.** Reopen recent results, hide selected users from your feed, and get notifications when friends change their bios.
+- **Notification alarms.** Pick a sound, adjust the volume, and let alarms repeat until you return to BetterVRCX.
+- **Groups and profiles.** Edit group nameplate banners, group memberships by visibility, and reset your in-game group order. Verified users can choose whether to display their 18+ status.
+- **Gallery and inventory.** Browse screenshots in a grid, preview cosmetics and uploads, manage archived items, and arrange emoji and sticker slots.
+- **Worlds.** Add AI disclosure tags to worlds you manage.
+
+### Fixes and security
+
+- Fixed special characters in Explore Instances and updated group limits to follow VRChat settings.
+- Restricted local image and audio reads, updated SkiaSharp to 4.159.0, and patched Vite, cross-spawn and minimatch.
+
+Back up your data before updating. On Windows, use the Setup file to install BetterVRCX or the ZIP for a portable copy.
+
 ## 5.1.0
 
 New features and fixes.

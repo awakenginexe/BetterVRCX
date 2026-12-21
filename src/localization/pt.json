@@ -3297,6 +3297,24 @@
                         }
                     }
                 },
+                "2026_12_21": {
+                    "title": "BetterVRCX 5.2.0",
+                    "subtitle": "Novos recursos e correções.",
+                    "items": {
+                        "search": {
+                            "title": "Pesquisa e feed",
+                            "description": "Reabra pesquisas recentes e oculte usuários do feed."
+                        },
+                        "gallery": {
+                            "title": "Galeria",
+                            "description": "Veja capturas em grade e organize emojis e adesivos."
+                        },
+                        "alarms": {
+                            "title": "Alarmes",
+                            "description": "Escolha um som e repita alertas até voltar ao aplicativo."
+                        }
+                    }
+                },
                 "2026_12_05": {
                     "title": "BetterVRCX 5.1.0",
                     "subtitle": "Novos recursos e correções.",

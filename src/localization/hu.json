@@ -3533,6 +3533,24 @@
                         }
                     }
                 },
+                "2026_12_21": {
+                    "title": "BetterVRCX 5.2.0",
+                    "subtitle": "Új funkciók és javítások.",
+                    "items": {
+                        "search": {
+                            "title": "Keresés és hírfolyam",
+                            "description": "Nyisd meg a korábbi kereséseket és rejts el felhasználókat a hírfolyamból."
+                        },
+                        "gallery": {
+                            "title": "Galéria",
+                            "description": "Böngéssz a képek között és rendezd át az emojikat és matricákat."
+                        },
+                        "alarms": {
+                            "title": "Riasztások",
+                            "description": "Válassz hangot és ismételd a jelzést az alkalmazásba való visszatérésig."
+                        }
+                    }
+                },
                 "2026_12_05": {
                     "title": "BetterVRCX 5.1.0",
                     "subtitle": "Új funkciók és javítások.",

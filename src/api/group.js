@@ -28,6 +28,19 @@ function refetchActiveGroupScope(groupId) {
         });
 }
 const groupReq = {
+    uploadGroupNameplateImage(imageData, groupId, params) {
+        return request(`groups/${groupId}/nameplate/image`, {
+            uploadImage: true,
+            matchingDimensions: false,
+            postData: JSON.stringify(params),
+            imageData
+        }).then((json) => {
+            const ref = applyGroup({ id: groupId, ...json });
+            refetchActiveGroupScope(groupId);
+            return { json, params, ref };
+        });
+    },
+
     /**
      * @param {string} groupId
      * @param {{isRepresenting: bool}} params

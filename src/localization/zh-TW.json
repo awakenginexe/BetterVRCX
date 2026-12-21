@@ -3506,6 +3506,24 @@
                         }
                     }
                 },
+                "2026_12_21": {
+                    "title": "BetterVRCX 5.2.0",
+                    "subtitle": "新功能與修正。",
+                    "items": {
+                        "search": {
+                            "title": "搜尋與動態",
+                            "description": "重新開啟最近的搜尋，在動態中隱藏指定使用者。"
+                        },
+                        "gallery": {
+                            "title": "圖庫",
+                            "description": "以網格瀏覽螢幕擷取畫面，排列表情和貼圖欄位。"
+                        },
+                        "alarms": {
+                            "title": "提醒",
+                            "description": "選擇提示音，重複提醒直到切回應用程式。"
+                        }
+                    }
+                },
                 "2026_12_05": {
                     "title": "BetterVRCX 5.1.0",
                     "subtitle": "新功能與修正。",

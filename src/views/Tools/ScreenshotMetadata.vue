@@ -25,6 +25,32 @@
                 <FolderOpen />
                 {{ t('dialog.screenshot_metadata.open_folder') }}
             </Button>
+            <Select @update:model-value="switchCategory">
+                <SelectTrigger class="w-28" size="sm"
+                    ><SelectValue :placeholder="t('dialog.screenshot_metadata.category_photos')"
+                /></SelectTrigger>
+                <SelectContent
+                    ><SelectItem
+                        v-for="category in ['Photos', 'Prints', 'Stickers', 'Emoji']"
+                        :key="category"
+                        :value="category">
+                        {{ t('dialog.screenshot_metadata.category_' + category.toLowerCase()) }}
+                    </SelectItem></SelectContent
+                >
+            </Select>
+            <Button
+                v-for="mode in ['detail', 'grid', 'table']"
+                :key="mode"
+                size="sm"
+                :variant="searchViewMode === mode ? 'default' : 'outline'"
+                :disabled="
+                    mode === 'table'
+                        ? !searchResultsData.length
+                        : !screenshotMetadataDialog.metadata.filePath && !searchResultsData.length
+                "
+                @click="changeView(mode)"
+                >{{ t('dialog.screenshot_metadata.view_' + mode) }}</Button
+            >
             <div class="flex-1" />
             <InputGroupSearch
                 v-model="screenshotMetadataDialog.search"
@@ -62,7 +88,12 @@
         </div>
 
         <!-- Search Results Table View -->
-        <div v-if="searchViewMode === 'table'" class="screenshot-metadata__results bv-surface">
+        <ScreenshotGrid
+            v-if="searchViewMode === 'grid'"
+            :items="gridItems"
+            :current-file-path="screenshotMetadataDialog.metadata.filePath"
+            @select="selectGridItem" />
+        <div v-else-if="searchViewMode === 'table'" class="screenshot-metadata__results bv-surface">
             <table class="w-full border-collapse text-[13px]">
                 <thead class="screenshot-metadata__table-head">
                     <tr>
@@ -171,9 +202,9 @@
                     <template v-if="screenshotMetadataDialog.metadata.filePath">
                         <img
                             class="screenshot-metadata__image"
-                            :src="localImageSrc(screenshotMetadataDialog.metadata.filePath)"
+                            :src="screenshotImageUrl"
                             :alt="screenshotMetadataDialog.metadata.fileName || t('dialog.screenshot_metadata.header')"
-                            @click="showFullscreenImageDialog(screenshotMetadataDialog.metadata.filePath)" />
+                            @click="showFullscreenImageDialog(screenshotImageUrl)" />
                         <Button
                             variant="ghost"
                             size="icon"
@@ -344,7 +375,8 @@
     import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
     import { useMagicKeys, whenever } from '@vueuse/core';
     import { onMounted, onUnmounted, reactive, ref, computed } from 'vue';
-    import { useGalleryStore, useUserStore, useVrcxStore } from '@/stores';
+    import ScreenshotGrid from './components/ScreenshotGrid.vue';
+    import { useAdvancedSettingsStore, useGalleryStore, useUserStore, useVrcxStore } from '@/stores';
     import {
         ArrowLeft,
         ArrowRight,
@@ -366,7 +398,7 @@
     import { Kbd } from '@/components/ui/kbd';
 
     import { formatDateFilter } from '@/shared/utils';
-    import { localImageSrc } from '@/shared/utils/localImage';
+    const screenshotImageUrl = ref('');
     import { storeToRefs } from 'pinia';
     import { toast } from 'vue-sonner';
     import { useI18n } from 'vue-i18n';
@@ -401,6 +433,38 @@
         'World Name': 'dialog.screenshot_metadata.search_types.world_name',
         'World ID': 'dialog.screenshot_metadata.search_types.world_id'
     };
+
+    const gridItems = ref([]);
+    async function switchCategory(category) {
+        const path =
+            category === 'Photos'
+                ? await AppApi.GetLastScreenshot()
+                : await AppApi.GetLastUGCImage(useAdvancedSettingsStore().ugcFolderPath, category);
+        if (!path) return toast.info(t('dialog.screenshot_metadata.no_images'));
+        const grid = searchViewMode.value === 'grid';
+        screenshotMetadataResetSearch();
+        await getAndDisplayScreenshot(path);
+        if (grid) await changeView('grid');
+    }
+    async function changeView(mode) {
+        if (mode === 'detail' && !screenshotMetadataDialog.metadata.filePath && searchResultsData.value.length)
+            return selectSearchResult(0);
+        if (mode === 'grid') {
+            const path = screenshotMetadataDialog.metadata.filePath;
+            gridItems.value = searchResultsData.value.length
+                ? sortedSearchResults.value.map((row) => ({
+                      filePath: row.filePath,
+                      caption: [row.dateFormatted, row.world].filter(Boolean).join(' · ')
+                  }))
+                : JSON.parse(await AppApi.GetScreenshotFolderFiles(path)).map((filePath) => ({ filePath }));
+        }
+        searchViewMode.value = mode;
+    }
+    function selectGridItem(index) {
+        if (searchResultsData.value.length) return selectSearchResult(index);
+        searchViewMode.value = 'detail';
+        getAndDisplayScreenshot(gridItems.value[index].filePath);
+    }
 
     const searchViewMode = ref('detail');
     const searchResultsData = ref([]);
@@ -685,9 +749,10 @@
             return;
         }
         D.isUploading = true;
-        AppApi.GetFileBase64(D.metadata.filePath)
+        AppApi.GetScreenshotBase64(D.metadata.filePath)
             .then((base64Body) => {
-                vrcPlusImageRequest
+                if (!base64Body) throw new Error('Invalid screenshot');
+                return vrcPlusImageRequest
                     .uploadGalleryImage(base64Body)
                     .then((args) => {
                         handleGalleryImageAdd(args);
@@ -818,7 +883,7 @@
      */
     async function getAndDisplayScreenshot(path, needsCarouselFiles = true) {
         const metadata = await AppApi.GetScreenshotMetadata(path);
-        displayScreenshotMetadata(metadata, needsCarouselFiles);
+        await displayScreenshotMetadata(metadata, needsCarouselFiles);
     }
 
     /**
@@ -858,6 +923,7 @@
         const extraDataObj = JSON.parse(extraData);
         Object.assign(metadata, extraDataObj);
 
+        screenshotImageUrl.value = '';
         D.metadata = metadata;
 
         const regex = metadata.fileName?.match(
@@ -881,8 +947,12 @@
             D.metadata.dateTime = Date.parse(metadata.creationDate);
         }
 
-        if (fullscreenImageDialog.value.visible) {
-            showFullscreenImageDialog(D.metadata.filePath);
+        const path = metadata.filePath;
+        const dataUrl = path ? await AppApi.GetImageBase64(path) : null;
+        if (D.metadata.filePath !== path) return;
+        screenshotImageUrl.value = dataUrl || '';
+        if (dataUrl && fullscreenImageDialog.value.visible) {
+            showFullscreenImageDialog(dataUrl);
         }
     }
 </script>

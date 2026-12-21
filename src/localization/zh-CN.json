@@ -3747,6 +3747,24 @@
                         }
                     }
                 },
+                "2026_12_21": {
+                    "title": "BetterVRCX 5.2.0",
+                    "subtitle": "新功能与修复。",
+                    "items": {
+                        "search": {
+                            "title": "搜索与动态",
+                            "description": "重新打开最近的搜索，在动态中隐藏指定用户。"
+                        },
+                        "gallery": {
+                            "title": "图库",
+                            "description": "以网格浏览截图，排列表情和贴纸槽位。"
+                        },
+                        "alarms": {
+                            "title": "提醒",
+                            "description": "选择提示音，重复提醒直到切回应用。"
+                        }
+                    }
+                },
                 "2026_12_05": {
                     "title": "BetterVRCX 5.1.0",
                     "subtitle": "新功能与修复。",

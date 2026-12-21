@@ -1956,6 +1956,24 @@
                         }
                     }
                 },
+                "2026_12_21": {
+                    "title": "BetterVRCX 5.2.0",
+                    "subtitle": "새 기능과 수정 사항.",
+                    "items": {
+                        "search": {
+                            "title": "검색 및 피드",
+                            "description": "최근 검색을 다시 열고 피드에서 사용자를 숨기세요."
+                        },
+                        "gallery": {
+                            "title": "갤러리",
+                            "description": "스크린샷을 모아 보고 이모지와 스티커 슬롯을 정리하세요."
+                        },
+                        "alarms": {
+                            "title": "알림",
+                            "description": "소리를 선택하고 앱으로 돌아올 때까지 알림을 반복하세요."
+                        }
+                    }
+                },
                 "2026_12_05": {
                     "title": "BetterVRCX 5.1.0",
                     "subtitle": "새 기능과 수정 사항.",

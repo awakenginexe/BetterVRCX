@@ -2450,6 +2450,24 @@
                         }
                     }
                 },
+                "2026_12_21": {
+                    "title": "BetterVRCX 5.2.0",
+                    "subtitle": "Nouvelles fonctionnalités et corrections.",
+                    "items": {
+                        "search": {
+                            "title": "Recherche et fil",
+                            "description": "Retrouvez vos recherches et masquez des utilisateurs dans le fil."
+                        },
+                        "gallery": {
+                            "title": "Galerie",
+                            "description": "Parcourez les captures en grille et organisez vos emojis et autocollants."
+                        },
+                        "alarms": {
+                            "title": "Alertes",
+                            "description": "Choisissez un son et répétez les alertes jusqu’au retour dans l’application."
+                        }
+                    }
+                },
                 "2026_12_05": {
                     "title": "BetterVRCX 5.1.0",
                     "subtitle": "Nouvelles fonctionnalités et corrections.",

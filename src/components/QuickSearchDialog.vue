@@ -1,7 +1,7 @@
 <script setup>
     import { Command, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
     import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-    import { Globe, Image, Users } from 'lucide-vue-next';
+    import { Globe, History, Image, Trash2, Users, X } from 'lucide-vue-next';
     import { storeToRefs } from 'pinia';
     import { useI18n } from 'vue-i18n';
 
@@ -22,10 +22,13 @@
         favoriteWorldResults,
         ownGroupResults,
         joinedGroupResults,
-        hasResults
+        hasResults,
+        historyResults
     } = storeToRefs(quickSearchStore);
-    const { selectResult } = quickSearchStore;
+    const { selectResult, removeFromHistory, clearHistory } = quickSearchStore;
     const { t } = useI18n();
+
+    const typeIcons = { friend: Users, avatar: Image, world: Globe, group: Users };
 
     /**
      * @param item
@@ -51,7 +54,7 @@
                 </div>
                 <span class="bv-badge shrink-0" aria-hidden="true">Esc</span>
             </DialogHeader>
-            <Command class="bv-quick-search-command">
+            <Command highlight-on-hover class="bv-quick-search-command">
                 <!-- Sync filterState.search → store.query -->
                 <QuickSearchSync />
                 <CommandInput
@@ -60,6 +63,40 @@
                     :placeholder="t('side_panel.search_placeholder')" />
                 <CommandList class="bv-quick-search-list max-h-[min(400px,50vh)] overflow-y-auto overflow-x-hidden">
                     <template v-if="!query || query.length < 2">
+                        <CommandGroup v-if="historyResults.length > 0" :heading="t('side_panel.search_recent')">
+                            <CommandItem
+                                v-for="item in historyResults"
+                                :key="item.id"
+                                :value="'history ' + item.name + ' ' + item.id"
+                                class="gap-3"
+                                @select="handleSelect(item)">
+                                <img
+                                    v-if="item.ref || item.imageUrl"
+                                    :src="item.ref ? userImage(item.ref) : item.imageUrl"
+                                    :class="item.type === 'friend' ? 'rounded-full' : 'rounded'"
+                                    class="size-6 object-cover"
+                                    loading="lazy" />
+                                <component :is="typeIcons[item.type] || History" v-else class="size-4" />
+                                <span class="flex-1 truncate" :style="{ color: item.ref?.$userColour }">
+                                    {{ item.name }}
+                                </span>
+                                <button
+                                    type="button"
+                                    class="cursor-pointer rounded-sm p-0.5 text-muted-foreground opacity-60 hover:opacity-100"
+                                    :aria-label="t('common.actions.remove') + ' ' + item.name"
+                                    @pointerdown.stop
+                                    @click.stop="removeFromHistory(item.id)">
+                                    <X class="size-3.5" />
+                                </button>
+                            </CommandItem>
+                            <CommandItem
+                                :value="'history-clear'"
+                                class="gap-3 text-muted-foreground"
+                                @select="clearHistory">
+                                <Trash2 class="size-4" />
+                                <span>{{ t('side_panel.search_clear_history') }}</span>
+                            </CommandItem>
+                        </CommandGroup>
                         <CommandGroup class="bv-quick-search-group" :heading="t('side_panel.search_categories')">
                             <CommandItem :value="'hint-friends'" disabled class="gap-3 opacity-70">
                                 <Users class="size-4" />

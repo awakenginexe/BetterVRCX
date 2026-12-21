@@ -92,6 +92,20 @@ describe('useQuickSearchStore', () => {
         setupStores();
     });
 
+    test('keeps recent results unique and clears them on account change', async () => {
+        const store = useQuickSearchStore();
+        const item = { type: 'world', id: 'wrld_1', name: 'World' };
+        store.selectResult(item);
+        store.selectResult(item);
+        expect(store.historyResults.map(entry => entry.id)).toEqual(['wrld_1']);
+        store.removeFromHistory(item.id);
+        expect(store.historyResults).toEqual([]);
+        store.selectResult(item);
+        mocks.userStore.currentUser.id = 'usr_other';
+        await nextTick();
+        expect(store.historyResults).toEqual([]);
+    });
+
     test('discards stale worker results and applies the latest seq only', async () => {
         const store = useQuickSearchStore();
         store.setQuery('ab');

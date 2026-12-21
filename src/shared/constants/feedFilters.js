@@ -60,6 +60,11 @@ function feedFiltersOptions() {
             options: getOptions(['Off', 'VIP', 'Friends'])
         },
         {
+            key: 'Bio',
+            name: 'Bio Change',
+            options: getOptions(['Off', 'VIP', 'Friends'])
+        },
+        {
             key: 'invite',
             name: 'Invite',
             options: getOptions(['Off', 'VIP', 'Friends'])
@@ -262,6 +267,7 @@ const sharedFeedFiltersDefaults = {
         Offline: 'VIP',
         GPS: 'Off',
         Status: 'Off',
+        Bio: 'Off',
         invite: 'Friends',
         requestInvite: 'Friends',
         inviteResponse: 'Friends',
@@ -304,6 +310,7 @@ const sharedFeedFiltersDefaults = {
         Offline: 'Friends',
         GPS: 'Friends',
         Status: 'Friends',
+        Bio: 'Off',
         invite: 'Friends',
         requestInvite: 'Friends',
         inviteResponse: 'Friends',
@@ -336,6 +343,50 @@ const sharedFeedFiltersDefaults = {
         Unblocked: 'On',
         Muted: 'On',
         Unmuted: 'On'
+    },
+    alarm: {
+        OnPlayerJoined: 'Off',
+        OnPlayerLeft: 'Off',
+        OnPlayerJoining: 'Off',
+        Online: 'Off',
+        Offline: 'Off',
+        GPS: 'Off',
+        Status: 'Off',
+        Bio: 'Off',
+        invite: 'Off',
+        requestInvite: 'Off',
+        inviteResponse: 'Off',
+        requestInviteResponse: 'Off',
+        boop: 'Off',
+        friendRequest: 'Off',
+        Friend: 'Off',
+        Unfriend: 'Off',
+        DisplayName: 'Off',
+        TrustLevel: 'Off',
+        groupChange: 'Off',
+        'group.announcement': 'Off',
+        'group.event.created': 'Off',
+        'group.event.starting': 'Off',
+        'group.informative': 'Off',
+        'group.invite': 'Off',
+        'group.joinRequest': 'Off',
+        'group.transfer': 'Off',
+        'group.queueReady': 'Off',
+        'instance.closed': 'Off',
+        PortalSpawn: 'Off',
+        Event: 'Off',
+        External: 'Off',
+        VideoPlay: 'Off',
+        BlockedOnPlayerJoined: 'Off',
+        BlockedOnPlayerLeft: 'Off',
+        MutedOnPlayerJoined: 'Off',
+        MutedOnPlayerLeft: 'Off',
+        AvatarChange: 'Off',
+        ChatBoxMessage: 'Off',
+        Blocked: 'Off',
+        Unblocked: 'Off',
+        Muted: 'Off',
+        Unmuted: 'Off'
     }
 };
 

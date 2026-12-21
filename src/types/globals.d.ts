@@ -247,7 +247,12 @@ declare global {
             killOnExit: boolean,
             runProcessOnce: boolean
         ): Promise<void>;
-        GetFileBase64(path: string): Promise<string | null>;
+        GetScreenshotBase64(path: string): Promise<string | null>;
+        GetImageBase64(path: string): Promise<string | null>;
+        GetScreenshotFolderFiles(path: string): Promise<string>;
+        GetLastUGCImage(ugcFolderPath: string, category: string): Promise<string | null>;
+        GetScreenshotThumbnail(path: string): Promise<string | null>;
+        GetAudioBase64(path: string): Promise<string | null>;
         TryOpenInstanceInVrc(launchUrl: string): Promise<boolean>;
 
         // Image Upload (Cef Only)

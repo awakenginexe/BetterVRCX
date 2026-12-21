@@ -2147,6 +2147,24 @@
                         }
                     }
                 },
+                "2026_12_21": {
+                    "title": "BetterVRCX 5.2.0",
+                    "subtitle": "Nové funkce a opravy.",
+                    "items": {
+                        "search": {
+                            "title": "Hledání a kanál",
+                            "description": "Otevřete poslední hledání a skryjte vybrané uživatele v kanálu."
+                        },
+                        "gallery": {
+                            "title": "Galerie",
+                            "description": "Procházejte snímky v mřížce a uspořádejte emoji a nálepky."
+                        },
+                        "alarms": {
+                            "title": "Upozornění",
+                            "description": "Vyberte zvuk a opakujte upozornění do návratu do aplikace."
+                        }
+                    }
+                },
                 "2026_12_05": {
                     "title": "BetterVRCX 5.1.0",
                     "subtitle": "Nové funkce a opravy.",

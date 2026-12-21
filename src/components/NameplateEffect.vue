@@ -1,6 +1,6 @@
 <template>
     <div
-        v-if="displayVRCProfileEffects && hasPresentation"
+        v-if="(enabled ?? displayVRCProfileEffects) && hasPresentation"
         v-bind="$attrs"
         data-nameplate-effect
         :data-variant="variant"
@@ -60,6 +60,8 @@
     defineOptions({ inheritAttrs: false });
 
     const props = defineProps({
+        metadata: { type: Object, default: null },
+        enabled: { type: Boolean, default: undefined },
         nameplateEffect: { type: String, default: '' },
         variant: {
             type: String,
@@ -112,7 +114,10 @@
     }
 
     watch(
-        () => [props.nameplateEffect, cachedNameplateEffects.value.get(props.nameplateEffect)],
+        () => [
+            props.nameplateEffect,
+            props.metadata ? { metadata: props.metadata } : cachedNameplateEffects.value.get(props.nameplateEffect)
+        ],
         ([, effect]) => {
             introTimer.reset();
             mainUrl.value = '';

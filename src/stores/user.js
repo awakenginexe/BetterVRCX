@@ -1027,6 +1027,16 @@ export const useUserStore = defineStore('User', () => {
 
     /**
      */
+    async function toggleAgeVerificationVisibility() {
+        const isHidden = currentUser.value.ageVerificationStatus === 'hidden';
+        if (!(await confirmCurrentUserToggle(t('dialog.user.info.display_age_verification'), isHidden))) {
+            return;
+        }
+        userRequest.saveCurrentUser({
+            ageVerificationStatus: isHidden ? '18+' : 'hidden'
+        });
+    }
+
     async function toggleAvatarCopying() {
         if (
             !(await confirmCurrentUserToggle(
@@ -1151,6 +1161,7 @@ export const useUserStore = defineStore('User', () => {
         toggleSharedConnectionsOptOut,
         toggleDiscordFriendsOptOut,
         toggleAllowBooping,
+        toggleAgeVerificationVisibility,
         toggleAvatarCopying,
         changePassword,
         changeContentFilterSettings

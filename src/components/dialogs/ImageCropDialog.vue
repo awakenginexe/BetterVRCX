@@ -215,14 +215,9 @@
 
     const { cropperRef, cropperImageSrc, resetCropState, loadImageForCrop, getCroppedBlob } = useImageCropper();
 
-    watch(
-        () => props.file,
-        (file) => {
-            if (file) {
-                loadImageForCrop(file);
-            }
-        }
-    );
+    watch([() => props.open, () => props.file], ([open, file]) => {
+        if (open && file) loadImageForCrop(file);
+    });
 
     watch(
         () => props.open,

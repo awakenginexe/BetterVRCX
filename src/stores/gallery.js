@@ -1,3 +1,4 @@
+import { extractFileId } from '../shared/utils';
 import { reactive, ref, shallowReactive, watch } from 'vue';
 import { defineStore } from 'pinia';
 import { toast } from 'vue-sonner';
@@ -94,6 +95,7 @@ export const useGalleryStore = defineStore('Gallery', () => {
             stickerTable.value = [];
             printTable.value = [];
             emojiTable.value = [];
+            inventoryTable.value = [];
             galleryDialogVisible.value = false;
             fullscreenImageDialog.value.visible = false;
             if (isLoggedIn) {
@@ -236,21 +238,21 @@ export const useGalleryStore = defineStore('Gallery', () => {
     /**
      *
      */
-    function refreshStickerTable() {
+    async function refreshStickerTable() {
+        const session = printSession;
         galleryDialogStickersLoading.value = true;
-        const params = {
-            n: 100,
-            tag: 'sticker'
-        };
-        vrcPlusIconRequest
-            .getFileList(params)
-            .then((args) => handleFilesList(args))
-            .catch((error) => {
-                console.error('Error fetching stickers:', error);
-            })
-            .finally(() => {
+        try {
+            const items = await getSlotItems('sticker');
+            if (session !== printSession) return;
+            stickerTable.value = items
+                .filter((item) => item.fileId && item.imageUrl)
+                .map((item) => ({ ...item, id: item.fileId }));
+        } catch (error) {
+            console.error('Error fetching stickers:', error);
+        } finally {
+            if (session === printSession)
                 galleryDialogStickersLoading.value = false;
-            });
+        }
     }
 
     /**
@@ -258,9 +260,7 @@ export const useGalleryStore = defineStore('Gallery', () => {
      * @param args
      */
     function handleStickerAdd(args) {
-        if (Object.keys(stickerTable.value).length !== 0) {
-            stickerTable.value.unshift(args.json);
-        }
+        stickerTable.value.unshift(args.json);
     }
 
     /**
@@ -332,7 +332,9 @@ export const useGalleryStore = defineStore('Gallery', () => {
                 })
                 .then(({ ok }) => {
                     if (!ok) return;
-                    openExternalLink('https://www.youtube.com/watch?v=1mwmmCdA4D8&t=213s');
+                    openExternalLink(
+                        'https://www.youtube.com/watch?v=1mwmmCdA4D8&t=213s'
+                    );
                 })
                 .catch(() => {});
         }
@@ -456,26 +458,91 @@ export const useGalleryStore = defineStore('Gallery', () => {
     /**
      *
      */
-    function refreshEmojiTable() {
+    async function refreshEmojiTable() {
+        const session = printSession;
         galleryDialogEmojisLoading.value = true;
-        const params = {
-            n: 100,
-            tag: 'emoji'
-        };
-        vrcPlusIconRequest
-            .getFileList(params)
-            .then((args) => handleFilesList(args))
-            .catch((error) => {
-                console.error('Error fetching emojis:', error);
-            })
-            .finally(() => {
+        try {
+            const items = await getSlotItems('emoji');
+            if (session !== printSession) return;
+            emojiTable.value = items
+                .filter((item) => item.fileId && item.imageUrl)
+                .map((item) => ({ ...item, id: item.fileId }));
+        } catch (error) {
+            console.error('Error fetching emojis:', error);
+        } finally {
+            if (session === printSession)
                 galleryDialogEmojisLoading.value = false;
-            });
+        }
     }
 
     /**
      *
      */
+    async function fetchAllInventoryItems(query, isStale = () => false) {
+        const params = { ...query, n: 100, offset: 0 };
+        const items = [];
+        for (let i = 0; i < 100; i++) {
+            params.offset = i * params.n;
+            const args = await inventoryRequest.getInventoryItems(params);
+            if (isStale()) {
+                return null;
+            }
+            items.push(...args.json.data);
+            if (args.json.data.length === 0) {
+                break;
+            }
+        }
+        return items;
+    }
+
+    /**
+     * @param {object} item Inventory item
+     */
+    function toInventoryImageEntry(item) {
+        const metadata = item.metadata ?? {};
+        const imageUrl = metadata.imageUrl ?? item.imageUrl ?? '';
+        return {
+            id: item.id,
+            fileId: metadata.fileId ?? extractFileId(imageUrl),
+            name: item.name,
+            imageUrl,
+            frames: metadata.frames,
+            framesOverTime: metadata.framesOverTime,
+            loopStyle: metadata.loopStyle,
+            animationStyle: metadata.animationStyle,
+            isUgc: item.flags?.includes('ugc') ?? false,
+            created_at: item.created_at
+        };
+    }
+
+    async function markInventoryItemSeen(item) {
+        if (item.isSeen || item.isGlobal) {
+            return;
+        }
+        item.isSeen = true;
+        try {
+            await inventoryRequest.markItemSeen({ inventoryId: item.id });
+            const cached = advancedSettingsStore.currentUserInventory.get(
+                item.id
+            );
+            if (cached) {
+                cached.isSeen = true;
+            }
+        } catch (error) {
+            item.isSeen = false;
+            console.error('Error marking inventory item seen:', error);
+        }
+    }
+
+    async function getSlotItems(kind) {
+        const items = await fetchAllInventoryItems({
+            order: 'newest',
+            types: kind,
+            archived: false
+        });
+        return items.map(toInventoryImageEntry);
+    }
+
     async function getInventory() {
         const session = printSession;
         const userId = dbVars.userId;
@@ -511,7 +578,7 @@ export const useGalleryStore = defineStore('Gallery', () => {
             if (session !== printSession || userId !== dbVars.userId) return;
             for (const item of globalInventory.json) {
                 if (item.isArchived === true) continue;
-                inventoryTable.value.push(item);
+                inventoryTable.value.push({ ...item, isGlobal: true });
             }
         } catch (error) {
             console.error('Error fetching inventory items:', error);
@@ -617,15 +684,12 @@ export const useGalleryStore = defineStore('Gallery', () => {
         state.instanceInventoryQueue.push({ inventoryId, userId });
 
         if (!state.instanceInventoryQueueWorker) {
-            state.instanceInventoryQueueWorker = setInterval(
-                () => {
-                    const item = state.instanceInventoryQueue.shift();
-                    if (item?.inventoryId) {
-                        trySaveEmojiToFile(item.inventoryId, item.userId);
-                    }
-                },
-                2_500
-            );
+            state.instanceInventoryQueueWorker = setInterval(() => {
+                const item = state.instanceInventoryQueue.shift();
+                if (item?.inventoryId) {
+                    trySaveEmojiToFile(item.inventoryId, item.userId);
+                }
+            }, 2_500);
         }
     }
 
@@ -741,6 +805,9 @@ export const useGalleryStore = defineStore('Gallery', () => {
         queueSavePrintToFile,
         refreshEmojiTable,
         getInventory,
+        getSlotItems,
+        markInventoryItemSeen,
+        fetchAllInventoryItems,
         tryDeleteOldPrints,
         showFullscreenImageDialog,
         handleStickerAdd,

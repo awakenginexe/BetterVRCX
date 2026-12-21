@@ -98,6 +98,11 @@ test('requests active inventory and excludes archived personal and global items'
     expect(mocks.getInventoryItems).toHaveBeenCalledWith(
         expect.objectContaining({ archived: false })
     );
-    expect(store.inventoryTable).toEqual([{ id: 'active' }, { id: 'global' }]);
+    expect(store.inventoryTable).toEqual([
+        { id: 'active' },
+        { id: 'global', isGlobal: true }
+    ]);
+    await store.markInventoryItemSeen(store.inventoryTable[1]);
+    expect(store.inventoryTable[1].isSeen).toBeUndefined();
     expect([...mocks.inventory.keys()]).toEqual(['active']);
 });

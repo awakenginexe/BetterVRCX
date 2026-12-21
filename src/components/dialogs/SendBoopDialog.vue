@@ -40,14 +40,10 @@
                     style="cursor: pointer; border: 1px solid transparent; border-radius: var(--radius-xl)"
                     @click="fileId = image.id">
                     <div
-                        v-if="
-                            image.versions &&
-                            image.versions.length > 0 &&
-                            image.versions[image.versions.length - 1].file.url
-                        "
+                        v-if="image.imageUrl || image.versions?.at(-1)?.file?.url"
                         class="max-w-full max-h-full"
                         style="padding: 8px">
-                        <Emoji :imageUrl="image.versions[image.versions.length - 1].file.url" :size="100"></Emoji>
+                        <Emoji :imageUrl="image.imageUrl || image.versions?.at(-1)?.file?.url" :size="100"></Emoji>
                     </div>
                 </div>
             </div>

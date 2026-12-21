@@ -23,12 +23,17 @@
                 v-for="listing in pageListings"
                 :key="listingId(listing)"
                 class="bv-surface-raised mb-2 flex flex-wrap items-center gap-3 rounded-xl p-3">
-                <img
-                    v-if="image(listing)"
-                    :src="image(listing)"
-                    alt=""
-                    loading="lazy"
-                    class="size-20 rounded-lg object-cover" />
+                <HoverCard v-if="image(listing)" :open-delay="300" :close-delay="0">
+                    <HoverCardTrigger as-child>
+                        <img :src="image(listing)" alt="" loading="lazy" class="size-20 rounded-lg object-cover" />
+                    </HoverCardTrigger>
+                    <HoverCardContent
+                        v-if="getListingCosmetics(listing).length"
+                        side="right"
+                        class="w-auto overflow-hidden rounded-[15px] p-0">
+                        <CosmeticPreviewCard :items="getListingCosmetics(listing)" />
+                    </HoverCardContent>
+                </HoverCard>
                 <div class="min-w-0 flex-1">
                     <p v-if="listing.shelfTitle" class="text-xs text-muted-foreground">{{ listing.shelfTitle }}</p>
                     <h3 class="font-semibold">{{ listing.displayName }}</h3>
@@ -76,6 +81,9 @@
 </template>
 
 <script setup>
+    import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+    import CosmeticPreviewCard from '@/components/CosmeticPreviewCard.vue';
+
     import { computed, onBeforeUnmount, ref, watch } from 'vue';
     import { useI18n } from 'vue-i18n';
     import { Button } from '../ui/button';
@@ -128,6 +136,36 @@
     const ownedProducts = computed(
         () => new Set(purchases.value.flatMap((purchase) => (purchase.products ?? []).map((product) => product.id)))
     );
+
+    const cosmeticsByProductId = computed(() => {
+        const index = new Map();
+        for (const cache of [
+            userStore.cachedIconFrames ?? new Map(),
+            userStore.cachedProfileEffects ?? new Map(),
+            userStore.cachedNameplateEffects ?? new Map()
+        ]) {
+            for (const template of cache.values()) {
+                if (!template.metadata) {
+                    continue;
+                }
+                for (const id of new Set([template.productId, ...(template.publishedListings ?? [])])) {
+                    if (!id) {
+                        continue;
+                    }
+                    if (!index.has(id)) {
+                        index.set(id, []);
+                    }
+                    index.get(id).push(template);
+                }
+            }
+        }
+        return index;
+    });
+    function getListingCosmetics(listing) {
+        const index = cosmeticsByProductId.value;
+        const ids = [listing.id, ...(listing.productIds ?? [])];
+        return [...new Set(ids.flatMap((id) => index.get(id) ?? []))];
+    }
 
     function listingId(listing) {
         return listing.listingId || listing.id;
