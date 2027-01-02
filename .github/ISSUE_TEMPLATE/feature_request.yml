@@ -1,0 +1,31 @@
+name: Feature Request
+description: Suggest a change and explain who would benefit.
+labels:
+- enhancement
+- needs triage
+body:
+- type: markdown
+  attributes:
+    value: Search existing issues first. This report is public. Remove passwords, tokens and personal details from logs and
+      screenshots.
+- type: textarea
+  id: problem
+  attributes:
+    label: Use case
+    description: What are you trying to do, and what gets in the way?
+  validations:
+    required: true
+- type: textarea
+  id: proposal
+  attributes:
+    label: Proposed change
+    description: Describe how it would work, including any interface changes.
+  validations:
+    required: true
+- type: textarea
+  id: alternatives
+  attributes:
+    label: Alternatives
+    description: What workarounds or other approaches have you tried?
+  validations:
+    required: false

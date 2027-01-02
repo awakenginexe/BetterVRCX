@@ -1,0 +1,45 @@
+name: Bug Report
+description: Report something that did not work as expected.
+labels:
+- bug
+- needs triage
+body:
+- type: markdown
+  attributes:
+    value: Search existing issues first. This report is public. Remove passwords, tokens and personal details from logs and
+      screenshots.
+- type: textarea
+  id: version
+  attributes:
+    label: Version and environment
+    description: Include the release or commit, OS and relevant runtime versions.
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: Steps to reproduce
+    description: List the steps from a known starting point.
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: Expected behavior
+    description: What should have happened?
+  validations:
+    required: true
+- type: textarea
+  id: actual
+  attributes:
+    label: Actual behavior
+    description: What happened instead? Include the exact error if available.
+  validations:
+    required: true
+- type: textarea
+  id: evidence
+  attributes:
+    label: Logs or screenshots
+    description: Attach only the relevant, redacted details.
+  validations:
+    required: false

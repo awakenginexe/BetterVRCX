@@ -1,0 +1,38 @@
+name: Performance Issue
+description: Report slowdowns, freezes or excessive resource usage.
+labels:
+- performance
+- needs triage
+body:
+- type: markdown
+  attributes:
+    value: Search existing issues first. This report is public. Remove passwords, tokens and personal details from logs and
+      screenshots.
+- type: textarea
+  id: environment
+  attributes:
+    label: Version and system
+    description: Include the release, OS, CPU, GPU and memory where relevant.
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: How to reproduce
+    description: Describe the workload, settings and how often this happens.
+  validations:
+    required: true
+- type: textarea
+  id: impact
+  attributes:
+    label: Observed and expected performance
+    description: Compare timings, frame rate or memory use if possible. Estimates are welcome.
+  validations:
+    required: true
+- type: textarea
+  id: baseline
+  attributes:
+    label: Comparison or evidence
+    description: Share a previous working version, measurements or a redacted profile.
+  validations:
+    required: false
